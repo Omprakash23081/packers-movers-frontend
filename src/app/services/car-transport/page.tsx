@@ -1,11 +1,12 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShieldCheck, Truck, Clock, Navigation, CheckCircle2, MapPin, ArrowLeft } from 'lucide-react';
+import { ShieldCheck, Truck, Clock, Navigation, MapPin } from 'lucide-react';
 import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
-  title: 'Safe Car Transport Services | Enclosed Carriers | Sunita Cargo',
+  alternates: { canonical: '/services/car-transport' },
+  title: 'Safe Car Transport Services | Enclosed Carriers',
   description: 'Looking for reliable car transport? We offer door-to-door car pickup, closed car carrier trucks, 100% transit insurance, and GPS tracking across India.',
 };
 
@@ -48,7 +49,7 @@ export default function CarTransportPage() {
            {/* Main Content */}
            <div className="lg:col-span-8 space-y-16">
               <section className="prose prose-lg dark:prose-invert max-w-none">
-                 <h2 className="text-3xl font-black mb-6">India's Safest Vehicle Relocation Network</h2>
+                 <h2 className="text-3xl font-black mb-6">India&apos;s Safest Vehicle Relocation Network</h2>
                  <p className="lead text-xl text-muted-foreground">
                    Driving a car across states adds thousands of kilometers, reduces resale value, and increases the risk of accidents. Sunita Cargo offers a stress-free alternative with our modern fleet of hydraulic-lift enclosed car carriers.
                  </p>

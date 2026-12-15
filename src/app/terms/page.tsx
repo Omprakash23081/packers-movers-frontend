@@ -1,7 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Sunita Cargo Packers Movers',
+  alternates: { canonical: '/terms' },
+  title: 'Terms of Service',
   description: 'Terms of Service for Sunita Cargo Packers Movers',
 };
 

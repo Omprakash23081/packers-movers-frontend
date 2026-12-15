@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Home, PackageCheck, Clock, ShieldCheck, Box, UserCheck, CheckCircle2, ArrowLeft } from 'lucide-react';
+import { Home, PackageCheck, ShieldCheck, Box, UserCheck, CheckCircle2 } from 'lucide-react';
 import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/services/house-shifting' },
   title: 'Premium House Shifting Services | 100% Safe Relocation',
   description: 'Stress-free, secure, and affordable home relocation services. Multi-layer packing, zero-damage guarantee, and dedicated move managers. Get a free quote today.',
 };
@@ -50,7 +51,7 @@ export default function HouseShiftingPage() {
               <section className="prose prose-lg dark:prose-invert max-w-none">
                  <h2 className="text-3xl font-black mb-6">Why We Are The Preferred Choice for Home Relocation</h2>
                  <p className="lead text-xl text-muted-foreground">
-                   Moving a house is an emotional journey. It's not just about transporting items; it's about shifting a lifetime of memories. At Sunita Cargo, our permanently employed packing crew treats your belongings with the same respect as you do.
+                   Moving a house is an emotional journey. It&apos;s not just about transporting items; it&apos;s about shifting a lifetime of memories. At Sunita Cargo, our permanently employed packing crew treats your belongings with the same respect as you do.
                  </p>
                  
                  <div className="grid sm:grid-cols-2 gap-6 my-12 not-prose">

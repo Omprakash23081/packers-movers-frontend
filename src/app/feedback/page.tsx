@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { Star, Send, ShieldCheck, HeartHandshake, Loader2, Quote, CheckCircle2 } from 'lucide-react';
+import { Star, Send, ShieldCheck, HeartHandshake, Loader2, CheckCircle2 } from 'lucide-react';
 import NextImage from 'next/image';
 import { Button } from '@/components/ui/Button';
 import { API_BASE_URL } from '@/lib/api-config';
@@ -95,7 +95,7 @@ export default function FeedbackPage() {
       if (data.success && data.feedbacks) {
         if (data.feedbacks.length > 0) {
           setFeedbacks(prev => {
-            const newFeedbacks = data.feedbacks.filter((df: any) => !prev.some(p => p._id === df._id));
+            const newFeedbacks = data.feedbacks.filter((df: Feedback) => !prev.some(p => p._id === df._id));
             return [...newFeedbacks, ...prev];
           });
         }
@@ -163,7 +163,7 @@ export default function FeedbackPage() {
           }
         }
       }
-    } catch (error) {
+    } catch {
       alert('Network Error: Failed to connect to the feedback service. Please check your internet connection or try again later.');
     } finally {
       setLoading(false);

@@ -2,60 +2,22 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
-import { 
-  Truck, ShieldCheck, CheckCircle2, MapPin, Star, Clock, 
-  Phone, ChevronRight, Info, HelpCircle, Award, Users, 
-  Settings, Zap, Heart, Box, Navigation, IndianRupee
-} from 'lucide-react';
+import { Truck, ShieldCheck, CheckCircle2, Phone, Info, HelpCircle, Award, Users, Settings, Zap, Heart, Box, Navigation, IndianRupee } from 'lucide-react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { generateIntro, generateLocalPricing, generateLocalizedFAQs, generateLocalInsights } from '@/lib/content-engine';
 import { getCityTrait } from '@/lib/city-data';
-import LocalBusinessSchema from '@/components/seo/LocalBusinessSchema';
+import { cities, services, featuredLocations } from '@/lib/locations';
 import FAQSchema from '@/components/seo/FAQSchema';
 import RouteMatrix from '@/components/seo/RouteMatrix';
 import PricingGrid from '@/components/home/PricingGrid';
-import TestimonialCarousel from '@/components/home/TestimonialCarousel';
 
 const CostCalculator = dynamic(() => import('@/components/home/CostCalculator'));
 const GoogleReviews = dynamic(() => import('@/components/home/GoogleReviews'));
 const VisualProof = dynamic(() => import('@/components/home/VisualProof'));
 import SlugQuoteForm from '@/components/forms/SlugQuoteForm';
 
-// Data constants
-const cities = [
-  "agra", "ahmedabad", "akola", "allahabad", "alwar", "amravati", "ambala", "ankleshwar", "aurangabad", "banaras", 
-  "bangalore", "baroda", "bhandara", "bhiwandi", "bhopal", "bhubaneswar", "bhuj", "bikaner", "calicut", 
-  "chandigarh", "chandrapur", "chennai", "chhindwara", "cochin", "coimbatore", "cuttack", "dehradun", "delhi", "dwarka", 
-  "faridabad", "gandhidham", "ghaziabad", "goa", "gondia", "greaternoida", "gurgaon", "guwahati", 
-  "gwalior", "haridwar", "hisar", "hubli", "hyderabad", "indore", "jabalpur", "jaipur", 
-  "jammu", "jamshedpur", "jamnagar", "jodhpur", "kalighat", "kanpur", "kolhapur", "kolkata", 
-  "korba", "kota", "kottayam", "lucknow", "ludhiana", "madurai", "manesar", "mangalore", 
-  "meerut", "mumbai", "mysore", "nagpur", "nasik", "navimumbai", "neemrana", "noida", 
-  "panipat", "patalganga", "patna", "pondicherry", "portblair", "pune", "raigarh", "raipur", 
-  "rajkot", "ramtek", "ranchi", "renukoot", "rourkela", "rudrapur", "secunderabad", "shillong", 
-  "siliguri", "surat", "tinsukia", "tirupur", "trichy", "trivandrum", "udaipur", "vapi", 
-  "varanasi", "vijayawada", "visakhapatnam", "wardha", "yavatmal"
-];
 
-const services = [
-  "house-shifting",
-  "office-relocation",
-  "car-transport",
-  "bike-transport",
-  "warehouse-storage",
-  "packers-and-movers",
-  "home-shifting",
-  "car-bike-transport"
-];
-
-const topNetworkCities = [
-  "nagpur", "mumbai", "pune", "bangalore", "delhi", "hyderabad", 
-  "chennai", "kolkata", "raipur", "amravati", "wardha", "chandrapur", 
-  "akola", "bhopal", "indore"
-];
-
-// Content Generation Helpers
 const getTitleCase = (str: string) => {
   if (!str) return '';
   return str.split('-').map(word => (word.charAt(0) || '').toUpperCase() + word.slice(1)).join(' ');
@@ -63,54 +25,16 @@ const getTitleCase = (str: string) => {
 
 export const dynamicParams = true;
 
-export async function generateStaticParams() {
-  const params: { slug: string }[] = [];
-
-  // 1. Service + City combinations
-  services.forEach(service => {
-    cities.forEach(city => {
-      const slug = `${service}-${city}`;
-      // Prevent conflict with the static /packers-and-movers-nagpur folder
-      if (slug !== 'packers-and-movers-nagpur') {
-        params.push({ slug });
-      }
-    });
-  });
-
-  // 1.5 Localities
-  const primaryCitiesWithLocalities = ['nagpur'];
-  services.forEach(service => {
-    primaryCitiesWithLocalities.forEach(city => {
-      const trait = getCityTrait(city);
-      if (trait.localities) {
-        trait.localities.forEach(locality => {
-          params.push({ slug: `${service}-in-${locality}-${city}` });
-        });
-      }
-    });
-  });
-
-  // 2. City to City + Service
-  // For static generation, we'll pick top routes to keep build time reasonable
-  // In production, you can generate all 400+ if needed.
-  const topCities = ["delhi", "mumbai", "pune", "bangalore", "nagpur", "hyderabad"];
-  topCities.forEach(from => {
-    topCities.forEach(to => {
-      if (from !== to) {
-        params.push({ slug: `${from}-to-${to}-packers-movers` });
-        params.push({ slug: `${from}-to-${to}-car-transport` });
-      }
-    });
-  });
-
-  return params;
+export function generateStaticParams() {
+  return featuredLocations.filter(slug => slug !== 'packers-and-movers-nagpur')
+    .map(slug => ({ slug }));
 }
 
 type Props = {
   params: { slug: string };
 };
 
-type SlugData = 
+type SlugData =
   | { type: 'route', from: string, to: string, service: string }
   | { type: 'service-city', service: string, city: string }
   | { type: 'locality', service: string, locality: string, city: string };
@@ -120,6 +44,8 @@ function parseSlug(slug: string): SlugData | null {
   // Pattern 1: [from]-to-[to]-[service]
   const routeMatch = slug.match(/^([a-z-]+)-to-([a-z-]+)-(packers-movers|car-transport|home-shifting|office-relocation|bike-transport|warehouse-storage|car-bike-transport)$/);
   if (routeMatch) {
+    const [, from, to] = routeMatch;
+    if (from === to || !cities.includes(from) || !cities.includes(to)) return null;
     return {
        type: 'route',
        from: routeMatch[1],
@@ -128,90 +54,33 @@ function parseSlug(slug: string): SlugData | null {
     };
   }
 
-  // Pattern 2: [service]-[city]
-  // Normalize packers-movers to packers-and-movers for consistency
-  const normalizedSlug = slug.startsWith('packers-movers-') 
-    ? slug.replace('packers-movers-', 'packers-and-movers-')
-    : slug;
-
   for (const service of services) {
-    if (normalizedSlug.startsWith(`${service}-`)) {
-      const city = normalizedSlug.replace(`${service}-`, '');
-      if (cities.includes(city)) {
-        return {
-          type: 'service-city',
-          service,
-          city
-        };
-      }
+    if (!slug.startsWith(service + '-')) continue;
+    const city = slug.slice(service.length + 1);
+    if (cities.includes(city)) return { type: 'service-city', service, city };
+    const match = city.match(/^in-([a-z0-9-]+)-([a-z]+)$/);
+    if (match && cities.includes(match[2]) && getCityTrait(match[2]).localities?.includes(match[1])) {
+      return { type: 'locality', service, locality: match[1], city: match[2] };
     }
   }
-
-  // Pattern 3: [service]-in-[locality]-[city]
-  const localityMatch = normalizedSlug.match(/^([a-z-]+)-in-([a-z-]+)-([a-z-]+)$/);
-  if (localityMatch) {
-    const service = localityMatch[1];
-    const locality = localityMatch[2];
-    const city = localityMatch[3];
-    
-    if (services.includes(service) && cities.includes(city)) {
-      return {
-        type: 'locality',
-        service,
-        locality,
-        city
-      };
-    }
-  }
-
   return null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = params?.slug || '';
   const data = parseSlug(slug);
-  if (!data) return { title: 'Not Found' };
-
-  // Normalize canonical URL to packers-and-movers to avoid duplicate content
-  const normalizedSlug = slug.startsWith('packers-movers-') 
-    ? slug.replace('packers-movers-', 'packers-and-movers-')
-    : slug;
-  const canonicalUrl = `https://sunitacargopackersmovers.com/${normalizedSlug}`;
-
-  const serviceName = getTitleCase(data.service);
-  const cityName = (data.type === 'service-city' || data.type === 'locality')
-    ? getCityTrait(data.city!).name
-    : getCityTrait(data.from!).name;
-  const intro = data.type === 'service-city' ? generateIntro(data.city, data.service) : '';
-
-  if (data.type === 'service-city') {
-    return {
-      title: `Top-Rated ${serviceName} in ${cityName} | IBA Approved | Sunita Cargo`,
-      description: `Verified ${serviceName.toLowerCase()} in ${cityName}. Sunita Cargo offers 100% safe house shifting, car transport, and office relocation. IBA-approved fleet & expert packing.`,
-      alternates: {
-        canonical: canonicalUrl,
-      }
-    };
-  } else if (data.type === 'locality') {
-    const localityName = getTitleCase(data.locality);
-    return {
-      title: `Best ${serviceName} in ${localityName}, ${cityName} | Get Shifting Quotes`,
-      description: `Hire top-rated ${serviceName.toLowerCase()} in ${localityName}, ${cityName} from Sunita Cargo. Verified local shifting, 5-layer packing, secure transport, and instant quotes near you.`,
-      alternates: {
-        canonical: canonicalUrl,
-      }
-    };
-  } else {
-    const fromCity = getCityTrait(data.from!).name;
-    const toCity = getCityTrait(data.to!).name;
-    return {
-      title: `${serviceName} from ${fromCity} to ${toCity} | Safe & Fast | Sunita Cargo`,
-      description: `Secure ${serviceName.toLowerCase()} from ${fromCity} to ${toCity}. Sunita Cargo Packers Movers provides high-speed intercity transit with real-time GPS tracking.`,
-      alternates: {
-        canonical: canonicalUrl,
-      }
-    };
-  }
+  if (!data) notFound();
+  const service = getTitleCase(data.service);
+  const place = data.type === 'route'
+    ? 'from ' + getCityTrait(data.from).name + ' to ' + getCityTrait(data.to).name
+    : 'in ' + (data.type === 'locality' ? getTitleCase(data.locality) + ', ' : '') + getCityTrait(data.city).name;
+  return {
+    title: service + ' ' + place,
+    description: data.type === 'service-city'
+      ? generateIntro(data.city, data.service)
+      : 'Plan ' + service.toLowerCase() + ' ' + place + '. Check packing options, pickup access and delivery timing, then request an estimate from Sunita Cargo.',
+    alternates: { canonical: '/' + slug },
+  };
 }
 
 export default function DynamicSEOPage({ params }: Props) {
@@ -228,12 +97,7 @@ export default function DynamicSEOPage({ params }: Props) {
 
   const cityKey = (data.type === 'service-city' || data.type === 'locality') ? data.city : data.from;
   const cityTrait = getCityTrait(cityKey);
-  const showLocalityLinks = !isRoute && !!cityTrait.localities && cityTrait.localities.length > 0;
-
-  // Safe helper variables for JSX to avoid TypeScript union narrowing issues:
-  const targetCityKey = (data.type === 'service-city' || data.type === 'locality') ? data.city : '';
-  const fromCityKey = data.type === 'route' ? data.from : '';
-
+  const showHomePrices = !isRoute && ['house-shifting', 'packers-and-movers'].includes(data.service);
   const mainTitle = data.type === 'route'
     ? `${serviceName} from ${originCity} to ${targetCity}`
     : data.type === 'locality'
@@ -242,20 +106,19 @@ export default function DynamicSEOPage({ params }: Props) {
 
   return (
     <div className="w-full">
-      <LocalBusinessSchema city={targetCity} locality={targetLocality} />
       <FAQSchema faqs={
-        data.type === 'service-city' 
-          ? generateLocalizedFAQs(data.city, serviceName) 
-          : data.type === 'locality' 
-            ? generateLocalizedFAQs(data.city, serviceName, targetLocality) 
+        data.type === 'service-city'
+          ? generateLocalizedFAQs(data.city, serviceName)
+          : data.type === 'locality'
+            ? generateLocalizedFAQs(data.city, serviceName, targetLocality)
             : []
       } />
-      
+
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-primary/10 to-background pt-24 pb-20 border-b border-border text-center overflow-hidden">
         <div className="container mx-auto px-4 max-w-4xl relative">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl -z-10" />
-          
+
           <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary mb-8 animate-in fade-in slide-in-from-top-4 duration-700">
             <Truck size={16} className="mr-2" />
             Licensed {serviceName} Experts
@@ -264,10 +127,10 @@ export default function DynamicSEOPage({ params }: Props) {
              {mainTitle}
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed animate-in fade-in duration-1000 delay-300 text-balance">
-            {isRoute 
-              ? `Planning a move from ${originCity} to ${targetCity}? Sunita Cargo Packers Movers provides the most secure and price-effective intercity ${serviceName.toLowerCase()} services with a 100% damage-free guarantee.`
+            {isRoute
+              ? `Planning a move from ${originCity} to ${targetCity}? Share your inventory, dates and delivery access to compare transport options.`
               : isLocality
-                ? `Looking for trusted ${serviceName.toLowerCase()} in ${targetLocality}, ${targetCity}? Sunita Cargo offers fast, localized, and 100% safe relocation services right in your neighborhood.`
+                ? `For ${serviceName.toLowerCase()} in ${targetLocality}, ${targetCity}, share the pickup lane, parking access and preferred moving date.`
                 : generateIntro(data.city!, data.service!)}
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 animate-in fade-in duration-1000 delay-500">
@@ -284,7 +147,7 @@ export default function DynamicSEOPage({ params }: Props) {
       {/* Trust & Certifications */}
       <div className="bg-section/50 border-b border-border py-8">
         <div className="container mx-auto px-4 flex flex-wrap justify-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-500 overflow-hidden">
-           {['ISO 9001:2015 Certified', 'IBA Approved Fleet', '15+ Years Excellence', 'Registered & Insured', '24/7 Live Support'].map(badge => (
+           {['Packing', 'Loading', 'Transport', 'Unloading', 'Storage'].map(badge => (
              <div key={badge} className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-muted-foreground">
                <ShieldCheck size={14} className="text-primary"/> {badge}
              </div>
@@ -304,15 +167,15 @@ export default function DynamicSEOPage({ params }: Props) {
       {/* Main Content Area (Two-Column Layout) */}
       <section className="py-20 w-full px-2 lg:px-8 mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-          
+
           {/* Left Column (Main SEO Content) */}
           <div className="lg:col-span-8 space-y-20 order-3 lg:order-1">
 
-            {/* 1. Moving Cost Breakdown Table (High Weightage) */}
+            {showHomePrices && (
             <div className="space-y-8">
                <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-500"><IndianRupee /></div>
-                  <h2 className="text-3xl font-black tracking-tight text-foreground">Moving Cost Breakdown in {targetCity}</h2>
+                  <h2 className="text-3xl font-black tracking-tight text-foreground">Estimated Local Home Moving Costs in {targetCity}</h2>
                </div>
                <div className="overflow-hidden rounded-3xl border border-border bg-section/10">
                   <table className="w-full text-left">
@@ -323,7 +186,7 @@ export default function DynamicSEOPage({ params }: Props) {
                         </tr>
                      </thead>
                      <tbody className="divide-y divide-border">
-                        {generateLocalPricing((data.type === 'service-city' || data.type === 'locality') ? data.city : 'india', serviceName).table?.map((row, idx) => (
+                        {generateLocalPricing(cityKey).table?.map((row, idx) => (
                            <tr key={idx} className="hover:bg-white/5 transition-colors">
                               <td className="px-6 py-4 font-bold text-white">{row.size}</td>
                               <td className="px-6 py-4 font-black text-primary">{row.price}</td>
@@ -334,22 +197,20 @@ export default function DynamicSEOPage({ params }: Props) {
                </div>
             </div>
 
-            {/* 2. Route Matrix (High Weightage, only if not isRoute) */}
-            {!isRoute && <RouteMatrix city={targetCity} />}
+            )}
+            {showHomePrices && <RouteMatrix city={targetCity} />}
 
             {/* 3. In-Depth Introduction (SEO Boost) */}
             <div className="prose prose-lg dark:prose-invert max-w-none">
               <h2 className="text-4xl font-extrabold tracking-tight text-foreground border-l-8 border-primary pl-6 mb-8">
-                Your Trusted Partner for {serviceName} in {isLocality ? `${targetLocality}, ${targetCity}` : targetCity}
+                Preparing for {mainTitle}
               </h2>
               <p className="text-muted-foreground leading-extra-relaxed">
-                Relocating home or business can be one of life&apos;s most stressful events. At Sunita Cargo Packers Movers, we have spent over 15 years refining our process to make <strong>{serviceName.toLowerCase()} in {isLocality ? `${targetLocality}, ` : ''}{targetCity}</strong> as seamless and worry-free as possible. {data.type === 'service-city' && generateIntro(data.city, data.service)} Whether you are moving down the street or shifting {isRoute ? `from ${originCity} to ${targetCity}` : `across the country`}, our team is equipped with the skills and passion to deliver perfection.
+                Send photos of bulky items and both building entrances with your enquiry. Ask for a written breakdown of packing materials, labour, transport and any additional handling charges.
               </p>
-              <p className="text-muted-foreground leading-extra-relaxed">
-                {data.type === 'route' 
-                   ? `Our specialized ${serviceName.toLowerCase()} between ${originCity} and ${targetCity} is marked by thousands of successful long-distance deliveries.`
-                   : `Our presence in ${targetCity} is marked by thousands of successful moves and a reputation for being the most reliable logistics provider in ${getTitleCase(getCityTrait(data.city).tier)} regions.`} We don&apos;t just move items; we move feelings, memories, and valuable assets. Our commitment to using high-standard packing materials like triple-layer bubble wrap, edge protectors, and customized wooden crates for fragile items sets us apart from the competition.
-              </p>
+              {cityKey === 'pune' && (
+                <Link href="/blog/nagpur-to-pune-relocation-guide" className="text-primary">Read the Nagpur to Pune moving case study</Link>
+              )}
 
               <div className="bg-primary/10 border border-primary/20 p-8 rounded-3xl mt-8">
                  <div className="flex items-center gap-3 mb-4 text-primary">
@@ -357,7 +218,7 @@ export default function DynamicSEOPage({ params }: Props) {
                     <h3 className="text-xl font-bold m-0 text-foreground">Local Shifting Insights for {targetCity}</h3>
                  </div>
                  <p className="text-sm text-muted-foreground italic leading-relaxed m-0">
-                    {generateLocalInsights((data.type === 'service-city' || data.type === 'locality') ? data.city : 'india')}
+                    {generateLocalInsights(data.type === 'route' ? data.to : data.city)}
                  </p>
               </div>
 
@@ -365,15 +226,15 @@ export default function DynamicSEOPage({ params }: Props) {
                  <div className="bg-white/5 p-6 rounded-2xl border border-white/10 flex gap-4">
                     <Award className="text-accent shrink-0" size={32} />
                     <div>
-                      <h4 className="font-bold text-foreground">Award-Winning Service</h4>
-                      <p className="text-sm text-muted-foreground">Recognized as the best regional packers and movers for 3 consecutive years.</p>
+                      <h4 className="font-bold text-foreground">Before pickup</h4>
+                      <p className="text-sm text-muted-foreground">Photograph fragile items and keep a numbered inventory.</p>
                     </div>
                  </div>
                  <div className="bg-white/5 p-6 rounded-2xl border border-white/10 flex gap-4">
                     <Users className="text-primary shrink-0" size={32} />
                     <div>
-                      <h4 className="font-bold text-foreground">50,000+ Happy Families</h4>
-                      <p className="text-sm text-muted-foreground">Join our growing community of satisfied customers across India.</p>
+                      <h4 className="font-bold text-foreground">At delivery</h4>
+                      <p className="text-sm text-muted-foreground">Match each item to your inventory and record any damage before signing.</p>
                     </div>
                  </div>
               </div>
@@ -390,8 +251,8 @@ export default function DynamicSEOPage({ params }: Props) {
                   <Zap size={20} fill="currentColor"/>
                   <span className="text-xs font-black uppercase tracking-[0.2em]">Priority Callback</span>
                 </div>
-                <h3 className="font-black text-3xl mb-3 text-white">Save Up To 20%</h3>
-                <p className="text-sm text-secondary mb-8 leading-relaxed font-medium">Connect with an expert in {targetCity} and get a customized moving estimate in 5 minutes.</p>
+                <h3 className="font-black text-3xl mb-3 text-white">Request a moving quote</h3>
+                <p className="text-sm text-secondary mb-8 leading-relaxed font-medium">Share your moving details for an estimate.</p>
                 <SlugQuoteForm originCity={originCity} />
               </CardContent>
             </Card>
@@ -404,7 +265,7 @@ export default function DynamicSEOPage({ params }: Props) {
                     <p className="text-lg font-black text-foreground">+91 7387661300</p>
                   </div>
                </Link>
-               
+
                <div className="p-8 rounded-[2rem] bg-gradient-to-br from-section to-background border border-border space-y-6">
                   <div className="flex items-center gap-3">
                      <Info className="text-primary" size={24} />
@@ -412,7 +273,6 @@ export default function DynamicSEOPage({ params }: Props) {
                   </div>
                   <ul className="space-y-4 text-sm">
                      <li className="flex justify-between border-b border-white/5 pb-2"><span className="text-muted-foreground font-medium">Service Area:</span> <span className="font-black">{targetCity}</span></li>
-                     <li className="flex justify-between border-b border-white/5 pb-2"><span className="text-muted-foreground font-medium">Starting Price:</span> <span className="font-black text-primary">{data.type === 'route' ? '₹15,000' : generateLocalPricing(data.city, serviceName).start}</span></li>
                      <li className="flex justify-between border-b border-white/5 pb-2"><span className="text-muted-foreground font-medium">Transit Type:</span> <span className="font-black">Closed Container</span></li>
                      <li className="flex justify-between"><span className="text-muted-foreground font-medium">Insurance:</span> <span className="font-black">Available</span></li>
                   </ul>
@@ -454,7 +314,7 @@ export default function DynamicSEOPage({ params }: Props) {
           </div>
         </div>
 
-        {/* 5. Estimated Moving Charges (PricingGrid - full width) */}
+        {showHomePrices && cityKey === 'nagpur' && (
         <div className="space-y-10">
            <div className="text-center md:text-left">
              <h2 className="text-3xl md:text-5xl font-black mb-2 text-white">Estimated Moving Charges in {targetCity}</h2>
@@ -462,6 +322,7 @@ export default function DynamicSEOPage({ params }: Props) {
            </div>
            <PricingGrid city={targetCity} />
         </div>
+        )}
 
         {/* 6. FAQ Section - Enhanced with city references */}
         <div className="space-y-10">
@@ -471,8 +332,8 @@ export default function DynamicSEOPage({ params }: Props) {
            </div>
            <div className="space-y-6">
              {(isRoute ? [
-                { question: `What are the average charges for ${serviceName.toLowerCase()} from ${originCity} to ${targetCity}?`, answer: `Intercity shifting from ${originCity} to ${targetCity} depends on distance (approx. long-distance) and volume, with costs varying from ₹15,000 to ₹45,000 depending on the vehicle size and packing requirements.` },
-                { question: `How many days does it take to move from ${originCity} to ${targetCity}?`, answer: `Transit time depends on the distance and road conditions. Typically, a move from ${originCity} to ${targetCity} takes 3-7 days for delivery.` }
+                { question: `What are the average charges for ${serviceName.toLowerCase()} from ${originCity} to ${targetCity}?`, answer: `Ask for an itemised quote for ${originCity} to ${targetCity}. Vehicle size, loading access, packing and shared or dedicated transport affect the price.` },
+                { question: `How many days does it take to move from ${originCity} to ${targetCity}?`, answer: `Confirm the pickup and delivery windows in writing. Shared loads can require extra stops, so ask when the vehicle will leave ${originCity}.` }
              ] : generateLocalizedFAQs(data.city!, serviceName, targetLocality)).map((faq, i) => (
                 <div key={i} className="p-8 rounded-3xl border border-border bg-section/20 hover:bg-section/40 transition-all duration-300">
                   <h4 className="font-bold text-lg mb-3 flex gap-3">
@@ -486,14 +347,6 @@ export default function DynamicSEOPage({ params }: Props) {
 
         {/* 7. Competitive Advantage (Long-form content) */}
         <div className="prose prose-lg dark:prose-invert max-w-none">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground">Why We Are Different From Other Packers and Movers in {targetCity}</h2>
-            <p>
-               Most logistics companies in {targetCity} rely on third-party laborers and open trucks. At Sunita Cargo Packers Movers, we maintain our own fleet and a permanent staff of trained professionals. This control over our operations ensures that we can maintain a <strong>near-zero damage rate</strong> over thousands of moves.
-            </p>
-            <p>
-               Our specialized services for {serviceName.toLowerCase()} are designed to cater to the specific needs of {targetCity} residents. Whether it&apos;s navigating narrow residential lanes or coordinating with high-rise apartment management, we have the experience to handle local challenges effortlessly.
-            </p>
-            
             <div className="not-prose bg-gradient-to-br from-section to-background p-8 rounded-[2.5rem] border border-white/5 my-12">
                <h3 className="text-xl font-black mb-6 text-center text-primary uppercase tracking-[0.2em]">Our Shifting Checklist</h3>
                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -511,71 +364,18 @@ export default function DynamicSEOPage({ params }: Props) {
             </div>
          </div>
 
-         {/* 8. Internal Linking / Reach - Optimized */}
-         <div className="pt-20 border-t border-border">
-            {showLocalityLinks ? (
-              <>
-                <div className="flex flex-col md:flex-row justify-between md:items-center gap-6 mb-10">
-                   <div>
-                     <h3 className="text-xl font-bold text-foreground">Our Shifting Network in {cityTrait.name}</h3>
-                     <p className="text-sm text-muted-foreground">Find local {serviceName.toLowerCase()} services in your neighborhood.</p>
-                   </div>
-                   <Button asChild variant="outline" className="rounded-full">
-                     <Link href="/">View All Cities</Link>
-                   </Button>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                   {cityTrait.localities!.map(locality => (
-                     <Link key={locality} href={`/${data.service}-in-${locality}-${targetCityKey}`} className="group flex items-center gap-2 p-3 rounded-xl border border-border bg-white/5 hover:bg-primary hover:border-primary transition-all duration-300">
-                       <MapPin size={12} className="text-primary group-hover:text-white" />
-                       <span className="text-[11px] font-bold text-muted-foreground group-hover:text-white uppercase tracking-wider">{getTitleCase(locality)}</span>
-                     </Link>
-                   ))}
-                </div>
-              </>
-            ) : isRoute ? (
-              <>
-                <div className="flex flex-col md:flex-row justify-between md:items-center gap-6 mb-10">
-                   <div>
-                     <h3 className="text-xl font-bold text-foreground">Other Shifting Routes from {originCity}</h3>
-                     <p className="text-sm text-muted-foreground">Compare transit routes and rates from {originCity}.</p>
-                   </div>
-                   <Button asChild variant="outline" className="rounded-full">
-                     <Link href="/">View All Cities</Link>
-                   </Button>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                   {topNetworkCities.filter(c => c !== fromCityKey).map(c => (
-                     <Link key={c} href={`/${fromCityKey}-to-${c}-packers-movers`} className="group flex items-center gap-2 p-3 rounded-xl border border-border bg-white/5 hover:bg-primary hover:border-primary transition-all duration-300">
-                       <MapPin size={12} className="text-primary group-hover:text-white" />
-                       <span className="text-[11px] font-bold text-muted-foreground group-hover:text-white uppercase tracking-wider">{originCity} to {getTitleCase(c)}</span>
-                     </Link>
-                   ))}
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="flex flex-col md:flex-row justify-between md:items-center gap-6 mb-10">
-                   <div>
-                     <h3 className="text-xl font-bold text-foreground">Our Service Network</h3>
-                     <p className="text-sm text-muted-foreground">Find us in every major city across India.</p>
-                   </div>
-                   <Button asChild variant="outline" className="rounded-full">
-                     <Link href="/">View All Cities</Link>
-                   </Button>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                   {topNetworkCities.map(c => (
-                     <Link key={c} href={`/${data.service}-${c}`} className="group flex items-center gap-2 p-3 rounded-xl border border-border bg-white/5 hover:bg-primary hover:border-primary transition-all duration-300">
-                       <MapPin size={12} className="text-primary group-hover:text-white" />
-                       <span className="text-[11px] font-bold text-muted-foreground group-hover:text-white uppercase tracking-wider">{getTitleCase(c)}</span>
-                     </Link>
-                   ))}
-                </div>
-              </>
-            )}
-         </div>
-
+         <nav aria-label="Related moving services" className="pt-12 border-t border-border">
+           <h2 className="text-xl font-bold">Plan your move in {cityTrait.name}</h2>
+           {cityTrait.localities && (
+             <p className="mt-3">For pickups in {cityTrait.localities.map(getTitleCase).join(', ')}, include the nearest truck parking point and lift access in your enquiry.</p>
+           )}
+           <div className="flex flex-wrap gap-5 mt-5 text-primary font-semibold">
+             {data.service !== 'packers-and-movers' && <Link href={'/packers-and-movers-' + cityKey}>Moving in {cityTrait.name}</Link>}
+             <Link href="/services">Compare moving services</Link>
+             <Link href="/faq">Packing and delivery FAQs</Link>
+             <Link href="/contact">Request a written quote</Link>
+           </div>
+         </nav>
       </section>
 
       <VisualProof />

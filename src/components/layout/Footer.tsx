@@ -73,7 +73,8 @@ export default function Footer() {
               <li><Link href="/packers-and-movers-nagpur" className="hover:text-primary transition flex items-center gap-2 font-bold text-white"><ChevronRight size={14} className="text-primary" /> Packers & Movers Nagpur</Link></li>
               <li><Link href="/house-shifting-nagpur" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> House Shifting</Link></li>
               <li><Link href="/office-relocation-nagpur" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Office Relocation</Link></li>
-              <li><Link href="/car-transport-nagpur" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Vehicle Transport</Link></li>
+              <li><Link href="/car-transport-nagpur" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Car Transport</Link></li>
+              <li><Link href="/bike-transport-nagpur" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Bike Transport</Link></li>
               <li><Link href="/warehouse-storage-nagpur" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Warehouse Storage</Link></li>
             </ul>
           </div>
@@ -86,7 +87,7 @@ export default function Footer() {
               <li><Link href="/track" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Track Shipment</Link></li>
               <li><Link href="/contact" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Contact Us</Link></li>
               <li><Link href="/feedback" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Customer Feedback</Link></li>
-              <li><Link href="/#faq" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> FAQ & Policies</Link></li>
+              <li><Link href="/faq" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Moving FAQs</Link></li>
             </ul>
           </div>
 

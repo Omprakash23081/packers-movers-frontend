@@ -43,7 +43,7 @@ export default function ContactUs() {
         const errorData = await response.json();
         alert(`Error: ${errorData.message || 'Something went wrong. Please try again.'}`);
       }
-    } catch (error) {
+    } catch {
       alert('Failed to connect to the server. Please check if the backend is running.');
     } finally {
       setLoading(false);
@@ -114,7 +114,7 @@ export default function ContactUs() {
                 Get in <span className="text-indigo-500">Touch</span>
               </h1>
               <p className="text-base md:text-lg text-white/50 mb-10 max-w-2xl mx-auto leading-relaxed">
-                We're here to make your relocation seamless. Drop us a message or call our 24/7 hotline for instant support from our Nagpur team.
+                We&apos;re here to make your relocation seamless. Drop us a message or call our 24/7 hotline for instant support from our Nagpur team.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Button 
@@ -234,7 +234,7 @@ export default function ContactUs() {
                           className="w-full h-14 px-6 rounded-2xl border border-white/25 bg-indigo-950/20 focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 outline-none transition-all text-white font-bold placeholder:text-white/20"
                           placeholder={field.placeholder}
                           required
-                          value={(formData as any)[field.id]}
+                          value={formData[field.id as keyof typeof formData]}
                           onChange={(e) => setFormData({ ...formData, [field.id]: e.target.value })}
                         />
                       </div>

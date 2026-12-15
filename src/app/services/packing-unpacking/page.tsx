@@ -1,11 +1,12 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { PackageOpen, ShieldCheck, Box, CheckCircle2, ArrowRight, Layers, ArrowLeft } from 'lucide-react';
+import { PackageOpen, ShieldCheck, Box, CheckCircle2, ArrowRight, Layers } from 'lucide-react';
 import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
-  title: 'Premium Packing & Unpacking Services | Sunita Cargo',
+  alternates: { canonical: '/services/packing-unpacking' },
+  title: 'Premium Packing & Unpacking Services',
   description: 'High-quality packing services using 7-layer safety standards. We provide bubble wrap, customized crates, and corrugated sheets for maximum protection.',
 };
 
@@ -32,7 +33,7 @@ export default function PackingUnpackingPage() {
                 Expert <span className="text-purple-500">Packing</span> Services.
               </h1>
               <p className="text-xl text-white/70 font-medium mb-10 leading-relaxed">
-                We don't just put things in boxes. We engineer protection. Using premium materials and systematic labeling, we ensure your belongings survive any journey.
+                We don&apos;t just put things in boxes. We engineer protection. Using premium materials and systematic labeling, we ensure your belongings survive any journey.
               </p>
               <div className="flex gap-4">
                  <Link href="/contact" className="h-14 px-8 bg-primary hover:bg-primary/90 text-white font-bold rounded-full flex items-center justify-center transition-all shadow-lg">
@@ -49,7 +50,7 @@ export default function PackingUnpackingPage() {
               <section className="prose prose-lg dark:prose-invert max-w-none">
                  <h2 className="text-3xl font-black mb-6">Our 7-Layer Packing Standard</h2>
                  <p className="text-xl text-muted-foreground">
-                   Standard packing isn't enough for India's roads. We use a multi-layered approach for every fragile item to absorb shocks and prevent moisture damage.
+                   Standard packing isn&apos;t enough for India&apos;s roads. We use a multi-layered approach for every fragile item to absorb shocks and prevent moisture damage.
                  </p>
                  
                  <div className="grid sm:grid-cols-2 gap-6 my-12 not-prose">

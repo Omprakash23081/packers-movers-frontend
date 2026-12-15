@@ -16,22 +16,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://sunitacargopackersmovers.com"),
 
   title: {
-    default: "Best Packers and Movers in Nagpur | Safe House Shifting Services",
-    template: "%s | Sunita Cargo Packers Movers",
+    default: "Sunita Cargo Packers Movers",
+    template: "%s | Sunita Cargo",
   },
-
-  keywords: [
-    "Packers and movers in Nagpur",
-    "Best packers and movers in Nagpur",
-    "House shifting services in Nagpur",
-    "Moving companies in Nagpur",
-    "Office relocation services in Nagpur",
-    "Packers and movers near me",
-    "Car and bike transport services in Nagpur",
-  ],
-
-  description:
-    "Looking for the best packers and movers in Nagpur? Sunita Cargo offers affordable, professional house shifting, office relocation, and car transport services near you.",
 
   icons: {
     icon: [
@@ -44,46 +31,18 @@ export const metadata: Metadata = {
     ],
   },
 
-  openGraph: {
-    title: "Sunita Cargo Packers Movers Nagpur",
-    description:
-      "Trusted Packers and Movers in Nagpur offering home shifting, office relocation, vehicle transport and storage services across India.",
-    url: "https://sunitacargopackersmovers.com",
-    siteName: "Sunita Cargo Packers Movers",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Sunita Cargo Packers Movers Nagpur",
-      },
-    ],
-    locale: "en_IN",
-    type: "website",
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "Sunita Cargo Packers Movers",
-    description:
-      "Professional packers and movers services in Nagpur for safe relocation and transport.",
-    images: ["/og-image.jpg"],
-  },
-
   robots: {
     index: true,
     follow: true,
-  },
-  alternates: {
-    canonical: "https://sunitacargopackersmovers.com",
   },
 };
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "MovingCompany",
+  "@id": "https://sunitacargopackersmovers.com/#business",
   name: "Sunita Cargo Packers Movers",
-  image: "https://sunitacargopackersmovers.com/og-image.jpg",
+  image: "https://sunitacargopackersmovers.com/images/hero-bg.png",
   url: "https://sunitacargopackersmovers.com",
   telephone: "+917387661300",
   address: {

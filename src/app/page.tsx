@@ -1,3 +1,15 @@
+export const metadata = {
+  title: 'Packers and Movers in Nagpur',
+  description: 'Plan a move from Wadi, Nagpur. Compare home and office shifting, vehicle transport and storage options. Estimate your moving costs or request a written quote.',
+  alternates: { canonical: '/' },
+  openGraph: {
+    title: 'Sunita Cargo Packers Movers in Nagpur',
+    description: 'Plan a local or intercity move and request a quote from our Wadi team.',
+    url: '/',
+    images: ['/images/h3ero-bg.png'],
+  },
+};
+
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import HeroForm from '../components/home/HeroForm';

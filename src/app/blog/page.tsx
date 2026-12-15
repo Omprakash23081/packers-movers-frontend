@@ -1,7 +1,7 @@
 'use client';
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BookOpen, Search, ArrowRight, Clock, Star, Inbox } from 'lucide-react';
+import { BookOpen, Search, ArrowRight, Clock, Inbox } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -131,7 +131,7 @@ export default function BlogIndex() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 min-h-[400px]">
            <AnimatePresence mode="popLayout">
              {filteredPosts.length > 0 ? (
-               filteredPosts.map((post, i) => (
+               filteredPosts.map((post) => (
                  <motion.div
                    key={post.slug}
                    layout

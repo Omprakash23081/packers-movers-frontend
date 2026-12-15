@@ -5,7 +5,8 @@ import { ShieldCheck, Truck, Clock, Shield, CheckCircle2 } from 'lucide-react';
 import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
-  title: 'Safe Bike Transport Services | IBA Approved | Sunita Cargo',
+  alternates: { canonical: '/services/bike-transport' },
+  title: 'Safe Bike Transport Services | IBA Approved',
   description: '100% scratch-proof bike packing, specialized enclosed carriers, and full transit insurance. Trust Sunita Cargo for secure two-wheeler and superbike transport.',
 };
 
@@ -32,7 +33,7 @@ export default function BikeTransportPage() {
                 Premium <span className="text-primary">Bike Transport</span> Services.
               </h1>
               <p className="text-xl text-white/70 font-medium mb-10 leading-relaxed">
-                Whether it's a commuter scooter or a premium superbike, we provide scratch-proof packing and specialized enclosed carriers for secure delivery across India.
+                Whether it&apos;s a commuter scooter or a premium superbike, we provide scratch-proof packing and specialized enclosed carriers for secure delivery across India.
               </p>
               <div className="flex gap-4">
                  <Link href="/contact" className="h-14 px-8 bg-primary hover:bg-primary/90 text-white font-bold rounded-full flex items-center justify-center transition-all shadow-[0_0_30px_rgba(var(--primary),0.3)]">
@@ -50,7 +51,7 @@ export default function BikeTransportPage() {
               <section className="prose prose-lg dark:prose-invert max-w-none">
                  <h2 className="text-3xl font-black mb-6">Why Trust Us With Your Two-Wheeler?</h2>
                  <p className="lead text-xl text-muted-foreground">
-                   We know that your motorcycle is more than just a vehicle; it's a prized possession. Standard movers often load bikes alongside heavy furniture, leading to scratches and mirror damage. Sunita Cargo uses dedicated vehicle carriers.
+                   We know that your motorcycle is more than just a vehicle; it&apos;s a prized possession. Standard movers often load bikes alongside heavy furniture, leading to scratches and mirror damage. Sunita Cargo uses dedicated vehicle carriers.
                  </p>
                  
                  <div className="grid sm:grid-cols-2 gap-6 my-12 not-prose">

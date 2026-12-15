@@ -1,12 +1,8 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
+
 import { Button } from '@/components/ui/Button';
-import { 
-  CheckCircle2, Truck, ShieldCheck, Clock, MapPin, 
-  Phone, Star, Zap, Award, HelpCircle
-} from 'lucide-react';
+import { CheckCircle2, Truck, ShieldCheck, Clock, MapPin, Star, Zap, Award, HelpCircle } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import LocalBusinessSchema from '@/components/seo/LocalBusinessSchema';
 import FAQSchema from '@/components/seo/FAQSchema';
 
 const GoogleReviews = dynamic(() => import('@/components/home/GoogleReviews'));
@@ -14,8 +10,9 @@ const VisualProof = dynamic(() => import('@/components/home/VisualProof'));
 import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
-  title: 'Best Packers and Movers in Nagpur | 15+ Years Experience | Sunita Cargo',
-  description: 'Verified packers and movers in Nagpur. Get 100% safe house shifting, bike transport, and office relocation. 5-layer packing, IBA-approved fleet & transparent pricing.',
+  alternates: { canonical: '/packers-and-movers-nagpur' },
+  title: 'Local Shifting and Intercity Moves from Nagpur',
+  description: 'Moving from Nagpur? Plan pickup with our Wadi team, check packing and storage options and request a quote for your home, office or vehicle.',
 };
 
 export default function NagpurPage() {
@@ -29,7 +26,6 @@ export default function NagpurPage() {
 
   return (
     <div className="w-full">
-      <LocalBusinessSchema city="Nagpur" />
       <FAQSchema faqs={nagpurFaqs} />
 
       {/* Hero Section */}
@@ -43,7 +39,7 @@ export default function NagpurPage() {
               Trusted Packers and Movers in <span className="text-primary">Nagpur</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-3xl leading-relaxed font-medium">
-              Moving your home or office in Nagpur shouldn't be a nightmare. From <strong>Dharampeth</strong> to <strong>Manish Nagar</strong>, we offer safe, stress-free shifting with 15+ years of local expertise.
+              Moving your home or office in Nagpur shouldn&apos;t be a nightmare. From <strong>Dharampeth</strong> to <strong>Manish Nagar</strong>, we offer safe, stress-free shifting with 15+ years of local expertise.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
               <Button asChild size="lg" className="rounded-full shadow-apple h-14 px-8 text-lg font-bold">
@@ -71,7 +67,7 @@ export default function NagpurPage() {
               Why We Outperform National Brands in the Orange City
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Unlike generic aggregators, Sunita Cargo is a **local Nagpur-based moving company**. We don't outsource your move. Our permanent staff handles everything, ensuring local accountability.
+              Unlike generic aggregators, Sunita Cargo is a **local Nagpur-based moving company**. We don&apos;t outsource your move. Our permanent staff handles everything, ensuring local accountability.
             </p>
             
             <div className="space-y-6">
@@ -115,7 +111,7 @@ export default function NagpurPage() {
         <div className="w-full px-2 max-w-6xl mx-auto text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-black mb-6">Premium Shifting Services in Nagpur</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-medium">
-            Tailored logistics solutions designed to handle the unique challenges of Nagpur's terrain and traffic.
+            Tailored logistics solutions designed to handle the unique challenges of Nagpur&apos;s terrain and traffic.
           </p>
         </div>
         
@@ -143,7 +139,7 @@ export default function NagpurPage() {
       <section className="py-24 container mx-auto px-4 max-w-6xl">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-black mb-6">Moving Charges in Nagpur (2026)</h2>
-          <p className="text-muted-foreground font-medium italic">Honest pricing. No hidden "loading" surprises.</p>
+          <p className="text-muted-foreground font-medium italic">Honest pricing. No hidden &quot;loading&quot; surprises.</p>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">

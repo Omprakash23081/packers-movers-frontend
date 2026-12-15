@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Truck } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import Image from 'next/image';
 
@@ -20,8 +20,8 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Home', href: '/' },
-    { name: 'Services', href: '/#services' },
-    { name: 'About Us', href: '/#about' },
+    { name: 'Services', href: '/services' },
+    { name: 'About Us', href: '/about' },
     { name: 'Contact', href: '/contact' },
     { name: 'Track', href: '/track' },
     { name: 'Feedback', href: '/feedback' },

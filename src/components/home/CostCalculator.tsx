@@ -2,13 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Calculator, MapPin, Home, ArrowRightLeft,
-  IndianRupee, Info, Search, Loader2, Sparkles,
-  ChevronRight, CheckCircle2, Building2, Car
-} from 'lucide-react';
+import { Calculator, MapPin, Home, ArrowRightLeft, Info, Loader2, Sparkles, ChevronRight, CheckCircle2, Building2, Car } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Card } from '@/components/ui/Card';
 import { API_BASE_URL } from '@/lib/api-config';
 
 const CATEGORIES = [
@@ -213,7 +209,7 @@ export default function CostCalculator() {
           formattedData[item.category] = item.tiers;
         });
         setPricingData(formattedData);
-      } catch (error) {
+      } catch {
         // Handle silently
       }
     };

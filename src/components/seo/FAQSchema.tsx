@@ -10,6 +10,7 @@ interface FAQSchemaProps {
 }
 
 export default function FAQSchema({ faqs }: FAQSchemaProps) {
+  if (!faqs.length) return null;
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

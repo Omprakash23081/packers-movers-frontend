@@ -3,22 +3,13 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { MapPin, Search } from 'lucide-react';
 
-const cities = [
-  "Agra", "Ahmedabad", "Akola", "Allahabad", "Alwar", "Amravati", "Ambala", "Ankleshwar", "Aurangabad", "Banaras", 
-  "Bangalore", "Baroda", "Bhandara", "Bhiwandi", "Bhopal", "Bhubaneswar", "Bhuj", "Bikaner", "Calicut", 
-  "Chandigarh", "Chandrapur", "Chennai", "Chhindwara", "Cochin", "Coimbatore", "Cuttack", "Dehradun", "Delhi", "Dwarka", 
-  "Faridabad", "Gandhidham", "Ghaziabad", "Goa", "Gondia", "Greater Noida", "Gurgaon", "Guwahati", 
-  "Gwalior", "Haridwar", "Hisar", "Hubli", "Hyderabad", "Indore", "Jabalpur", "Jaipur", 
-  "Jammu", "Jamshedpur", "Jamnagar", "Jodhpur", "Kalighat", "Kanpur", "Kolhapur", "Kolkata", 
-  "Korba", "Kota", "Kottayam", "Lucknow", "Ludhiana", "Madurai", "Manesar", "Mangalore", 
-  "Meerut", "Mumbai", "Mysore", "Nagpur", "Nasik", "Navi Mumbai", "Neemrana", "Noida", 
-  "Panipat", "Patalganga", "Patna", "Pondicherry", "Port Blair", "Pune", "Raigarh", "Raipur", 
-  "Rajkot", "Ramtek", "Ranchi", "Renukoot", "Rourkela", "Rudrapur", "Secunderabad", "Shillong", 
-  "Siliguri", "Surat", "Tinsukia", "Tirupur", "Trichy", "Trivandrum", "Udaipur", "Vapi", 
-  "Varanasi", "Vijayawada", "Visakhapatnam", "Wardha", "Yavatmal"
-];
+import { cities as citySlugs } from '@/lib/locations';
+import { cityData, getCityTrait } from '@/lib/city-data';
 
-const DEFAULT_CITIES = ["Nagpur", "Raipur", "Jabalpur", "Bhopal", "Indore"];
+const cities = citySlugs.map(slug => getCityTrait(slug).name);
+const DEFAULT_CITIES = ['Nagpur', ...Object.keys(cityData)
+  .filter(slug => slug !== 'nagpur')
+  .map(slug => cityData[slug].name)];
 
 export default function LocationGrid() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -30,7 +21,7 @@ export default function LocationGrid() {
       return cities.filter(city => city.toLowerCase().includes(query));
     }
     if (showAll) return cities;
-    return cities.filter(city => DEFAULT_CITIES.includes(city));
+    return DEFAULT_CITIES;
   }, [searchQuery, showAll]);
 
   return (

@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
-import { Truck, Star, CheckCircle, MessageCircle, PhoneCall, ShieldCheck, Users, MapPin, Award } from 'lucide-react';
+import { Truck, Star, MessageCircle, PhoneCall, ShieldCheck, MapPin, Award } from 'lucide-react';
 import Image from 'next/image';
 
 export default function HeroContent() {
@@ -21,7 +21,7 @@ export default function HeroContent() {
 
       <div className="relative">
         <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black tracking-tight text-balance leading-tight relative z-10 text-white">
-          Safe & Hassle-Free <span className="text-primary">Shifting Services</span>
+          Packers and Movers <span className="text-primary">in Nagpur</span>
         </h1>
         {/* Moving Truck Animation - Optimized to run once for performance */}
         <motion.div

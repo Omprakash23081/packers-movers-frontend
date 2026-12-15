@@ -1,9 +1,10 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
-import { Truck, ShieldCheck, MapPin, Users, Award, Target, CheckCircle2 } from 'lucide-react';
+import { Truck, ShieldCheck, Users, Target, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about' },
   title: 'About Sunita Cargo | 15+ Years of Trust & Reliability',
   description: 'Learn about Sunita Cargo Packers Movers. An IBA-approved, ISO 9001:2015 certified relocation company with 15+ years of excellence in Nagpur and across India.',
 };
@@ -41,13 +42,13 @@ export default function AboutPage() {
           {/* Intro Section */}
           <section className="prose prose-lg dark:prose-invert max-w-none">
             <h2 className="text-3xl font-extrabold tracking-tight border-l-8 border-primary pl-6 mb-8 text-foreground">
-              Our Journey to Becoming India's Trusted Relocation Partner
+              Our Journey to Becoming India&apos;s Trusted Relocation Partner
             </h2>
             <p className="lead text-xl text-muted-foreground font-medium">
-              What started over 15 years ago with a single transport vehicle in Nagpur has now evolved into Sunita Cargo Packers Movers—one of India's most respected and technologically advanced logistics and relocation companies.
+              What started over 15 years ago with a single transport vehicle in Nagpur has now evolved into Sunita Cargo Packers Movers—one of India&apos;s most respected and technologically advanced logistics and relocation companies.
             </p>
             <p className="text-muted-foreground">
-              We recognized early on that moving isn't just about transporting boxes from Point A to Point B. It is an emotional transition. Families are uprooting their lives, and businesses are shifting their operations. Our mission was built on mitigating that stress through absolute transparency, zero-damage guarantees, and a highly trained in-house workforce.
+              We recognized early on that moving isn&apos;t just about transporting boxes from Point A to Point B. It is an emotional transition. Families are uprooting their lives, and businesses are shifting their operations. Our mission was built on mitigating that stress through absolute transparency, zero-damage guarantees, and a highly trained in-house workforce.
             </p>
             
             <div className="bg-primary/5 p-8 rounded-3xl border border-primary/20 my-10 not-prose flex flex-col md:flex-row gap-8 items-center">

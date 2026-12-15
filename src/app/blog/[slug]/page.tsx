@@ -1,4 +1,4 @@
-import { ArrowLeft, Clock, Calendar, User, Share2, Facebook, Twitter, Linkedin, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { Clock, Calendar, User, Share2, Facebook, Twitter, Linkedin, ChevronRight, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/Button';
@@ -8,34 +8,29 @@ import { blogContent } from '@/lib/blog-content';
 
 import { notFound } from 'next/navigation';
 
-export async function generateStaticParams() {
-  // These should match the slugs in your content calendar
-  return [
-    { slug: 'moving-charges-india-2024' },
-    { slug: 'pack-electronics-for-moving' },
-    { slug: 'iba-approved-packers-movers' },
-    { slug: 'avoid-movers-mistakes' },
-    { slug: 'nagpur-to-pune-relocation-guide' },
-    { slug: 'corporate-office-relocation-tips' }
-  ];
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(blogContent).map(slug => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const slug = params?.slug || '';
-  if (!slug) return { title: 'Blog | Sunita Cargo' };
-  
-  const title = slug.split('-').map(word => (word.charAt(0) || '').toUpperCase() + word.slice(1)).join(' ');
+type Props = { params: { slug: string } };
+
+export function generateMetadata({ params }: Props): Metadata {
+  const post = blogContent[params.slug];
+  if (!post) notFound();
+  const summary = post.content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   return {
-    title: `${title} | Relocation Guide | Sunita Cargo`,
-    description: `Expert guide on ${title.toLowerCase()}. Learn professional tips and strategies for a stress-free relocation with Sunita Cargo Packers Movers.`,
+    title: post.title,
+    description: summary.length > 160 ? summary.slice(0, 157).replace(/\s+\S*$/, '') + '...' : summary,
+    alternates: { canonical: '/blog/' + params.slug },
   };
 }
 
-export default function BlogPost({ params }: { params: { slug: string } }) {
-  const slug = params?.slug || '';
-  if (!slug) return notFound();
-  
-  const title = slug.split('-').map(word => (word.charAt(0) || '').toUpperCase() + word.slice(1)).join(' ');
+export default function BlogPost({ params }: Props) {
+  const post = blogContent[params.slug];
+  if (!post) notFound();
+  const { title } = post;
 
   return (
     <div className="min-h-screen pb-20">
@@ -79,10 +74,10 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
                         <span className="text-xs font-bold text-white drop-shadow-md">By Sunita Cargo Editorial</span>
                      </div>
                      <div className="flex items-center gap-2 text-white/90 text-xs font-medium drop-shadow-md">
-                        <Calendar size={14} /> {blogContent[params.slug]?.date || 'May 15, 2024'}
+                        <Calendar size={14} /> {post.date}
                      </div>
                      <div className="flex items-center gap-2 text-white/90 text-xs font-medium drop-shadow-md">
-                        <Clock size={14} /> {blogContent[params.slug]?.readTime || '8 Min Read'}
+                        <Clock size={14} /> {post.readTime}
                      </div>
                   </div>
                </header>
@@ -95,11 +90,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
             {/* Content Body */}
             <div className="lg:col-span-8 prose prose-lg dark:prose-invert max-w-none prose-headings:font-black prose-headings:tracking-tight prose-a:text-primary prose-strong:text-white">
-               {blogContent[params.slug] ? (
-                 <div dangerouslySetInnerHTML={{ __html: blogContent[params.slug].content }} />
-               ) : (
-                 <p className="lead text-xl text-white/70 font-medium">Article content not found.</p>
-               )}
+               <div dangerouslySetInnerHTML={{ __html: post.content }} />
                
                <p className="mt-10 pt-10 border-t border-white/10 text-white/70 italic">
                  We hope this guide helps you plan your next shift with confidence. For a more tailored estimate, use our instant cost calculator below.
@@ -124,7 +115,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
                   <div className="bg-[#0B1120] p-8 rounded-[2.5rem] border border-primary/20 shadow-2xl shadow-primary/5">
                      <h4 className="text-xl font-black text-white mb-4 leading-tight">Ready to Experience the Difference?</h4>
                      <p className="text-sm text-white/60 mb-8 font-medium leading-relaxed">
-                       Don't settle for mediocre service. Get a premium moving quote from Nagpur's highest-rated team.
+                       Don&apos;t settle for mediocre service. Get a premium moving quote from Nagpur&apos;s highest-rated team.
                      </p>
                      <Button asChild className="w-full h-14 rounded-2xl font-black text-lg shadow-xl shadow-primary/20">
                         <Link href="/#quote">Get Free Quote</Link>

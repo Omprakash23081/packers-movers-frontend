@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Building2, Clock, ShieldCheck, Zap, HardHat, Monitor } from 'lucide-react';
+import { Clock, ShieldCheck, Zap, HardHat, Monitor } from 'lucide-react';
 import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/services/office-relocation' },
   title: 'Corporate Office Relocation Services | Zero Downtime',
   description: 'Specialized corporate and office relocation services. We handle IT equipment, servers, and heavy office furniture with zero business disruption and strict timelines.',
 };

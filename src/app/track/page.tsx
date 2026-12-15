@@ -7,10 +7,23 @@ import { Search, Map, PackageCheck, Truck, Phone, ChevronRight, Clock, MapPin } 
 import { useSearchParams } from 'next/navigation';
 import { API_BASE_URL } from '@/lib/api-config';
 
+interface Shipment {
+  currentStatus: string;
+  trackingId: string;
+  origin: string;
+  destination: string;
+  vehicleNumber?: string;
+  driverName?: string;
+  driverPhone?: string;
+  updates: { status: string; timestamp: string; location: string }[];
+}
+
 export default function TrackShipment() {
   return (
     <Suspense fallback={
-      <div className="w-full h-screen flex items-center justify-center">
+      <div className="w-full h-screen flex flex-col gap-4 items-center justify-center">
+        <h1 className="text-3xl font-bold">Track your shipment</h1>
+        <p>Have your tracking ID ready to check your delivery status.</p>
         <PackageCheck className="w-12 h-12 text-primary animate-pulse" />
       </div>
     }>
@@ -22,7 +35,7 @@ export default function TrackShipment() {
 function TrackContent() {
   const searchParams = useSearchParams();
   const [trackingId, setTrackingId] = useState('');
-  const [shipment, setShipment] = useState<any>(null);
+  const [shipment, setShipment] = useState<Shipment | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -37,7 +50,7 @@ function TrackContent() {
 
     try {
       const res = await fetch(`${API_BASE_URL}/shipments/track/${id.toUpperCase()}`);
-      const data: any = await res.json();
+      const data = await res.json();
 
       if (data.success) {
         setShipment(data.data);
@@ -268,7 +281,7 @@ function TrackContent() {
                     <div className="animate-in fade-in slide-in-from-top-4 duration-500 space-y-4 pt-4 border-t border-white/5">
                       <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/30">Activity Records</h4>
                       <div className="space-y-3 relative pl-4 border-l border-white/5">
-                        {shipment.updates.slice().reverse().map((update: any, idx: number) => (
+                        {shipment.updates.slice().reverse().map((update, idx) => (
                           <div key={idx} className="flex flex-col gap-0.5">
                             <p className="text-xs font-bold text-white/80">{update.status}</p>
                             <div className="flex justify-between items-center text-[9px] text-white/40 uppercase font-black">

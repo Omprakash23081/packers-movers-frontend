@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Star, Quote, CheckCircle2 } from 'lucide-react';
+import { Star, CheckCircle2 } from 'lucide-react';
 import NextImage from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { API_BASE_URL } from '@/lib/api-config';
@@ -60,7 +60,8 @@ export default function ReviewsWidget() {
           const data = await res.json();
           if (data.success && data.feedbacks && data.feedbacks.length > 0) {
             // Map backend fields to component fields if necessary
-            const fetched = data.feedbacks.map((f: any) => ({
+            const feedbacks: Pick<typeof testimonials[number], '_id' | 'fullName' | 'message' | 'rating'>[] = data.feedbacks;
+            const fetched = feedbacks.map((f) => ({
               _id: f._id,
               fullName: f.fullName,
               message: f.message,
@@ -70,7 +71,7 @@ export default function ReviewsWidget() {
             }));
 
             setAllReviews(prev => {
-              const uniqueNew = fetched.filter((f: any) => !prev.some(p => p._id === f._id));
+              const uniqueNew = fetched.filter((f) => !prev.some(p => p._id === f._id));
               return [...uniqueNew, ...prev];
             });
           }

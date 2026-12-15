@@ -1,7 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Sunita Cargo Packers Movers',
+  alternates: { canonical: '/privacy' },
+  title: 'Privacy Policy',
   description: 'Privacy Policy for Sunita Cargo Packers Movers',
 };
 

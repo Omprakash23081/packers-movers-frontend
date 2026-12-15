@@ -27,7 +27,7 @@ export default function PricingGrid({ city = 'Nagpur' }: { city?: string }) {
         const data = await res.json();
         
         if (data && data.tiers) {
-          const mappedTiers = data.tiers.map((t: any, index: number) => ({
+          const mappedTiers = data.tiers.map((t: { type: string; costs: { upTo50km: string; upTo500km: string } }, index: number) => ({
             size: t.type.replace(' Home', ''),
             local: t.costs.upTo50km,
             intercity: t.costs.upTo500km,
@@ -42,7 +42,7 @@ export default function PricingGrid({ city = 'Nagpur' }: { city?: string }) {
           
           setTiers(mappedTiers);
         }
-      } catch (err) {
+      } catch {
         setError(true);
       } finally {
         setLoading(false);

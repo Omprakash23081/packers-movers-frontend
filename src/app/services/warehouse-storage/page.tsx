@@ -1,11 +1,12 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Warehouse, ShieldCheck, Clock, Lock, Thermometer, UserCheck } from 'lucide-react';
+import { ShieldCheck, Clock, Lock, Thermometer, UserCheck } from 'lucide-react';
 import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
-  title: 'Secure Warehouse & Storage Solutions | Sunita Cargo',
+  alternates: { canonical: '/services/warehouse-storage' },
+  title: 'Secure Warehouse & Storage Solutions',
   description: 'Safe, fire-proof, and CCTV-monitored warehouse storage services for households and businesses. Short-term and long-term storage available in Nagpur.',
 };
 

@@ -29,27 +29,8 @@ const REVIEWS = [
 ];
 
 export default function GoogleReviews() {
-  // Schema for Google Rich Snippets
-  const schemaData = {
-    "@context": "https://schema.org/",
-    "@type": "LocalBusiness",
-    "name": "Sunita Cargo Packers and Movers",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "bestRating": "5",
-      "ratingCount": "1200"
-    }
-  };
-
   return (
     <section className="py-24 bg-section/30 overflow-hidden">
-      {/* Injecting JSON-LD for Google Indexing */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
-      />
-      
       <div className="w-full px-0 sm:px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-16 px-4 sm:px-0 text-center md:text-left">
           <div className="max-w-2xl">

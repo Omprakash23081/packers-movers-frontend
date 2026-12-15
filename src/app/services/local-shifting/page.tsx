@@ -1,11 +1,12 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { MapPin, Clock, ShieldCheck, Truck, ArrowRight, Zap, CheckCircle2, ArrowLeft } from 'lucide-react';
+import { MapPin, Clock, ShieldCheck, Truck, Zap, CheckCircle2 } from 'lucide-react';
 import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
-  title: 'Fast Local Shifting Services | Same Day Delivery | Sunita Cargo',
+  alternates: { canonical: '/services/local-shifting' },
+  title: 'Fast Local Shifting Services | Same Day Delivery',
   description: 'Affordable and professional local moving services within your city. We ensure same-day completion and zero-damage transit for your household goods.',
 };
 
@@ -49,7 +50,7 @@ export default function LocalShiftingPage() {
               <section className="prose prose-lg dark:prose-invert max-w-none">
                  <h2 className="text-3xl font-black mb-6">Efficiency Meets Affordability</h2>
                  <p className="text-xl text-muted-foreground">
-                   Local moves don't have to be stressful. We specialize in navigating narrow city lanes and managing high-rise apartment logistics to ensure your move is completed within hours, not days.
+                   Local moves don&apos;t have to be stressful. We specialize in navigating narrow city lanes and managing high-rise apartment logistics to ensure your move is completed within hours, not days.
                  </p>
                  
                  <div className="grid sm:grid-cols-2 gap-6 my-12 not-prose">

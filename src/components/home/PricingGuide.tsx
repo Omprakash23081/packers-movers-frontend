@@ -44,7 +44,7 @@ export default function PricingGuide() {
           formattedData[item.category] = item.tiers;
         });
         setPricingData(formattedData);
-      } catch (error) {
+      } catch {
         // Handle error silently or show a UI notification
       } finally {
         setLoading(false);

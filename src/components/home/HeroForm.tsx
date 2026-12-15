@@ -50,7 +50,7 @@ export default function HeroForm() {
         const errorData = await response.json().catch(() => ({}));
         alert(`Error (${response.status}): ${errorData.message || "Something went wrong. Please try again."}`);
       }
-    } catch (err) {
+    } catch {
       alert("Failed to connect to server. Please check your internet or if the backend is running.");
     } finally {
       setLoading(false);

@@ -1,7 +1,7 @@
 'use client';
 import { motion } from 'framer-motion';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { Truck, Home, Building2, Warehouse, ChevronRight, Car, Bike, PackageOpen, Package, MapPin } from 'lucide-react';
+import { Truck, Home, Building2, Warehouse, ChevronRight, Car, Bike, PackageOpen, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import NextImage from 'next/image';
 import { TiltCard } from '@/components/ui/TiltCard';

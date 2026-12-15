@@ -47,7 +47,7 @@ export default function SlugQuoteForm({ originCity }: Props) {
         const errorData = await response.json();
         alert(`Error: ${errorData.message || 'Something went wrong. Please try again.'}`);
       }
-    } catch (error) {
+    } catch {
       alert('Failed to connect to the server. Please check if the backend is running.');
     } finally {
       setLoading(false);

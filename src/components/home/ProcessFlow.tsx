@@ -87,7 +87,7 @@ export default function ProcessFlow() {
         {/* Localized Content for SEO */}
         <div className="mt-20 text-center max-w-3xl mx-auto">
           <p className="text-sm text-white/40 italic font-medium leading-relaxed">
-            Proudly serving major cities including Nagpur, Pune, Mumbai, Bangalore, and Delhi NCR. Our nationwide network ensures that whether you're moving across the street or across the country, you get the same premium, 100% damage-free experience.
+            Proudly serving major cities including Nagpur, Pune, Mumbai, Bangalore, and Delhi NCR. Our nationwide network ensures that whether you&apos;re moving across the street or across the country, you get the same premium, 100% damage-free experience.
           </p>
         </div>
 

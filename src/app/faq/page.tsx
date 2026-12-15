@@ -6,7 +6,7 @@ import { Button } from '../../components/ui/Button';
 
 
 export const metadata: Metadata = {
-  title: 'Frequently Asked Questions (FAQ) | Sunita Cargo Packers Movers',
+  title: 'Frequently Asked Questions (FAQ)',
   description: 'Find answers to frequently asked questions about our shifting services, packing quality, costs, insurance claims, and vehicle transport. Contact us for custom queries.',
   alternates: {
     canonical: 'https://sunitacargopackersmovers.com/faq',

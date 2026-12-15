@@ -6,7 +6,7 @@ import { Button } from '../../components/ui/Button';
 
 
 export const metadata: Metadata = {
-  title: 'Our Shifting & Relocation Services | Sunita Cargo Packers Movers',
+  title: 'Our Shifting & Relocation Services',
   description: 'Explore the complete range of packing and moving services offered by Sunita Cargo Packers Movers. We offer home shifting, office relocation, car transport, bike transport, and warehouse storage solutions.',
   alternates: {
     canonical: 'https://sunitacargopackersmovers.com/services',

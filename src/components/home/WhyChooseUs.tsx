@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Truck, Clock, Package, Headphones, BadgeCheck, Zap, Globe } from 'lucide-react';
+import { ShieldCheck, Clock, Package, BadgeCheck, Zap } from 'lucide-react';
 
 const BENEFITS = [
   {
@@ -51,11 +51,11 @@ export default function WhyChooseUs() {
               <Zap size={14} /> The Sunita Cargo Advantage
             </div>
             <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-8 leading-tight">
-              Why We Are India's <br />
+              Why We Are India&apos;s <br />
               <span className="text-primary italic">Most Trusted</span> Movers.
             </h2>
             <p className="text-muted-foreground text-lg mb-10 leading-relaxed font-medium">
-              Relocation is more than just moving boxes; it's about moving lives. At Sunita Cargo Packers Movers, we blend decades of expertise with modern technology to deliver a stress-free shifting experience.
+              Relocation is more than just moving boxes; it&apos;s about moving lives. At Sunita Cargo Packers Movers, we blend decades of expertise with modern technology to deliver a stress-free shifting experience.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-4">

@@ -1,11 +1,12 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Truck, ShieldCheck, Clock, Users, ArrowRight, Zap, ArrowLeft } from 'lucide-react';
+import { Truck, ShieldCheck, Clock, Users, ArrowRight, Zap } from 'lucide-react';
 import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
-  title: 'Professional Loading & Unloading Services | Sunita Cargo',
+  alternates: { canonical: '/services/loading-unloading' },
+  title: 'Professional Loading & Unloading Services',
   description: 'Expert loading and unloading services for homes and offices. We use modern equipment to ensure zero-damage handling of heavy furniture and delicate items.',
 };
 
@@ -69,7 +70,7 @@ export default function LoadingUnloadingPage() {
               </section>
 
               <section>
-                 <h2 className="text-3xl font-black mb-8">What's Included?</h2>
+                 <h2 className="text-3xl font-black mb-8">What&apos;s Included?</h2>
                  <div className="grid sm:grid-cols-2 gap-4">
                     {[
                       "Dismantling of standard furniture",
