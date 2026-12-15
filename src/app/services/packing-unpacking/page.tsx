@@ -1,3 +1,4 @@
+import MovingFAQs from '@/components/seo/MovingFAQs';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,9 +7,14 @@ import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/services/packing-unpacking' },
-  title: 'Premium Packing & Unpacking Services',
-  description: 'High-quality packing services using 7-layer safety standards. We provide bubble wrap, customized crates, and corrugated sheets for maximum protection.',
+  title: 'Packing and Unpacking in Nagpur',
+  description: 'High-quality packing services using item-specific materials. We provide bubble wrap, customized crates, and corrugated sheets for maximum protection.',
 };
+
+const faqs = [
+  { question: "Which materials are used for packing?", answer: "The choice depends on the item. Discuss cartons for books, cushioning for glassware and corner protection for furniture." },
+  { question: "Does unpacking include furniture assembly?", answer: "List the items that need assembly and ask for this work and removal of packing materials to be included in the estimate." },
+];
 
 export default function PackingUnpackingPage() {
   return (
@@ -27,7 +33,7 @@ export default function PackingUnpackingPage() {
         <div className="container mx-auto px-4 sm:px-6 relative z-20">
            <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-500 text-[10px] font-black uppercase tracking-widest backdrop-blur-md mb-6">
-                <PackageOpen size={14} /> 7-Layer Protection
+                <PackageOpen size={14} /> Protective Packing
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tight leading-tight text-white mb-6">
                 Expert <span className="text-purple-500">Packing</span> Services.
@@ -48,7 +54,7 @@ export default function PackingUnpackingPage() {
         <div className="grid lg:grid-cols-12 gap-16">
            <div className="lg:col-span-8 space-y-16">
               <section className="prose prose-lg dark:prose-invert max-w-none">
-                 <h2 className="text-3xl font-black mb-6">Our 7-Layer Packing Standard</h2>
+                 <h2 className="text-3xl font-black mb-6">Our Protective Packing</h2>
                  <p className="text-xl text-muted-foreground">
                    Standard packing isn&apos;t enough for India&apos;s roads. We use a multi-layered approach for every fragile item to absorb shocks and prevent moisture damage.
                  </p>
@@ -115,6 +121,7 @@ export default function PackingUnpackingPage() {
            </div>
         </div>
       </div>
+      <MovingFAQs faqs={faqs} />
     </div>
   );
 }

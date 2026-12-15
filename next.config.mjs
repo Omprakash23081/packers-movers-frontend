@@ -3,6 +3,7 @@ const nextConfig = {
   compress: true,
   async redirects() {
     return [
+      { source: '/house-shifting-in-wadi-nagpur', destination: '/house-shifting-wadi-nagpur', permanent: true },
       { source: '/blog/nagpur-to-pune-shifting-guide', destination: '/blog/nagpur-to-pune-relocation-guide', permanent: true },
       { source: '/packers-movers-:place', destination: '/packers-and-movers-:place', permanent: true },
       { source: '/home-shifting-:place', destination: '/house-shifting-:place', permanent: true },

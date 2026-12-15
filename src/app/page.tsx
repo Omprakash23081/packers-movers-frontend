@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Packers and Movers in Nagpur',
+  title: { absolute: 'Packers and Movers in Nagpur | Sunita Cargo' },
   description: 'Plan a move from Wadi, Nagpur. Compare home and office shifting, vehicle transport and storage options. Estimate your moving costs or request a written quote.',
   alternates: { canonical: '/' },
   openGraph: {
@@ -19,9 +19,7 @@ const ServiceCards = dynamic(() => import('@/components/home/ServiceCards'));
 const TrackingBanner = dynamic(() => import('@/components/home/TrackingBanner'));
 const AboutUs = dynamic(() => import('@/components/home/AboutUs'));
 const Gallery = dynamic(() => import('@/components/home/Gallery'));
-const Stats = dynamic(() => import('@/components/home/Stats'));
 const ReviewsWidget = dynamic(() => import('@/components/home/ReviewsWidget'));
-const GoogleReviews = dynamic(() => import('@/components/home/GoogleReviews'));
 const VisualProof = dynamic(() => import('@/components/home/VisualProof'));
 const FAQ = dynamic(() => import('@/components/home/FAQ'));
 const ConnectWithUs = dynamic(() => import('@/components/home/ConnectWithUs'));
@@ -83,8 +81,6 @@ export default function Home() {
       <ProcessFlow />
       <AboutUs />
       <VideoTestimonials />
-      <GoogleReviews />
-      <Stats />
       <Gallery />
       <VisualProof />
       <ReviewsWidget />

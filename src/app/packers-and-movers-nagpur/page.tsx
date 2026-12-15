@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Metadata } from 'next';
 
 import { Button } from '@/components/ui/Button';
@@ -5,13 +6,12 @@ import { CheckCircle2, Truck, ShieldCheck, Clock, MapPin, Star, Zap, Award, Help
 import dynamic from 'next/dynamic';
 import FAQSchema from '@/components/seo/FAQSchema';
 
-const GoogleReviews = dynamic(() => import('@/components/home/GoogleReviews'));
 const VisualProof = dynamic(() => import('@/components/home/VisualProof'));
 import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/packers-and-movers-nagpur' },
-  title: 'Local Shifting and Intercity Moves from Nagpur',
+  title: 'Local and Intercity Moving in Nagpur',
   description: 'Moving from Nagpur? Plan pickup with our Wadi team, check packing and storage options and request a quote for your home, office or vehicle.',
 };
 
@@ -57,6 +57,10 @@ export default function NagpurPage() {
           <div className="absolute top-20 left-10 w-64 h-64 bg-primary/20 rounded-full blur-[100px]" />
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/20 rounded-full blur-[120px]" />
         </div>
+        <nav className="relative mt-6 flex flex-wrap justify-center gap-5 text-primary underline" aria-label="Nagpur services">
+          <Link href="/house-shifting-wadi-nagpur">House shifting in Wadi</Link>
+          <Link href="/car-transport-nagpur">Car transport in Nagpur</Link>
+        </nav>
       </section>
 
       {/* Differentiation Section */}
@@ -73,9 +77,9 @@ export default function NagpurPage() {
             <div className="space-y-6">
               {[
                 { title: 'Local Expertise', desc: 'We know the narrow lanes of Wadi and the traffic restrictions in Sitabuldi.' },
-                { title: 'Climate-Smart Packing', desc: 'Nagpur\'s 45°C heat requires specialized heat-resistant bubble wrap.' },
-                { title: 'Asset-Heavy Fleet', desc: 'We use our own IBA-approved enclosed containers for maximum safety.' },
-                { title: 'No Hidden Fees', desc: 'Clear, upfront quotes including all Nagpur entry and Octroi charges.' }
+                { title: 'Climate-Smart Packing', desc: 'Ask about early pickup slots for heat-sensitive items.' },
+                { title: 'Vehicle Access', desc: 'Share your gate and lane dimensions before choosing the truck.' },
+                { title: 'No Hidden Fees', desc: 'Ask for packing, transport, unloading and any extra charges in writing.' }
               ].map((item, i) => (
                 <div key={i} className="flex gap-4 group">
                   <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all shrink-0">
@@ -118,11 +122,11 @@ export default function NagpurPage() {
         <div className="w-full px-2 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {[
             { icon: <MapPin />, title: 'Local House Shifting', desc: 'Moving from Civil Lines to Narendra Nagar? We provide end-to-end local relocation.' },
-            { icon: <Truck />, title: 'Intercity Shifting', desc: 'Secure transit to Pune, Mumbai, Hyderabad via Samruddhi Mahamarg.' },
-            { icon: <ShieldCheck />, title: 'IBA Approved Transport', desc: 'Reliable vehicle transport with 100% insurance and tracking.' },
+            { icon: <Truck />, title: 'Intercity Shifting', desc: 'Plan pickup and delivery dates for Pune, Mumbai and Hyderabad.' },
+            { icon: <ShieldCheck />, title: 'Vehicle Transport', desc: 'Confirm the carrier type, handover point and insurance options.' },
             { icon: <Zap />, title: 'Office Relocation', desc: 'Minimal downtime shifting for businesses in MIHAN and Hingna.' },
             { icon: <Clock />, title: 'Storage & Warehouse', desc: 'Safe, CCTV-monitored storage in Wadi for short & long terms.' },
-            { icon: <Star />, title: 'Packing Expertise', desc: '5-layer scientific packing to protect against heat and impact.' }
+            { icon: <Star />, title: 'Packing Expertise', desc: 'protective packing to protect against heat and impact.' }
           ].map((service, i) => (
             <div key={i} className="p-10 rounded-3xl bg-background border border-border hover:border-primary/50 transition-all group">
               <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
@@ -187,7 +191,7 @@ export default function NagpurPage() {
             {nagpurFaqs.map((faq, i) => (
               <div key={i} className="p-8 rounded-3xl bg-background border border-border hover:border-primary/30 transition-all">
                 <h4 className="text-xl font-bold mb-4 flex gap-3">
-                  <span className="text-primary font-black">Q.</span> {faq.question}
+                  {faq.question}
                 </h4>
                 <p className="text-muted-foreground pl-8 text-sm leading-relaxed border-l-2 border-primary/20">{faq.answer}</p>
               </div>
@@ -203,7 +207,7 @@ export default function NagpurPage() {
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[150px] -z-0 translate-x-1/2 -translate-y-1/2" />
             <h2 className="text-4xl md:text-6xl font-black mb-8 text-white relative z-10">Ready for a Stress-Free Move in Nagpur?</h2>
             <p className="text-lg text-white/60 mb-12 max-w-2xl mx-auto font-medium relative z-10">
-              Join 10,000+ happy Nagpur families. No damage, no delays, only smooth transitions.
+              Share your moving date, pickup location and inventory for a Nagpur estimate.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-6 relative z-10">
               <Button asChild size="lg" className="rounded-full px-12 h-16 text-xl font-bold">
@@ -218,7 +222,6 @@ export default function NagpurPage() {
       </section>
 
       <VisualProof />
-      <GoogleReviews />
     </div>
   );
 }

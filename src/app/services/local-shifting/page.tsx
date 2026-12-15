@@ -1,3 +1,4 @@
+import MovingFAQs from '@/components/seo/MovingFAQs';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,9 +7,14 @@ import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/services/local-shifting' },
-  title: 'Fast Local Shifting Services | Same Day Delivery',
+  title: 'Local Shifting Services in Nagpur',
   description: 'Affordable and professional local moving services within your city. We ensure same-day completion and zero-damage transit for your household goods.',
 };
+
+const faqs = [
+  { question: "Can a local move be completed in a day?", answer: "Check both building access windows, the number of trips and the packing estimate before planning a same-day move." },
+  { question: "How do I prepare an apartment pickup?", answer: "Reserve the service lift and confirm parking, gate permissions and the loading point with the building manager." },
+];
 
 export default function LocalShiftingPage() {
   return (
@@ -118,6 +124,7 @@ export default function LocalShiftingPage() {
            </div>
         </div>
       </div>
+      <MovingFAQs faqs={faqs} />
     </div>
   );
 }

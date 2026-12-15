@@ -10,7 +10,7 @@ const BENEFITS = [
   },
   {
     icon: Package,
-    title: "7-Layer Packing Standard",
+    title: "Protective Packing",
     desc: "We use industrial-grade packing materials including bubble wrap, foam sheets, corrugated rolls, and moisture-proof stretch films to protect your prized possessions."
   },
   {

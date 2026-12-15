@@ -5,8 +5,8 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/about' },
-  title: 'About Sunita Cargo | 15+ Years of Trust & Reliability',
-  description: 'Learn about Sunita Cargo Packers Movers. An IBA-approved, ISO 9001:2015 certified relocation company with 15+ years of excellence in Nagpur and across India.',
+  title: 'Our Wadi Office in Nagpur',
+  description: 'Meet the Wadi, Nagpur team at Sunita Cargo Packers Movers and explore household moving, vehicle transport, office relocation and storage services.',
 };
 
 export default function AboutPage() {
@@ -48,23 +48,9 @@ export default function AboutPage() {
               What started over 15 years ago with a single transport vehicle in Nagpur has now evolved into Sunita Cargo Packers Movers—one of India&apos;s most respected and technologically advanced logistics and relocation companies.
             </p>
             <p className="text-muted-foreground">
-              We recognized early on that moving isn&apos;t just about transporting boxes from Point A to Point B. It is an emotional transition. Families are uprooting their lives, and businesses are shifting their operations. Our mission was built on mitigating that stress through absolute transparency, zero-damage guarantees, and a highly trained in-house workforce.
+              We recognized early on that moving isn&apos;t just about transporting boxes from Point A to Point B. It is an emotional transition. Families are uprooting their lives, and businesses are shifting their operations. Our mission was built on mitigating that stress through absolute transparency, protective wrapping, and a highly trained in-house workforce.
             </p>
             
-            <div className="bg-primary/5 p-8 rounded-3xl border border-primary/20 my-10 not-prose flex flex-col md:flex-row gap-8 items-center">
-               <div className="w-full md:w-1/3">
-                  <div className="text-5xl font-black text-primary mb-2">10k+</div>
-                  <div className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Successful Moves</div>
-               </div>
-               <div className="w-full md:w-1/3">
-                  <div className="text-5xl font-black text-primary mb-2">15+</div>
-                  <div className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Years Experience</div>
-               </div>
-               <div className="w-full md:w-1/3">
-                  <div className="text-5xl font-black text-primary mb-2">99%</div>
-                  <div className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Damage-Free Rate</div>
-               </div>
-            </div>
           </section>
 
           {/* Why We Stand Out */}
@@ -79,7 +65,7 @@ export default function AboutPage() {
                 { icon: Truck, title: "100% In-House Fleet", desc: "We never outsource your belongings to third-party transporters. Our dedicated fleet of enclosed, weather-proof containers ensures total accountability." },
                 { icon: ShieldCheck, title: "IBA Approved & Insured", desc: "We hold rigorous certifications including ISO 9001:2015 and IBA approval, ensuring bank-level security and compliance for every transit." },
                 { icon: Users, title: "Permanent Verified Staff", desc: "Unlike aggregators who hire daily wage laborers, our packing crew consists of background-verified, permanently employed professionals." },
-                { icon: Target, title: "Scientific Packing", desc: "We utilize specialized materials including 5-layer corrugated sheets, anti-static wraps for electronics, and custom wooden crates for fragile art." }
+                { icon: Target, title: "Scientific Packing", desc: "We utilize specialized materials including corrugated sheets, anti-static wraps for electronics, and custom wooden crates for fragile art." }
               ].map((feature, i) => (
                 <div key={i} className="bg-section/30 p-8 rounded-3xl border border-border group hover:border-primary/50 transition-all">
                   <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
@@ -109,7 +95,7 @@ export default function AboutPage() {
           <section className="text-center pb-12">
              <h2 className="text-3xl font-black mb-6">Experience a Stress-Free Move Today</h2>
              <p className="text-muted-foreground mb-8 text-lg max-w-2xl mx-auto">
-               Join thousands of happy families and corporate clients who trust Sunita Cargo for their relocation needs.
+               Speak with our Wadi team about your pickup date and destination.
              </p>
              <Link href="/contact" className="inline-flex items-center justify-center h-16 px-10 rounded-full bg-primary text-white font-bold text-lg hover:bg-primary/90 transition-all shadow-[0_0_40px_rgba(var(--primary),0.3)]">
                Get Your Free Quote Now

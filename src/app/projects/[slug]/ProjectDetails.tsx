@@ -248,7 +248,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
                     </div>
                   ))}
                 </div>
-                <p className="text-sm font-bold opacity-80">Join 10k+ Happy Customers</p>
+                <p className="text-sm font-bold opacity-80">Discuss your move with our Nagpur team</p>
               </div>
             </motion.div>
           </aside>

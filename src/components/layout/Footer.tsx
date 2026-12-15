@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MapPin, Phone, Mail, ChevronRight, Facebook, Twitter, Instagram, Linkedin, Star } from 'lucide-react';
+import { MapPin, Phone, Mail, ChevronRight, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
 import Image from 'next/image';
 
 export default function Footer() {
@@ -13,7 +13,7 @@ export default function Footer() {
             <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/30 rounded-full blur-[80px]" />
             <div className="mb-8 md:mb-0 relative z-10">
               <h3 className="text-3xl md:text-4xl font-extrabold text-white mb-3 tracking-tight">Ready for a stress-free move?</h3>
-              <p className="text-white/70 text-lg font-medium">Join 10,000+ happy families. Get your instant quote in 2 minutes.</p>
+              <p className="text-white/70 text-lg font-medium">Call our Wadi office or request a moving estimate online.</p>
             </div>
             <div className="flex flex-col md:flex-row gap-6 md:gap-4 items-center relative z-10 w-full md:w-auto mt-8 md:mt-0">
               <Link href="/contact" className="w-full md:w-auto">
@@ -47,12 +47,7 @@ export default function Footer() {
               </span>
             </Link>
 
-            <div className="flex items-center gap-2 mt-1 bg-white/5 w-fit px-3 py-1.5 rounded-full border border-white/10">
-              <div className="flex text-yellow-500 gap-0.5">
-                {[1, 2, 3, 4, 5].map(i => <Star key={i} size={14} fill="currentColor" />)}
-              </div>
-              <span className="text-xs font-bold text-white/90 tracking-wide">4.9/5 on Google</span>
-            </div>
+
 
             <p className="text-sm leading-relaxed max-w-sm text-white/60 font-medium">
               India&apos;s premium packing and moving service. We handle your belongings with the utmost care, ensuring safe, secure, and on-time deliveries.

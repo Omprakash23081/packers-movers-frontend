@@ -30,7 +30,7 @@ export default function TrackingBanner() {
               <Truck className="w-4 h-4 text-emerald-400" /> Verified Fleet
             </div>
             <div className="hidden sm:flex items-center gap-2 text-sm font-semibold text-blue-100 bg-black/20 px-3 py-1.5 rounded-full border border-white/10">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" /> 100% Safe
+              <ShieldCheck className="w-4 h-4 text-emerald-400" /> Shipment Updates
             </div>
             <Link href="/track">
               <Button className="bg-yellow-400 text-blue-900 px-8 rounded-full font-bold hover:bg-yellow-300 hover:scale-105 transition-all shadow-[0_0_20px_rgba(250,204,21,0.3)] border-none">

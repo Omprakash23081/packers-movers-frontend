@@ -1,6 +1,7 @@
-export const blogContent: Record<string, { title: string, date: string, readTime: string, content: string }> = {
+export const blogContent: Record<string, { title: string, shortTitle: string, date: string, readTime: string, content: string }> = {
   "moving-charges-india-2024": {
     title: "The Ultimate Guide to Moving Charges in India (2024)",
+    shortTitle: 'Moving Charges in India (2024)',
     date: "May 10, 2024",
     readTime: "8 Min Read",
     content: `
@@ -24,13 +25,14 @@ export const blogContent: Record<string, { title: string, date: string, readTime
   },
   "pack-electronics-for-moving": {
     title: "How to Safely Pack Electronics for a Long-Distance Move",
+    shortTitle: 'Packing Electronics for a Long Move',
     date: "May 12, 2024",
     readTime: "5 Min Read",
     content: `
       <h2>The Risks of Moving Electronics</h2>
       <p>Modern electronics like 65-inch OLED TVs, desktop computers, and smart home appliances are incredibly fragile. A single bump in a poorly sprung truck can crack a screen or dislodge internal components.</p>
-      <h2>The 5-Layer Scientific Packing Method</h2>
-      <p>At Sunita Cargo, we utilize a proprietary 5-layer packing system specifically designed for electronics:</p>
+      <h2>Packing Materials for Electronics</h2>
+      <p>At Sunita Cargo, we select materials to suit each electronic item:</p>
       <ol>
         <li><strong>Anti-Static Wrap:</strong> Prevents static electricity buildup that can fry circuit boards.</li>
         <li><strong>High-Density Bubble Wrap:</strong> Two layers of large-bubble wrap to absorb shock.</li>
@@ -44,6 +46,7 @@ export const blogContent: Record<string, { title: string, date: string, readTime
   },
   "iba-approved-packers-movers": {
     title: "IBA Approved Packers and Movers: Why It Matters",
+    shortTitle: 'Choosing an IBA Approved Mover',
     date: "May 15, 2024",
     readTime: "6 Min Read",
     content: `
@@ -60,6 +63,7 @@ export const blogContent: Record<string, { title: string, date: string, readTime
   },
   "avoid-movers-mistakes": {
     title: "7 Mistakes to Avoid When Hiring Packers and Movers",
+    shortTitle: '7 Mistakes to Avoid When Hiring Movers',
     date: "May 18, 2024",
     readTime: "7 Min Read",
     content: `
@@ -77,6 +81,7 @@ export const blogContent: Record<string, { title: string, date: string, readTime
   },
   "nagpur-to-pune-relocation-guide": {
     title: "Nagpur to Pune: A Complete Relocation Case Study",
+    shortTitle: 'Nagpur to Pune Moving Case Study',
     date: "May 20, 2024",
     readTime: "10 Min Read",
     content: `
@@ -85,7 +90,7 @@ export const blogContent: Record<string, { title: string, date: string, readTime
       <h2>Case Study: The Sharma Family's Move</h2>
       <p>Mr. Sharma needed to relocate his 3 BHK apartment and a sedan from Nagpur to Wakad, Pune.</p>
       <h3>Day 1: Packing</h3>
-      <p>Our team of 5 expert packers arrived at his Dharampeth residence at 9 AM. By 4 PM, all household goods were securely packed using our 5-layer method. The sedan was loaded onto a dedicated car-carrier trailer at 6 PM.</p>
+      <p>Our team of 5 expert packers arrived at his Dharampeth residence at 9 AM. By 4 PM, all household goods were securely packed with protective wrapping. The sedan was loaded onto a dedicated car-carrier trailer at 6 PM.</p>
       <h3>Day 2: Transit</h3>
       <p>Using our GPS tracking, Mr. Sharma monitored his goods as they traveled overnight via the expressway. The closed-container truck ensured no dust or weather damage.</p>
       <h3>Day 3: Delivery & Unpacking</h3>
@@ -94,6 +99,7 @@ export const blogContent: Record<string, { title: string, date: string, readTime
   },
   "corporate-office-relocation-tips": {
     title: "Corporate Relocation: Minimizing Business Downtime",
+    shortTitle: 'Office Moves with Less Downtime',
     date: "May 22, 2024",
     readTime: "6 Min Read",
     content: `

@@ -3,7 +3,6 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import { Truck, Star, MessageCircle, PhoneCall, ShieldCheck, MapPin, Award } from 'lucide-react';
-import Image from 'next/image';
 
 export default function HeroContent() {
   return (
@@ -70,27 +69,9 @@ export default function HeroContent() {
         ))}
       </div>
 
-      {/* Trust Signals Avatar Stack */}
-      <div className="flex items-center gap-4 pt-4 border-t border-white/10">
-        <div className="flex -space-x-3 sm:-space-x-4">
-          {[1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="w-8 h-8 sm:w-12 sm:h-12 rounded-full border-2 border-[#12141a] bg-[#1a1d25] flex items-center justify-center overflow-hidden shadow-xl ring-1 ring-white/5">
-              <div className="w-full h-full bg-gradient-to-br from-white/10 to-transparent flex items-center justify-center">
-                <Image src="/images/avatar-placeholder.svg" alt="" width={48} height={48} className="opacity-60 scale-90" aria-hidden="true" />
-              </div>
-            </div>
-          ))}
-          <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full border-2 border-[#12141a] bg-accent text-white flex items-center justify-center text-[8px] sm:text-[10px] font-black shadow-xl ring-1 ring-white/5 z-10 uppercase" aria-label="More than 500 customers">
-            500+
-          </div>
-        </div>
-        <div className="flex flex-col justify-center">
-          <div className="flex text-yellow-500 gap-1 mb-1" aria-label="5 star rating">
-            {[1, 2, 3, 4, 5].map(i => <Star key={i} size={14} fill="currentColor" className="drop-shadow-[0_0_10px_rgba(234,179,8,0.4)]" aria-hidden="true" />)}
-          </div>
-          <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.25em] text-white/50 leading-none">Trusted by 500+ Families</span>
-        </div>
-      </div>
+      <a href="/house-shifting-wadi-nagpur" className="inline-block font-semibold text-white underline underline-offset-4">
+        Planning a move in Wadi, Nagpur?
+      </a>
     </motion.div>
   );
 }

@@ -33,7 +33,7 @@ export const projects: Project[] = [
     ],
     process: [
       { step: 'Pre-move Survey', detail: 'Conducted a detailed audit of all high-value items and furniture.' },
-      { step: 'Systematic Packing', detail: 'Used 5-layer corrugated sheets and bubble wrap for maximum protection.' },
+      { step: 'Systematic Packing', detail: 'Used corrugated sheets and bubble wrap for maximum protection.' },
       { step: 'Safe Loading', detail: 'Utilized specialized tail-lift trucks for heavy furniture.' },
       { step: 'Unpacking & Setup', detail: 'Completed assembly of all furniture and organized items as per floor plan.' }
     ],
@@ -160,7 +160,7 @@ export const projects: Project[] = [
       'Door-to-door delivery'
     ],
     process: [
-      { step: 'Packing', detail: 'Used 7-layer safety packing for long-distance durability.' },
+      { step: 'Packing', detail: 'Used protective packing for long-distance durability.' },
       { step: 'Loading', detail: 'Weighted balance loading to prevent shifts during highway transit.' },
       { step: 'Transit', detail: '800km journey completed in 36 hours with dual-driver rotation.' },
       { step: 'Delivery', detail: 'Unpacked and placed all items in the new Mumbai apartment.' }

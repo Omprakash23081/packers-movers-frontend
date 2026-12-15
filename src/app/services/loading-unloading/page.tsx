@@ -1,3 +1,4 @@
+import MovingFAQs from '@/components/seo/MovingFAQs';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,9 +7,14 @@ import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/services/loading-unloading' },
-  title: 'Professional Loading & Unloading Services',
+  title: 'Loading and Unloading in Nagpur',
   description: 'Expert loading and unloading services for homes and offices. We use modern equipment to ensure zero-damage handling of heavy furniture and delicate items.',
 };
+
+const faqs = [
+  { question: "Can I book labour for my own truck?", answer: "Give the team the vehicle type, arrival time and inventory so they can confirm crew availability and the scope of work." },
+  { question: "What affects unloading costs?", answer: "Heavy items, stairs, carry distance and waiting time can change the crew size and duration." },
+];
 
 export default function LoadingUnloadingPage() {
   return (
@@ -107,6 +113,7 @@ export default function LoadingUnloadingPage() {
            </div>
         </div>
       </div>
+      <MovingFAQs faqs={faqs} />
     </div>
   );
 }

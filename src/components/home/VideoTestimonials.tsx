@@ -98,7 +98,7 @@ export default function VideoTestimonials() {
                 {/* Right Side: Brand Info */}
                 <div className="w-[55%] h-full bg-primary p-4 md:p-6 flex flex-col justify-center text-white relative whitespace-normal">
                   <div className="text-[9px] md:text-[10px] font-black leading-tight mb-3 opacity-95 uppercase italic line-clamp-4">
-                    NAGPUR&apos;S MOST TRUSTED PACKERS & MOVERS. 15+ YEARS OF EXCELLENCE. 100% SAFE TRANSIT GUARANTEED.
+                    HOUSE SHIFTING, OFFICE MOVES AND VEHICLE TRANSPORT FROM WADI, NAGPUR.
                   </div>
                   <div className="mt-2">
                     <h4 className="text-[10px] md:text-[11px] font-black uppercase mb-1 truncate">{item.clientName}</h4>

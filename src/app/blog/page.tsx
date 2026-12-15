@@ -17,7 +17,7 @@ const POSTS = [
   },
   {
     title: "How to Safely Pack Electronics for a Long-Distance Move",
-    excerpt: "Your laptops, TVs, and appliances need more than just bubble wrap. Discover our 5-layer scientific packing method for sensitive electronics.",
+    excerpt: "Your laptops, TVs, and appliances need more than just bubble wrap. Discover our protective packing method for sensitive electronics.",
     category: "Relocation Tips",
     readTime: "5 min read",
     date: "May 12, 2024",

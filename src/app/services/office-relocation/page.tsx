@@ -1,3 +1,4 @@
+import MovingFAQs from '@/components/seo/MovingFAQs';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,9 +7,14 @@ import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/services/office-relocation' },
-  title: 'Corporate Office Relocation Services | Zero Downtime',
+  title: 'Office Relocation Services in Nagpur',
   description: 'Specialized corporate and office relocation services. We handle IT equipment, servers, and heavy office furniture with zero business disruption and strict timelines.',
 };
+
+const faqs = [
+  { question: "How can we limit downtime?", answer: "Group workstations by team and label boxes by destination desk. Agree on the shutdown window, building access and priority equipment with your IT team." },
+  { question: "What should the office inventory include?", answer: "Count desks, chairs, screens, printers, cabinets and cartons. List oversized items separately and send the floor plans for both locations." },
+];
 
 export default function OfficeRelocationPage() {
   return (
@@ -103,21 +109,7 @@ export default function OfficeRelocationPage() {
                 </div>
               </section>
 
-              <section>
-                 <h2 className="text-3xl font-black mb-8">Frequently Asked Questions</h2>
-                 <div className="space-y-4">
-                    {[
-                      { q: "Can you move our business without disrupting working hours?", a: "Yes. We specialize in 'Zero Downtime' relocations, executing the move during weekends, holidays, or overnight shifts." },
-                      { q: "How do you handle confidential documents?", a: "We use specialized hard plastic crates with tamper-proof security seals. Only authorized personnel from your company can seal and unseal them." },
-                      { q: "Do you provide temporary storage for office assets?", a: "Yes, we offer secure, climate-controlled warehousing for surplus furniture, old records, or temporary holding during office renovations." }
-                    ].map((faq, i) => (
-                      <div key={i} className="p-6 rounded-2xl bg-section/50 border border-border">
-                         <h4 className="font-bold text-lg mb-2 flex gap-2"><span className="text-primary">Q.</span> {faq.q}</h4>
-                         <p className="text-muted-foreground text-sm leading-relaxed pl-6">{faq.a}</p>
-                      </div>
-                    ))}
-                 </div>
-              </section>
+              <MovingFAQs faqs={faqs} />
            </div>
 
            {/* Sidebar */}

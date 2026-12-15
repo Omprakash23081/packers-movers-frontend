@@ -20,51 +20,7 @@ export default function FeedbackPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const [feedbacks, setFeedbacks] = useState<Feedback[]>([
-    {
-      _id: 'v1',
-      fullName: 'Vikram Singh',
-      rating: 5,
-      message: 'Moved my 3BHK from Nagpur to Hyderabad. The team was extremely professional and handled the heavy furniture with ease. Highly recommend Sunita Cargo!',
-      createdAt: new Date().toISOString()
-    },
-    {
-      _id: 'v2',
-      fullName: 'Anjali Deshpande',
-      rating: 5,
-      message: 'Great service for local shifting in Nagpur. They arrived on time and finished the packing and loading in record time. Zero damages!',
-      createdAt: new Date(Date.now() - 86400000).toISOString()
-    },
-    {
-      _id: 'v3',
-      fullName: 'Rajesh Khanna',
-      rating: 5,
-      message: 'Excellent bike transport service. My Royal Enfield reached Delhi in 5 days without a single scratch. The GPS tracking was very helpful.',
-      createdAt: new Date(Date.now() - 172800000).toISOString()
-    },
-    {
-      _id: 'v4',
-      fullName: 'Suresh Menon',
-      rating: 5,
-      message: 'Professional office relocation service. They shifted our IT equipment with extreme care over the weekend. We were up and running by Monday morning.',
-      createdAt: new Date(Date.now() - 259200000).toISOString()
-    },
-    {
-      _id: 'v5',
-      fullName: 'Priya Sharma',
-      rating: 5,
-      message: 'Used their warehouse storage for 3 months while my new house was being ready. Very clean and secure facility. My goods were returned in perfect condition.',
-      createdAt: new Date(Date.now() - 345600000).toISOString()
-    },
-    {
-      _id: 'v6',
-      fullName: 'Amitabh Gupta',
-      rating: 5,
-      message: 'Nagpur to Bangalore move was flawless. The packing quality was superior to any other movers I have used before. Transparent pricing and no hidden costs.',
-      createdAt: new Date(Date.now() - 432000000).toISOString()
-    }
-
-  ]);
+  const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
   const [loadingFeedbacks, setLoadingFeedbacks] = useState(true);
 
   const [formData, setFormData] = useState({
@@ -307,7 +263,7 @@ export default function FeedbackPage() {
             <div className="bg-primary/5 border border-primary/10 p-8 rounded-3xl">
               <h3 className="text-2xl font-black mb-4">Why your feedback matters?</h3>
               <p className="text-muted-foreground leading-relaxed font-medium mb-6">
-                We review every single piece of feedback to ensure we maintain our 99% customer satisfaction rate and 4.9/5 star Google rating.
+                Tell us what went well and where our team could improve packing, pickup or delivery.
               </p>
               <div className="flex items-center gap-4 text-sm font-bold text-primary">
                 <ShieldCheck size={20} />
@@ -332,14 +288,7 @@ export default function FeedbackPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 md:px-0">
               {feedbacks.map((fb) => (
                 <div key={fb._id} className="w-[96%] mx-auto sm:w-full bg-[#0B1224] backdrop-blur-xl p-6 sm:p-8 rounded-[2rem] border border-white/5 relative overflow-hidden group shadow-2xl">
-                  {/* Google Logo */}
-                  <div className="absolute top-5 right-5 opacity-40">
-                    <svg className="w-5 h-5 fill-white" viewBox="0 0 24 24">
-                      <path d="M12.48 10.92v3.28h7.84c-.24 1.84-2.16 5.4-7.84 5.4-4.8 0-8.72-3.96-8.72-8.6s3.92-8.6 8.72-8.6c2.8 0 4.64 1.16 5.68 2.16l2.6-2.6C19.12 1.28 16.08 0 12.48 0 5.6 0 0 5.6 0 12.48s5.6 12.48 12.48 12.48c7.2 0 11.92-5.04 11.92-12.16 0-.8-.08-1.44-.24-2.08h-11.68z" />
-                    </svg>
-                  </div>
 
-                  {/* Header: User Info */}
                   <div className="flex items-center gap-4 mb-5">
                     <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-primary/20 shrink-0">
                       <NextImage
@@ -374,10 +323,7 @@ export default function FeedbackPage() {
                     &quot;{fb.message}&quot;
                   </p>
 
-                  {/* Verified Badge */}
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[10px] font-black uppercase tracking-widest">
-                    Verified Customer
-                  </div>
+
                 </div>
               ))}
             </div>

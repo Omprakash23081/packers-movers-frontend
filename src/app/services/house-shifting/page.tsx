@@ -1,3 +1,4 @@
+import MovingFAQs from '@/components/seo/MovingFAQs';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,9 +7,15 @@ import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/services/house-shifting' },
-  title: 'Premium House Shifting Services | 100% Safe Relocation',
-  description: 'Stress-free, secure, and affordable home relocation services. Multi-layer packing, zero-damage guarantee, and dedicated move managers. Get a free quote today.',
+  title: 'House Shifting Services in Nagpur',
+  description: 'Stress-free, secure, and affordable home relocation services. Multi-layer packing, protective wrapping, and dedicated move managers. Get a free quote today.',
 };
+
+const faqs = [
+  { question: "How long does a local house move take?", answer: "A small move may fit into one day. Share both floor numbers, lift access and an inventory so the team can estimate packing and unloading time." },
+  { question: "Will furniture need dismantling?", answer: "Measure doorways and lift openings for beds and wardrobes. Confirm dismantling and reassembly charges before booking." },
+  { question: "What should I keep with me?", answer: "Set aside keys, documents, medicines and a bag of essentials for your first night." },
+];
 
 export default function HouseShiftingPage() {
   return (
@@ -56,7 +63,7 @@ export default function HouseShiftingPage() {
                  
                  <div className="grid sm:grid-cols-2 gap-6 my-12 not-prose">
                     {[
-                      { icon: Box, title: "5-Layer Scientific Packing", desc: "We use edge guards, bubble wrap, stretch film, corrugated sheets, and heavy-duty cartons to ensure zero impact damage." },
+                      { icon: Box, title: "protective packing", desc: "We use edge guards, bubble wrap, stretch film, corrugated sheets, and heavy-duty cartons to ensure zero impact damage." },
                       { icon: UserCheck, title: "Dedicated Move Manager", desc: "You get a single point of contact who supervises the crew, answers your questions, and ensures timelines are met." },
                       { icon: ShieldCheck, title: "Transparent Pricing", desc: "No last-minute 'loading charges' or toll fee surprises. The quote we provide is the final price you pay." },
                       { icon: PackageCheck, title: "Unpacking & Setup", desc: "We don't just dump boxes. We unpack, assemble basic furniture, and help you set up your new home." }
@@ -148,21 +155,7 @@ export default function HouseShiftingPage() {
                  </div>
               </section>
 
-              <section>
-                 <h2 className="text-3xl font-black mb-8">Frequently Asked Questions</h2>
-                 <div className="space-y-4">
-                    {[
-                      { q: "How long does a local house shift take?", a: "For a standard 2 BHK within the same city, the entire process of packing, moving, and unpacking usually takes 4-8 hours." },
-                      { q: "Do you provide packing materials, or do I need to buy them?", a: "We bring all necessary premium packing materials (cartons, bubble wrap, tape) on moving day. It is all included in your final quote." },
-                      { q: "Will you dismantle and reassemble my AC and beds?", a: "Yes, our team includes trained personnel to dismantle standard beds, dining tables, and basic electronics. For complex AC or Geyser installations, we can arrange dedicated technicians upon request." }
-                    ].map((faq, i) => (
-                      <div key={i} className="p-6 rounded-2xl bg-section/50 border border-border">
-                         <h4 className="font-bold text-lg mb-2 flex gap-2"><span className="text-primary">Q.</span> {faq.q}</h4>
-                         <p className="text-muted-foreground text-sm leading-relaxed pl-6">{faq.a}</p>
-                      </div>
-                    ))}
-                 </div>
-              </section>
+              <MovingFAQs faqs={faqs} />
            </div>
 
            {/* Sidebar */}

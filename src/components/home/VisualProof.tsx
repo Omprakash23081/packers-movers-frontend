@@ -7,7 +7,7 @@ import Link from 'next/link';
 const MOMENTS = [
   {
     title: "Advanced Logistics Fleet",
-    desc: "Our GPS-enabled enclosed container trucks ensure 100% safety and real-time tracking for intercity vehicle and home relocation.",
+    desc: "Our GPS-enabled enclosed container trucks provide weather protection and tracking for intercity vehicle and home relocation.",
     icon: <Truck size={24} />,
     color: "from-blue-500/20 to-transparent",
     image: "/images/vehicle-transport.png",
@@ -16,7 +16,7 @@ const MOMENTS = [
   },
   {
     title: "Certified Packing Experts",
-    desc: "With 15+ years of ground-level experience, our team uses specialized 7-layer packing for fragile households and industrial machinery.",
+    desc: "With 15+ years of ground-level experience, our team uses specialized protective packing for fragile households and industrial machinery.",
     icon: <Users size={24} />,
     color: "from-primary/20 to-transparent",
     image: "/images/house-shifting.png",

@@ -1,3 +1,4 @@
+import MovingFAQs from '@/components/seo/MovingFAQs';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,9 +7,15 @@ import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/services/car-transport' },
-  title: 'Safe Car Transport Services | Enclosed Carriers',
+  title: 'Car Carrier Services in Nagpur',
   description: 'Looking for reliable car transport? We offer door-to-door car pickup, closed car carrier trucks, 100% transit insurance, and GPS tracking across India.',
 };
+
+const faqs = [
+  { question: "Can I leave personal belongings in the car?", answer: "Remove loose items and valuables before pickup. Check the interior and boot with the driver at handover." },
+  { question: "What should I record at pickup?", answer: "Take dated photographs of each side and note existing marks, the odometer reading and the keys handed over on the condition report." },
+  { question: "Can you move a low-clearance car?", answer: "Share the model, ground clearance and any modifications before booking. Confirm ramp access and the carrier type with the transporter." },
+];
 
 export default function CarTransportPage() {
   return (
@@ -113,21 +120,7 @@ export default function CarTransportPage() {
                 <p className="text-xs text-muted-foreground mt-6 text-center">* Pricing depends on distance. Contact us for exact quote.</p>
               </section>
 
-              <section>
-                 <h2 className="text-3xl font-black mb-8">Frequently Asked Questions</h2>
-                 <div className="space-y-4">
-                    {[
-                      { q: "Can I pack personal belongings in the car?", a: "For safety and legal reasons, we strictly advise against keeping personal belongings in the car. It can damage the interior during transit and is not covered by insurance." },
-                      { q: "How much fuel should I leave in the car?", a: "Please leave only about 1/4th tank of fuel. This is enough for loading and unloading, while keeping the weight down and minimizing fire hazards." },
-                      { q: "Do you transport luxury/vintage cars?", a: "Yes, we handle luxury and vintage cars. We use specialized enclosed carriers with hydraulic lifts to ensure zero scraping for low-clearance vehicles." }
-                    ].map((faq, i) => (
-                      <div key={i} className="p-6 rounded-2xl bg-section/50 border border-border">
-                         <h4 className="font-bold text-lg mb-2 flex gap-2"><span className="text-primary">Q.</span> {faq.q}</h4>
-                         <p className="text-muted-foreground text-sm leading-relaxed pl-6">{faq.a}</p>
-                      </div>
-                    ))}
-                 </div>
-              </section>
+              <MovingFAQs faqs={faqs} />
            </div>
 
            {/* Sidebar */}

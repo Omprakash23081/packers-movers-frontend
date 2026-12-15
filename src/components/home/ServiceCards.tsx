@@ -8,7 +8,7 @@ import { TiltCard } from '@/components/ui/TiltCard';
 const services = [
   {
     title: 'Household Shifting',
-    description: 'Safe and secure home relocation across India. We handle your furniture and delicate items with absolute care and 5-layer packing.',
+    description: 'Safe and secure home relocation across India. We handle your furniture and delicate items with absolute care and protective packing.',
     icon: Home,
     href: '/services/house-shifting',
     color: 'text-primary',
@@ -53,7 +53,7 @@ const services = [
   },
   {
     title: 'Packing & Unpacking',
-    description: 'Premium quality packing materials including customized crates, bubble wraps, and corrugated boxes for 100% safety.',
+    description: 'Premium quality packing materials including customized crates, bubble wraps, and corrugated boxes for fragile items.',
     icon: PackageOpen,
     href: '/services/packing-unpacking',
     color: 'text-purple-500',

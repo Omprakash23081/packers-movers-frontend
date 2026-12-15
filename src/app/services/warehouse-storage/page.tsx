@@ -1,3 +1,4 @@
+import MovingFAQs from '@/components/seo/MovingFAQs';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,9 +7,14 @@ import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/services/warehouse-storage' },
-  title: 'Secure Warehouse & Storage Solutions',
+  title: 'Warehouse Storage Services in Nagpur',
   description: 'Safe, fire-proof, and CCTV-monitored warehouse storage services for households and businesses. Short-term and long-term storage available in Nagpur.',
 };
+
+const faqs = [
+  { question: "How much space will I need?", answer: "Share the number and dimensions of cartons, furniture and appliances along with the expected storage period." },
+  { question: "What should I confirm before storing goods?", answer: "Ask for the inventory receipt, access arrangements, minimum rental period and charges for collection and return delivery." },
+];
 
 export default function WarehousePage() {
   return (
@@ -101,6 +107,7 @@ export default function WarehousePage() {
            </div>
         </div>
       </div>
+      <MovingFAQs faqs={faqs} />
     </div>
   );
 }

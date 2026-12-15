@@ -1,3 +1,4 @@
+import MovingFAQs from '@/components/seo/MovingFAQs';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,9 +7,14 @@ import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/services/bike-transport' },
-  title: 'Safe Bike Transport Services | IBA Approved',
+  title: 'Bike Transport Services in Nagpur',
   description: '100% scratch-proof bike packing, specialized enclosed carriers, and full transit insurance. Trust Sunita Cargo for secure two-wheeler and superbike transport.',
 };
+
+const faqs = [
+  { question: "How do I prepare my bike for collection?", answer: "Remove detachable accessories and ask the carrier for its fuel and handover instructions before collection." },
+  { question: "How is the cost calculated?", answer: "Share the make, model, origin, destination and date. Ask for packing, pickup and delivery costs separately." },
+];
 
 export default function BikeTransportPage() {
   return (
@@ -56,7 +62,7 @@ export default function BikeTransportPage() {
                  
                  <div className="grid sm:grid-cols-2 gap-6 my-12 not-prose">
                     {[
-                      { icon: Shield, title: "Scratch-Proof Packing", desc: "4-layer foam, bubble wrap, and corrugated sheet protection for the chassis and fuel tank." },
+                      { icon: Shield, title: "Scratch-Proof Packing", desc: "Foam padding, bubble wrap, and corrugated sheet protection for the chassis and fuel tank." },
                       { icon: Truck, title: "Enclosed Carriers", desc: "Your bike travels inside weather-proof, enclosed metal containers, safe from dust and rain." },
                       { icon: CheckCircle2, title: "Wheel Chocks & Tie-Downs", desc: "We use specialized hydraulic lifts to load your bike and heavy-duty nylon straps to keep it immobile." },
                       { icon: Clock, title: "GPS Tracking", desc: "Track the real-time location of your motorcycle while it is in transit." }
@@ -91,21 +97,7 @@ export default function BikeTransportPage() {
                  </div>
               </section>
 
-              <section>
-                 <h2 className="text-3xl font-black mb-8">Frequently Asked Questions</h2>
-                 <div className="space-y-4">
-                    {[
-                      { q: "Do I need to empty the fuel tank?", a: "Yes, for safety and compliance with transport regulations, the fuel tank must be drained prior to transport to prevent fire hazards." },
-                      { q: "Can you transport superbikes?", a: "Absolutely. We have specialized equipment and highly trained handlers experienced in safely transporting high-end superbikes (Ducati, Harley Davidson, Kawasaki) and heavy cruisers." },
-                      { q: "Is my bike insured during transit?", a: "Yes, we offer comprehensive transit insurance that covers your vehicle against any unforeseen accidents or damages during the journey." }
-                    ].map((faq, i) => (
-                      <div key={i} className="p-6 rounded-2xl bg-section/50 border border-border">
-                         <h4 className="font-bold text-lg mb-2">Q. {faq.q}</h4>
-                         <p className="text-muted-foreground text-sm leading-relaxed">{faq.a}</p>
-                      </div>
-                    ))}
-                 </div>
-              </section>
+              <MovingFAQs faqs={faqs} />
            </div>
 
            {/* Sidebar */}

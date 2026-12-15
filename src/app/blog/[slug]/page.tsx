@@ -21,7 +21,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!post) notFound();
   const summary = post.content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   return {
-    title: post.title,
+    title: { absolute: post.shortTitle + ' | Sunita Cargo' },
     description: summary.length > 160 ? summary.slice(0, 157).replace(/\s+\S*$/, '') + '...' : summary,
     alternates: { canonical: '/blog/' + params.slug },
   };

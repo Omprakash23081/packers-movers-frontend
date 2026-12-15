@@ -13,7 +13,6 @@ import RouteMatrix from '@/components/seo/RouteMatrix';
 import PricingGrid from '@/components/home/PricingGrid';
 
 const CostCalculator = dynamic(() => import('@/components/home/CostCalculator'));
-const GoogleReviews = dynamic(() => import('@/components/home/GoogleReviews'));
 const VisualProof = dynamic(() => import('@/components/home/VisualProof'));
 import SlugQuoteForm from '@/components/forms/SlugQuoteForm';
 
@@ -98,6 +97,7 @@ export default function DynamicSEOPage({ params }: Props) {
   const cityKey = (data.type === 'service-city' || data.type === 'locality') ? data.city : data.from;
   const cityTrait = getCityTrait(cityKey);
   const showHomePrices = !isRoute && ['house-shifting', 'packers-and-movers'].includes(data.service);
+  const nagpurCar = slug === 'car-transport-nagpur';
   const mainTitle = data.type === 'route'
     ? `${serviceName} from ${originCity} to ${targetCity}`
     : data.type === 'locality'
@@ -171,6 +171,15 @@ export default function DynamicSEOPage({ params }: Props) {
           {/* Left Column (Main SEO Content) */}
           <div className="lg:col-span-8 space-y-20 order-3 lg:order-1">
 
+            {nagpurCar && (
+              <section className="space-y-5">
+                <h2 className="text-3xl font-bold">Arranging car pickup in Nagpur</h2>
+                <p>For pickup near Wadi or along Amravati Road, share the exact gate location with our Wadi team. If a carrier cannot turn into your lane, confirm a nearby handover point and who will move the car there.</p>
+                <h3 className="text-xl font-semibold">Before handing over the keys</h3>
+                <p>Record the odometer and existing marks on a dated inspection sheet. Agree on pickup and delivery locations, carrier type, loading charges and insurance terms in writing.</p>
+                <Link className="inline-block text-primary underline" href="/projects/luxury-car-transport-nagpur-pune">See a Nagpur to Pune car transport project</Link>
+              </section>
+            )}
             {showHomePrices && (
             <div className="space-y-8">
                <div className="flex items-center gap-4">
@@ -296,7 +305,7 @@ export default function DynamicSEOPage({ params }: Props) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
               { step: '01', title: 'Free Asset Survey', desc: 'Our experts conduct a detailed audit of your belongings to provide a fixed-price, transparent quotation with no hidden charges.', icon: <Box size={20}/> },
-              { step: '02', title: '5-Layer Premium Packing', desc: 'Items are wrapped in multiple layers of protection, including heavy-duty sheets and waterproof film to withstand all weather conditions.', icon: <Settings size={20}/> },
+              { step: '02', title: 'protective packing', desc: 'Items are wrapped in multiple layers of protection, including heavy-duty sheets and waterproof film to withstand all weather conditions.', icon: <Settings size={20}/> },
               { step: '03', title: 'Safe Loading & Transit', desc: `Securely loaded into specialized moving containers with GPS monitoring for real-time updates as your goods move ${isRoute ? "between cities" : "locally"}.`, icon: <Navigation size={20}/> },
               { step: '04', title: 'Unpacking & Setup', desc: 'On arrival, our team doesn’t just unload; we help you set up your new home or office exactly how you want it.', icon: <Heart size={20}/> }
             ].map((item, idx) => (
@@ -337,7 +346,7 @@ export default function DynamicSEOPage({ params }: Props) {
              ] : generateLocalizedFAQs(data.city!, serviceName, targetLocality)).map((faq, i) => (
                 <div key={i} className="p-8 rounded-3xl border border-border bg-section/20 hover:bg-section/40 transition-all duration-300">
                   <h4 className="font-bold text-lg mb-3 flex gap-3">
-                    <span className="text-primary font-black">Q.</span> {faq.question}
+                    {faq.question}
                   </h4>
                   <p className="text-muted-foreground pl-7 text-sm leading-relaxed border-l-2 border-primary/20">{faq.answer}</p>
                 </div>
@@ -371,6 +380,7 @@ export default function DynamicSEOPage({ params }: Props) {
            )}
            <div className="flex flex-wrap gap-5 mt-5 text-primary font-semibold">
              {data.service !== 'packers-and-movers' && <Link href={'/packers-and-movers-' + cityKey}>Moving in {cityTrait.name}</Link>}
+             {cityKey === 'nagpur' && <Link href="/house-shifting-wadi-nagpur">House shifting in Wadi</Link>}
              <Link href="/services">Compare moving services</Link>
              <Link href="/faq">Packing and delivery FAQs</Link>
              <Link href="/contact">Request a written quote</Link>
@@ -379,7 +389,6 @@ export default function DynamicSEOPage({ params }: Props) {
       </section>
 
       <VisualProof />
-      <GoogleReviews />
     </div>
   );
 }

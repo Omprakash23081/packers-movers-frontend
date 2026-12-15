@@ -44,6 +44,7 @@ const localBusinessSchema = {
   name: "Sunita Cargo Packers Movers",
   image: "https://sunitacargopackersmovers.com/images/hero-bg.png",
   url: "https://sunitacargopackersmovers.com",
+  areaServed: { "@type": "City", name: "Nagpur" },
   telephone: "+917387661300",
   address: {
     "@type": "PostalAddress",

@@ -11,7 +11,7 @@ const STEPS = [
   },
   {
     title: "Scientific Packing",
-    desc: "Our trained crew arrives with premium materials. We use 4-layer packing for fragile items and heavy-duty wraps for furniture.",
+    desc: "Our trained crew arrives with premium materials. We use protective packing for fragile items and heavy-duty wraps for furniture.",
     icon: Package,
     color: "from-purple-500 to-pink-500"
   },
@@ -87,7 +87,7 @@ export default function ProcessFlow() {
         {/* Localized Content for SEO */}
         <div className="mt-20 text-center max-w-3xl mx-auto">
           <p className="text-sm text-white/40 italic font-medium leading-relaxed">
-            Proudly serving major cities including Nagpur, Pune, Mumbai, Bangalore, and Delhi NCR. Our nationwide network ensures that whether you&apos;re moving across the street or across the country, you get the same premium, 100% damage-free experience.
+            For a move from Nagpur to Pune, Mumbai, Bangalore or Delhi NCR, confirm the pickup date, delivery window and unloading arrangements with our Wadi team.
           </p>
         </div>
 
