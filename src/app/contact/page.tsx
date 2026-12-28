@@ -1,23 +1,26 @@
 'use client';
+import OfficeMap, { officeAddress, directions } from '@/components/OfficeMap';
 import { useState } from 'react';
+import { MapPin, Phone, Mail, Loader2, CheckCircle, Clock, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
-import { MapPin, Phone, Mail, Loader2, CheckCircle } from 'lucide-react';
-import { motion } from 'framer-motion';
+import PageHero from '@/components/layout/PageHero';
 import { API_BASE_URL } from '@/lib/api-config';
 
 export default function ContactUs() {
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
-    phone: ''
+    phone: '',
+    message: '',
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg('');
 
     try {
       const response = await fetch(`${API_BASE_URL}/quotes`, {
@@ -26,25 +29,27 @@ export default function ContactUs() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          ...formData,
-          firstName: formData.fullName,
+          fullName: formData.fullName.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          firstName: formData.fullName.trim(),
           lastName: '',
           movingFrom: 'Contact Page',
           movingTo: 'Contact Page',
           serviceType: 'Inquiry',
-          message: 'General Inquiry via Contact Page' // Default message since field is removed
+          message: formData.message.trim() || 'General Inquiry via Contact Page',
         }),
       });
 
       if (response.ok) {
         setSubmitted(true);
-        setFormData({ fullName: '', email: '', phone: '' });
+        setFormData({ fullName: '', email: '', phone: '', message: '' });
       } else {
-        const errorData = await response.json();
-        alert(`Error: ${errorData.message || 'Something went wrong. Please try again.'}`);
+        const errorData = await response.json().catch(() => null);
+        setErrorMsg(errorData?.message || 'Something went wrong. Please call +91 7387661300.');
       }
     } catch {
-      alert('Failed to connect to the server. Please check if the backend is running.');
+      setErrorMsg('Failed to connect to the server. Please try again or call +91 7387661300.');
     } finally {
       setLoading(false);
     }
@@ -53,204 +58,230 @@ export default function ContactUs() {
   const contactItems = [
     {
       icon: MapPin,
-      title: "Head Office (Nagpur)",
-      detail: "Plot No. 78 B, Sariputra Housing Society, Ganesh Nagar, Dawalameti, Amravati Road, Wadi, Nagpur, Maharashtra 440023",
-      bgColor: "bg-blue-500/15",
-      borderColor: "border-blue-500/30",
-      iconBg: "bg-blue-500/20",
-      iconColor: "text-blue-400"
+      title: 'Head Office (Nagpur)',
+      detail: officeAddress,
+      href: directions,
     },
     {
       icon: Phone,
-      title: "24/7 Helpline",
-      detail: "+91 7387661300",
-      isLink: true,
-      link: "tel:+917387661300",
-      bgColor: "bg-indigo-500/15",
-      borderColor: "border-indigo-500/30",
-      iconBg: "bg-indigo-500/20",
-      iconColor: "text-indigo-400"
+      title: '24/7 Helpline',
+      detail: '+91 7387661300',
+      href: 'tel:+917387661300',
     },
     {
       icon: Mail,
-      title: "Email Address",
-      detail: "info.sunitacargopackersmovers@gmail.com",
-      isLink: true,
-      link: "mailto:info.sunitacargopackersmovers@gmail.com",
-      bgColor: "bg-purple-500/15",
-      borderColor: "border-purple-500/30",
-      iconBg: "bg-purple-500/20",
-      iconColor: "text-purple-400"
-    }
+      title: 'Email Address',
+      detail: 'info.sunitacargopackersmovers@gmail.com',
+      href: 'mailto:info.sunitacargopackersmovers@gmail.com',
+    },
+    {
+      icon: Clock,
+      title: 'Working Hours',
+      detail: 'Open 24 Hours, 7 Days a Week (Survey by appointment)',
+    },
   ];
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
-    <div className="w-full min-h-screen bg-[#0c0d10] text-white selection:bg-indigo-500/30">
-      {/* Background Effects */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full opacity-30 bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.15),transparent_65%)]" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px]" />
-        <div className="absolute top-1/2 left-0 w-[300px] h-[300px] bg-indigo-500/10 rounded-full blur-[100px]" />
-      </div>
-
-      <div className="relative z-10">
-        <section className="pt-20 pb-16 text-center">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+    <div className="w-full sm:pb-20">
+      <PageHero
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+        badge={
+          <>
+            <Phone size={14} /> 24/7 Relocation Support
+          </>
+        }
+        title={
+          <>
+            Get in <span className="text-primary">Touch</span>
+          </>
+        }
+        description="Drop us a message or call our Wadi, Nagpur office for a free pre-move survey, written quote, or shipment support."
+        actions={
+          <>
+            <a
+              href="#contact-form"
+              className="inline-flex h-12 items-center justify-center rounded-xl bg-blue-600 px-7 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-colors hover:bg-blue-700 max-sm:px-4 max-sm:text-center"
             >
-              <div className="inline-flex items-center rounded-full border border-indigo-500/30 bg-indigo-500/10 px-4 py-1.5 text-[10px] font-black text-indigo-400 mb-6 uppercase tracking-[0.2em] backdrop-blur-md">
-                Contact Our Experts
-              </div>
-              <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-6 text-white leading-[0.9]">
-                Get in <span className="text-indigo-500">Touch</span>
-              </h1>
-              <p className="text-base md:text-lg text-white/50 mb-10 max-w-2xl mx-auto leading-relaxed">
-                We&apos;re here to make your relocation seamless. Drop us a message or call our 24/7 hotline for instant support from our Nagpur team.
+              Send a Message
+            </a>
+            <a
+              href="tel:+917387661300"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-bold text-white transition-colors hover:border-primary/50 hover:bg-white/10 max-sm:px-4 max-sm:text-center"
+            >
+              <Phone size={16} className="text-primary" /> Call +91 7387661300
+            </a>
+          </>
+        }
+      />
+
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+        <div className="grid grid-cols-1 items-start gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Contact Details */}
+          <div id="contact-details" className="space-y-4 sm:space-y-6 lg:col-span-5">
+            <div>
+              <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-3xl">
+                Contact Information
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-400 sm:text-base">
+                Reach out for house shifting, office relocation, vehicle transport, or updates on an active shipment.
               </p>
-              <div className="flex flex-wrap justify-center gap-4">
-                <Button 
-                  onClick={() => scrollToSection('contact-form')}
-                  className="rounded-2xl bg-indigo-500 hover:bg-indigo-600 px-8 h-14 font-black text-xs tracking-[0.2em] uppercase shadow-xl shadow-indigo-500/20 active:scale-95 transition-all"
-                >
-                  Get in Touch
-                </Button>
-                <Button 
-                  onClick={() => scrollToSection('contact-details')}
-                  variant="outline"
-                  className="rounded-2xl border-white/20 hover:bg-white/5 px-8 h-14 font-black text-xs tracking-[0.2em] uppercase active:scale-95 transition-all"
-                >
-                  Connect Info
-                </Button>
-              </div>
-            </motion.div>
-          </div>
-        </section>
+            </div>
 
-        <section className="pb-24 w-full px-2">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto items-start">
-
-            {/* Contact Details */}
-            <motion.div
-              id="contact-details"
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="space-y-6"
-            >
-              <div>
-                <h2 className="text-3xl font-black text-indigo-400 tracking-tighter mb-6 underline decoration-indigo-500/30 underline-offset-8">Contact Information</h2>
-                <p className="text-white/40 mb-8 leading-relaxed max-w-lg">
-                  Whether you need a quick quote for house shifting, have a question about your ongoing transit, or want to partner with us, our dedicated team in Nagpur is always ready to assist.
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                {contactItems.map((item, idx) => {
-                  const CardWrapper = item.isLink ? 'a' : 'div';
-                  return (
-                    <CardWrapper
-                      key={idx}
-                      href={item.isLink ? item.link : undefined}
-                      className={`block group ${item.isLink ? 'cursor-pointer' : ''}`}
-                    >
-                      <Card className={`group border-white/10 ${item.bgColor} backdrop-blur-3xl hover:bg-white/[0.2] transition-all duration-300 rounded-[2rem] overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)] ${item.borderColor} hover:${item.borderColor.replace('30', '60')}`}>
-                        <CardContent className="p-6 flex items-start gap-5">
-                          <div className={`w-12 h-12 rounded-2xl ${item.iconBg} flex items-center justify-center border border-white/10 ${item.iconColor} group-hover:scale-110 group-hover:bg-white group-hover:text-indigo-600 transition-all duration-500 shadow-lg`}>
-                            <item.icon size={22} />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h3 className="font-black text-[10px] uppercase tracking-widest text-white/40 mb-1">{item.title}</h3>
-                            <p className={`text-lg font-bold text-white group-hover:text-white transition-colors block leading-tight break-words whitespace-pre-wrap ${item.isLink ? 'underline-offset-4 decoration-white/20' : ''}`}>
-                              {item.detail}
-                            </p>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </CardWrapper>
-                  );
-                })}
-              </div>
-            </motion.div>
-
-            {/* Contact Form */}
-            <motion.div
-              id="contact-form"
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="relative"
-            >
-              <div className="absolute -inset-1 bg-indigo-500/15 rounded-[2.5rem] blur-2xl opacity-40" />
-              <Card className="relative border-white/20 bg-white/[0.12] backdrop-blur-[100px] p-8 md:p-10 rounded-[2.5rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.8)] overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl" />
-
-                <h3 className="text-2xl font-black text-indigo-400 tracking-tighter mb-8 flex items-center gap-3">
-                  <span className="w-8 h-1 bg-indigo-500 rounded-full shadow-[0_0_10px_rgba(99,102,241,0.5)]" />
-                  Send Us a Message
-                </h3>
-
-                {submitted ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-10 space-y-6"
-                  >
-                    <div className="w-24 h-24 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto border border-emerald-500/30 shadow-[0_0_30px_rgba(16,185,129,0.3)]">
-                      <CheckCircle size={44} className="text-emerald-400" />
+            <div className="space-y-4">
+              {contactItems.map((item) => {
+                const Icon = item.icon;
+                const inner = (
+                  <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-section p-4 sm:p-5 transition-colors hover:border-primary/50">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
+                      <Icon size={20} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 break-words text-sm font-semibold leading-relaxed text-white sm:text-base">
+                        {item.detail}
+                      </p>
                     </div>
-                    <div className="space-y-2">
-                      <h3 className="text-3xl font-black text-white tracking-tighter">Transmission Successful!</h3>
-                      <p className="text-white/50 max-w-xs mx-auto text-sm">Your inquiry has been received. Our Nagpur team will connect with you soon.</p>
-                    </div>
-                    <Button
-                      onClick={() => setSubmitted(false)}
-                      variant="outline"
-                      className="rounded-2xl border-white/20 hover:bg-white/10 px-8 h-14 font-bold text-[10px] tracking-widest uppercase text-white hover:text-white"
-                    >
-                      SEND ANOTHER MESSAGE
-                    </Button>
-                  </motion.div>
+                  </div>
+                );
+
+                return item.href ? (
+                  <a key={item.title} href={item.href} className="block">
+                    {inner}
+                  </a>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    {[
-                      { id: 'fullName', label: 'Full Name', placeholder: 'Enter Full Name', type: 'text' },
-                      { id: 'email', label: 'Email Address', placeholder: 'Enter Email Address', type: 'email' },
-                      { id: 'phone', label: 'Phone Number', placeholder: 'Enter Phone Number', type: 'tel' }
-                    ].map((field) => (
-                      <div key={field.id} className="space-y-2">
-                        <label htmlFor={field.id} className="text-[10px] font-black text-white/40 ml-1 uppercase tracking-widest">{field.label}</label>
-                        <input
-                          id={field.id}
-                          type={field.type}
-                          className="w-full h-14 px-6 rounded-2xl border border-white/25 bg-indigo-950/20 focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 outline-none transition-all text-white font-bold placeholder:text-white/20"
-                          placeholder={field.placeholder}
-                          required
-                          value={formData[field.id as keyof typeof formData]}
-                          onChange={(e) => setFormData({ ...formData, [field.id]: e.target.value })}
-                        />
-                      </div>
-                    ))}
-
-                    <Button type="submit" size="lg" className="w-full h-16 text-[11px] font-black uppercase tracking-[0.2em] rounded-2xl bg-indigo-500 hover:bg-indigo-600 shadow-xl shadow-indigo-500/30 active:scale-[0.98] transition-all border-none" disabled={loading}>
-                      {loading ? <Loader2 className="animate-spin mr-2" /> : "Transmit Request"}
-                    </Button>
-                  </form>
-                )}
-              </Card>
-            </motion.div>
-
+                  <div key={item.title}>{inner}</div>
+                );
+              })}
+            </div>
+            <OfficeMap compact />
           </div>
-        </section>
-      </div>
+
+          {/* Contact Form */}
+          <div id="contact-form" className="scroll-mt-28 lg:col-span-7">
+            <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-section p-4 shadow-2xl sm:p-10">
+              <h2 className="mb-2 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                Send Us a Message
+              </h2>
+              <p className="mb-4 sm:mb-7 text-sm text-slate-400">
+                Share your contact details and our Nagpur team will get back to you promptly.
+              </p>
+
+              {submitted ? (
+                <div className="space-y-4 sm:space-y-5 py-10 text-center">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15">
+                    <CheckCircle size={32} className="text-emerald-400" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-white">Message Sent!</h3>
+                    <p className="mx-auto max-w-sm text-sm text-slate-300">
+                      Thank you for contacting Sunita Cargo. Our Nagpur team will reach out to you soon.
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    variant="outline"
+                    className="h-11 rounded-xl border-white/20 px-6 text-xs font-bold uppercase tracking-wider text-white hover:bg-white/10"
+                  >
+                    Send Another Message
+                  </Button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                  <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 grid-cols-1">
+                    <div className="space-y-1.5 sm:col-span-2">
+                      <label htmlFor="fullName" className="block text-xs font-semibold text-slate-300">
+                        Full Name
+                      </label>
+                      <input
+                        id="fullName"
+                        type="text"
+                        autoComplete="name"
+                        required
+                        placeholder="Enter your full name"
+                        value={formData.fullName}
+                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                        className="h-12 w-full rounded-xl border border-white/15 bg-background px-4 text-sm font-medium text-white placeholder:text-slate-500 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label htmlFor="email" className="block text-xs font-semibold text-slate-300">
+                        Email Address
+                      </label>
+                      <input
+                        id="email"
+                        type="email"
+                        autoComplete="email"
+                        required
+                        placeholder="you@example.com"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="h-12 w-full rounded-xl border border-white/15 bg-background px-4 text-sm font-medium text-white placeholder:text-slate-500 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label htmlFor="phone" className="block text-xs font-semibold text-slate-300">
+                        Phone Number
+                      </label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        required
+                        placeholder="+91 98765 43210"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        className="h-12 w-full rounded-xl border border-white/15 bg-background px-4 text-sm font-medium text-white placeholder:text-slate-500 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5 sm:col-span-2">
+                      <label htmlFor="message" className="block text-xs font-semibold text-slate-300">
+                        Moving Details (Optional)
+                      </label>
+                      <textarea
+                        id="message"
+                        rows={4}
+                        placeholder="Pickup area, destination, shifting date, home size or vehicle model..."
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        className="w-full resize-none rounded-xl border border-white/15 bg-background p-4 text-sm font-medium text-white placeholder:text-slate-500 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30"
+                      />
+                    </div>
+                  </div>
+
+                  {errorMsg && (
+                    <p
+                      role="alert"
+                      className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-xs font-medium text-red-300"
+                    >
+                      {errorMsg}
+                    </p>
+                  )}
+
+                  <Button
+                    type="submit"
+                    disabled={loading}
+                    className="h-12 w-full rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-colors hover:bg-blue-700 disabled:opacity-70"
+                  >
+                    {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                    Send Message
+                  </Button>
+
+                  <p className="flex items-center justify-center gap-1.5 text-xs text-slate-400">
+                    <ShieldCheck size={14} className="text-emerald-400" />
+                    Direct response from our Wadi, Nagpur team
+                  </p>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,109 +1,95 @@
-import MovingFAQs from '@/components/seo/MovingFAQs';
-import { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
+import type { Metadata } from 'next';
 import { ShieldCheck, Truck, Clock, Shield, CheckCircle2 } from 'lucide-react';
-import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
+import ServicePageTemplate from '@/components/services/ServicePageTemplate';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/services/bike-transport' },
   title: 'Bike Transport Services in Nagpur',
-  description: '100% scratch-proof bike packing, specialized enclosed carriers, and full transit insurance. Trust Sunita Cargo for secure two-wheeler and superbike transport.',
+  description:
+    'Scratch-resistant bike packing, enclosed two-wheeler carriers, and optional transit insurance in Nagpur. Safe scooter and motorcycle relocation across India.',
+  openGraph: {
+    title: 'Bike Transport Services in Nagpur | Sunita Cargo',
+    description: 'Multi-layer foam wrapping and secure tie-down transport for scooters and motorcycles.',
+    url: '/services/bike-transport',
+    images: ['/images/nagpur.webp'],
+  },
 };
-
-const faqs = [
-  { question: "How do I prepare my bike for collection?", answer: "Remove detachable accessories and ask the carrier for its fuel and handover instructions before collection." },
-  { question: "How is the cost calculated?", answer: "Share the make, model, origin, destination and date. Ask for packing, pickup and delivery costs separately." },
-];
 
 export default function BikeTransportPage() {
   return (
-    <div className="flex flex-col w-full pb-20">
-      {/* Hero Section */}
-      <section className="relative w-full min-h-[60vh] flex items-center pt-32 pb-16 mb-16 overflow-hidden">
-        <Image src="/images/nagpur.webp" alt="" fill sizes="100vw" className="object-contain object-right opacity-70" priority />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40 z-10" />
-        
-        <div className="container mx-auto px-4 sm:px-6 relative z-20">
-           <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-500 text-[10px] font-black uppercase tracking-widest backdrop-blur-md mb-6">
-                <ShieldCheck size={14} /> 100% Insured Transit
-              </div>
-              <h1 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tight leading-tight text-white mb-6">
-                Premium <span className="text-primary">Bike Transport</span> Services.
-              </h1>
-              <p className="text-xl text-white/70 font-medium mb-10 leading-relaxed">
-                Whether it&apos;s a commuter scooter or a premium superbike, we provide scratch-proof packing and specialized enclosed carriers for secure delivery across India.
-              </p>
-              <div className="flex gap-4">
-                 <Link href="/contact" className="h-14 px-8 bg-primary hover:bg-primary/90 text-white font-bold rounded-full flex items-center justify-center transition-all shadow-[0_0_30px_rgba(var(--primary),0.3)]">
-                   Get Instant Quote
-                 </Link>
-              </div>
-           </div>
-        </div>
-      </section>
-
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="grid lg:grid-cols-12 gap-16">
-           {/* Main Content */}
-           <div className="lg:col-span-8 space-y-16">
-              <section className="prose prose-lg dark:prose-invert max-w-none">
-                 <h2 className="text-3xl font-black mb-6">Why Trust Us With Your Two-Wheeler?</h2>
-                 <p className="lead text-xl text-muted-foreground">
-                   We know that your motorcycle is more than just a vehicle; it&apos;s a prized possession. Standard movers often load bikes alongside heavy furniture, leading to scratches and mirror damage. Sunita Cargo uses dedicated vehicle carriers.
-                 </p>
-                 
-                 <div className="grid sm:grid-cols-2 gap-6 my-12 not-prose">
-                    {[
-                      { icon: Shield, title: "Scratch-Proof Packing", desc: "Foam padding, bubble wrap, and corrugated sheet protection for the chassis and fuel tank." },
-                      { icon: Truck, title: "Enclosed Carriers", desc: "Your bike travels inside weather-proof, enclosed metal containers, safe from dust and rain." },
-                      { icon: CheckCircle2, title: "Wheel Chocks & Tie-Downs", desc: "We use specialized hydraulic lifts to load your bike and heavy-duty nylon straps to keep it immobile." },
-                      { icon: Clock, title: "GPS Tracking", desc: "Track the real-time location of your motorcycle while it is in transit." }
-                    ].map((f, i) => (
-                      <div key={i} className="bg-section p-6 rounded-3xl border border-border">
-                         <f.icon className="text-primary mb-4" size={32} />
-                         <h3 className="text-lg font-bold mb-2">{f.title}</h3>
-                         <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
-                      </div>
-                    ))}
-                 </div>
-              </section>
-
-              <section>
-                 <h2 className="text-3xl font-black mb-8">Our Transportation Process</h2>
-                 <div className="space-y-6 relative before:absolute before:left-6 before:top-2 before:bottom-2 before:w-0.5 before:bg-border">
-                    {[
-                      { step: "Pre-Move Inspection", text: "We conduct a thorough condition report, noting existing scratches and odometer reading." },
-                      { step: "Preparation", text: "Mirrors are removed and packed separately. The fuel tank is drained to prevent fire hazards during transit." },
-                      { step: "Scientific Packing", text: "The entire bike is wrapped in specialized foam and shrink wrap. Vulnerable areas get extra corrugated padding." },
-                      { step: "Loading & Lashing", text: "The bike is wheeled up a ramp and secured to the truck floor using heavy-duty ratchet straps and wheel chocks." },
-                      { step: "Unloading & Handover", text: "Safe delivery at the destination with a final condition verification." }
-                    ].map((p, i) => (
-                      <div key={i} className="relative pl-16">
-                         <div className="absolute left-0 top-0 w-12 h-12 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-black z-10 backdrop-blur-sm">
-                           {i + 1}
-                         </div>
-                         <h3 className="text-xl font-bold mb-2">{p.step}</h3>
-                         <p className="text-muted-foreground">{p.text}</p>
-                      </div>
-                    ))}
-                 </div>
-              </section>
-
-              <MovingFAQs faqs={faqs} />
-           </div>
-
-           {/* Sidebar */}
-           <div className="lg:col-span-4">
-              <div className="sticky top-28 bg-section p-8 rounded-[2.5rem] border border-border shadow-2xl">
-                 <h3 className="text-2xl font-black mb-6">Get Transport Quote</h3>
-                 <p className="text-sm text-muted-foreground mb-8">Enter your details to get an instant cost estimate for transporting your bike securely.</p>
-                 <NagpurQuoteForm />
-              </div>
-           </div>
-        </div>
-      </div>
-    </div>
+    <ServicePageTemplate
+      slug="bike-transport"
+      badgeText="Scratch-Resistant Packing"
+      badgeIcon={ShieldCheck}
+      plainTitle="Bike Transport"
+      title={
+        <>
+          Safe <span className="text-primary">Bike Transport</span> Services
+        </>
+      }
+      description="Whether relocating a daily scooter or a touring motorcycle, we provide multi-layer protective wrapping, sturdy tie-downs, and enclosed carrier options across India."
+      primaryCtaLabel="Get Bike Quote"
+      introHeading="Why Trust Us With Your Two-Wheeler?"
+      introText="Loose packing causes scratches, broken indicators, and mirror damage. Our team wraps every vulnerable panel carefully and secures two-wheelers upright using proper straps and wheel chocks."
+      features={[
+        {
+          icon: Shield,
+          title: 'Multi-Layer Packing',
+          desc: 'Foam sheets, bubble wrap, and corrugated padding protect fuel tanks, headlights, and body panels.',
+        },
+        {
+          icon: Truck,
+          title: 'Enclosed Carriers',
+          desc: 'Protected inside covered vehicles away from dust, rain, and loose household cargo.',
+        },
+        {
+          icon: CheckCircle2,
+          title: 'Wheel Chocks & Straps',
+          desc: 'Ramps and heavy-duty ratchet straps keep the bike upright and steady throughout transit.',
+        },
+        {
+          icon: Clock,
+          title: 'Scheduled Delivery',
+          desc: 'Clear pickup handover notes and regular transit updates until delivery.',
+        },
+      ]}
+      stepsHeading="Our Bike Transportation Process"
+      steps={[
+        {
+          title: 'Pre-Move Inspection',
+          desc: 'We record the odometer reading, existing marks, and accessories on a handover sheet.',
+        },
+        {
+          title: 'Preparation',
+          desc: 'Detachable mirrors or loose fittings are secured separately; fuel levels are adjusted per carrier rules.',
+        },
+        {
+          title: 'Protective Wrapping',
+          desc: 'Foam, bubble wrap, and corrugated sheets cushion exposed edges, levers, and tanks.',
+        },
+        {
+          title: 'Loading & Lashing',
+          desc: 'Wheeled up a ramp and lashed upright to prevent movement during highway transit.',
+        },
+        {
+          title: 'Delivery Verification',
+          desc: 'Careful unwrapping and final condition check at your destination.',
+        },
+      ]}
+      faqs={[
+        {
+          question: 'How do I prepare my bike for collection?',
+          answer:
+            'Remove detachable accessories and confirm fuel level and handover instructions with the team before collection.',
+        },
+        {
+          question: 'How is the cost calculated?',
+          answer:
+            'Share the make, model, origin, destination, and date. Ask for packing, pickup, and delivery costs separately.',
+        },
+      ]}
+      sidebarTitle="Get Transport Quote"
+      sidebarText="Enter your bike route and contact details for an accurate quote."
+    />
   );
 }

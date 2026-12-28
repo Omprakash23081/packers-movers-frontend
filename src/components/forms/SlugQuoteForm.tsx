@@ -1,9 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { ShieldCheck, Loader2, CheckCircle } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { API_BASE_URL } from '@/lib/api-config';
 
 interface Props {
@@ -11,17 +10,20 @@ interface Props {
 }
 
 export default function SlugQuoteForm({ originCity }: Props) {
+  const uid = useId();
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
-    movingTo: ''
+    movingTo: '',
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg('');
 
     try {
       const response = await fetch(`${API_BASE_URL}/quotes`, {
@@ -30,13 +32,13 @@ export default function SlugQuoteForm({ originCity }: Props) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          firstName: formData.fullName,
+          firstName: formData.fullName.trim(),
           lastName: '',
-          phone: formData.phone,
+          phone: formData.phone.trim(),
           movingFrom: originCity || 'Not Specified',
-          movingTo: formData.movingTo || 'Not Specified',
+          movingTo: formData.movingTo.trim() || 'Not Specified',
           serviceType: 'City Page Inquiry',
-          message: `Requested from ${originCity} Page`
+          message: `Requested from ${originCity} Page`,
         }),
       });
 
@@ -44,11 +46,11 @@ export default function SlugQuoteForm({ originCity }: Props) {
         setSubmitted(true);
         setFormData({ fullName: '', phone: '', movingTo: '' });
       } else {
-        const errorData = await response.json();
-        alert(`Error: ${errorData.message || 'Something went wrong. Please try again.'}`);
+        const errorData = await response.json().catch(() => null);
+        setErrorMsg(errorData?.message || 'Something went wrong. Please call +91 7387661300.');
       }
     } catch {
-      alert('Failed to connect to the server. Please check if the backend is running.');
+      setErrorMsg('Unable to connect to the server. Please call +91 7387661300.');
     } finally {
       setLoading(false);
     }
@@ -56,74 +58,93 @@ export default function SlugQuoteForm({ originCity }: Props) {
 
   if (submitted) {
     return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="text-center py-6 space-y-4"
-      >
-        <div className="w-16 h-16 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto border border-emerald-500/30">
-          <CheckCircle size={32} className="text-emerald-400" />
+      <div className="space-y-4 py-6 text-center">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15">
+          <CheckCircle size={28} className="text-emerald-400" />
         </div>
         <div>
-          <h3 className="text-xl font-black text-white">Request Received!</h3>
-          <p className="text-sm mt-2 text-white/70">An expert will call you shortly.</p>
+          <h3 className="text-xl font-bold text-white">Request Received</h3>
+          <p className="mt-1.5 text-sm text-slate-300">An expert will call you shortly with your estimate.</p>
         </div>
         <Button
+          type="button"
           onClick={() => setSubmitted(false)}
           variant="outline"
-          className="mt-6 border-white/20 hover:bg-white/10 text-white rounded-xl px-6 h-10 font-bold text-xs uppercase"
+          className="mt-2 h-10 rounded-lg border-white/20 px-5 text-xs font-semibold text-white hover:bg-white/10"
         >
           Submit Another Request
         </Button>
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="space-y-2">
-        <label className="text-[10px] uppercase font-black text-primary/70 tracking-widest pl-1">Full Name</label>
-        <input 
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="space-y-1.5">
+        <label htmlFor={`${uid}-name`} className="block text-xs font-semibold text-slate-300">
+          Full Name
+        </label>
+        <input
+          id={`${uid}-name`}
           required
-          type="text" 
+          type="text"
+          autoComplete="name"
           value={formData.fullName}
-          onChange={(e) => setFormData({...formData, fullName: e.target.value})}
-          className="w-full h-12 px-5 rounded-2xl border border-white/10 bg-white/5 outline-none focus:border-primary transition-all text-white font-medium" 
-          placeholder="Enter Full Name" 
+          onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+          className="h-12 w-full rounded-xl border border-white/15 bg-background px-4 text-sm font-medium text-white placeholder:text-slate-500 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+          placeholder="Your full name"
         />
       </div>
-      <div className="space-y-2">
-        <label className="text-[10px] uppercase font-black text-primary/70 tracking-widest pl-1">Mobile number</label>
-        <input 
+
+      <div className="space-y-1.5">
+        <label htmlFor={`${uid}-phone`} className="block text-xs font-semibold text-slate-300">
+          Mobile Number
+        </label>
+        <input
+          id={`${uid}-phone`}
           required
-          type="tel" 
+          type="tel"
+          autoComplete="tel"
           value={formData.phone}
-          onChange={(e) => setFormData({...formData, phone: e.target.value})}
-          className="w-full h-12 px-5 rounded-2xl border border-white/10 bg-white/5 outline-none focus:border-primary transition-all text-white font-medium" 
-          placeholder="Enter Mobile Number" 
+          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+          className="h-12 w-full rounded-xl border border-white/15 bg-background px-4 text-sm font-medium text-white placeholder:text-slate-500 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+          placeholder="+91 98765 43210"
         />
       </div>
-      <div className="space-y-2">
-        <label className="text-[10px] uppercase font-black text-primary/70 tracking-widest pl-1">Moving To</label>
-        <input 
+
+      <div className="space-y-1.5">
+        <label htmlFor={`${uid}-to`} className="block text-xs font-semibold text-slate-300">
+          Moving To
+        </label>
+        <input
+          id={`${uid}-to`}
           required
-          type="text" 
+          type="text"
           value={formData.movingTo}
-          onChange={(e) => setFormData({...formData, movingTo: e.target.value})}
-          className="w-full h-12 px-5 rounded-2xl border border-white/10 bg-white/5 outline-none focus:border-primary transition-all text-white font-medium" 
-          placeholder="Enter Destination City" 
+          onChange={(e) => setFormData({ ...formData, movingTo: e.target.value })}
+          className="h-12 w-full rounded-xl border border-white/15 bg-background px-4 text-sm font-medium text-white placeholder:text-slate-500 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+          placeholder="Enter destination city"
         />
       </div>
-      <Button 
-        type="submit" 
+
+      {errorMsg && (
+        <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-300">
+          {errorMsg}
+        </p>
+      )}
+
+      <Button
+        type="submit"
         disabled={loading}
-        className="w-full h-14 text-lg font-black rounded-2xl mt-4 bg-primary text-white hover:bg-primary/90 shadow-xl shadow-primary/20 transition-all disabled:opacity-70"
+        className="mt-1 h-12 w-full rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/20 hover:bg-blue-700 disabled:opacity-70"
       >
-        {loading ? <Loader2 className="animate-spin mr-2" /> : "Get Instant Estimate"}
+        {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+        Get Instant Estimate
       </Button>
-      <div className="flex items-center justify-center gap-4 mt-6 opacity-40">
-        <ShieldCheck size={16} className="text-white"/>
-        <span className="text-[10px] font-bold uppercase tracking-widest text-white">Safe & Confidential</span>
+
+      <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] font-medium text-slate-400">
+        <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
+        Safe &amp; confidential estimate
       </div>
     </form>
   );

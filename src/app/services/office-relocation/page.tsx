@@ -1,121 +1,101 @@
-import MovingFAQs from '@/components/seo/MovingFAQs';
-import { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
+import type { Metadata } from 'next';
 import { Clock, ShieldCheck, Zap, HardHat, Monitor } from 'lucide-react';
-import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
+import ServicePageTemplate from '@/components/services/ServicePageTemplate';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/services/office-relocation' },
   title: 'Office Relocation Services in Nagpur',
-  description: 'Specialized corporate and office relocation services. We handle IT equipment, servers, and heavy office furniture with zero business disruption and strict timelines.',
+  description:
+    'Corporate and office relocation services in Nagpur. Safe handling of IT equipment, servers, and office furniture with weekend shifts to minimize business downtime.',
+  openGraph: {
+    title: 'Office Relocation Services in Nagpur | Sunita Cargo',
+    description: 'Weekend corporate shifts, anti-static IT packing, and modular furniture assembly in Nagpur.',
+    url: '/services/office-relocation',
+    images: ['/images/nagpur.webp'],
+  },
 };
-
-const faqs = [
-  { question: "How can we limit downtime?", answer: "Group workstations by team and label boxes by destination desk. Agree on the shutdown window, building access and priority equipment with your IT team." },
-  { question: "What should the office inventory include?", answer: "Count desks, chairs, screens, printers, cabinets and cartons. List oversized items separately and send the floor plans for both locations." },
-];
 
 export default function OfficeRelocationPage() {
   return (
-    <div className="flex flex-col w-full pb-20">
-      {/* Hero Section */}
-      <section className="relative w-full min-h-[60vh] flex items-center pt-32 pb-16 mb-16 overflow-hidden">
-        <Image src="/images/nagpur.webp" alt="" fill sizes="100vw" className="object-contain object-right opacity-70" priority />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40 z-10" />
-        
-        <div className="container mx-auto px-4 sm:px-6 relative z-20">
-           <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-500 text-[10px] font-black uppercase tracking-widest backdrop-blur-md mb-6">
-                <Clock size={14} /> Zero Business Downtime
-              </div>
-              <h1 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tight leading-tight text-white mb-6">
-                Corporate <span className="text-primary">Office Relocation</span>
-              </h1>
-              <p className="text-xl text-white/70 font-medium mb-10 leading-relaxed">
-                Relocating a business requires precision, speed, and strict security. We specialize in weekend transitions, IT asset handling, and heavy furniture moving, ensuring your team is ready to work on Monday morning.
-              </p>
-              <div className="flex gap-4">
-                 <Link href="/contact" className="h-14 px-8 bg-primary hover:bg-primary/90 text-white font-bold rounded-full flex items-center justify-center transition-all shadow-[0_0_30px_rgba(var(--primary),0.3)]">
-                   Schedule Pre-Move Survey
-                 </Link>
-              </div>
-           </div>
-        </div>
-      </section>
-
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="grid lg:grid-cols-12 gap-16">
-           {/* Main Content */}
-           <div className="lg:col-span-8 space-y-16">
-              <section className="prose prose-lg dark:prose-invert max-w-none">
-                 <h2 className="text-3xl font-black mb-6">Why Corporate Leaders Choose Sunita Cargo</h2>
-                 <p className="lead text-xl text-muted-foreground">
-                   An office move is vastly different from a residential move. It involves sensitive data, expensive IT infrastructure, and strict operational deadlines. Our commercial moving division is specifically trained to handle complex corporate transitions.
-                 </p>
-                 
-                 <div className="grid sm:grid-cols-2 gap-6 my-12 not-prose">
-                    {[
-                      { icon: Zap, title: "Weekend & Night Moves", desc: "We operate 24/7. We can pack on Friday evening and have your new office completely set up before Monday morning." },
-                      { icon: Monitor, title: "IT & Server Handling", desc: "Anti-static packing materials for servers, meticulous cable labeling, and safe transit for sensitive workstations." },
-                      { icon: HardHat, title: "Commercial Crew", desc: "Our team includes specialized carpenters for modular furniture dismantling and heavy-machinery riggers." },
-                      { icon: ShieldCheck, title: "Data Security", desc: "Secure, tamper-proof packing for confidential files, physical documents, and hard drives." }
-                    ].map((f, i) => (
-                      <div key={i} className="bg-section p-6 rounded-3xl border border-border">
-                         <f.icon className="text-primary mb-4" size={32} />
-                         <h3 className="text-lg font-bold mb-2">{f.title}</h3>
-                         <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
-                      </div>
-                    ))}
-                 </div>
-              </section>
-
-              <section>
-                 <h2 className="text-3xl font-black mb-8">The Corporate Shifting Masterplan</h2>
-                 <div className="space-y-6 relative before:absolute before:left-6 before:top-2 before:bottom-2 before:w-0.5 before:bg-border">
-                    {[
-                      { step: "Strategic Planning", text: "We assign a Project Manager who works with your IT and Admin teams to create a master timeline and floor plan mapping." },
-                      { step: "Asset Inventory", text: "Every desk, chair, and computer is color-coded and tagged with a unique barcode corresponding to the new office layout." },
-                      { step: "IT Disconnect & Packing", text: "Servers and workstations are carefully disconnected, wrapped in anti-static bubble film, and placed in reinforced IT crates." },
-                      { step: "Modular Dismantling", text: "Cubicles, conference tables, and compactors are dismantled by our in-house carpenters." },
-                      { step: "Deployment", text: "Everything is unloaded precisely according to the floor plan. We reassemble the workstations and assist your IT team with the setup." }
-                    ].map((p, i) => (
-                      <div key={i} className="relative pl-16">
-                         <div className="absolute left-0 top-0 w-12 h-12 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-black z-10 backdrop-blur-sm">
-                           {i + 1}
-                         </div>
-                         <h3 className="text-xl font-bold mb-2">{p.step}</h3>
-                         <p className="text-muted-foreground">{p.text}</p>
-                      </div>
-                    ))}
-                 </div>
-              </section>
-
-              <section className="bg-primary/5 p-8 rounded-3xl border border-primary/20">
-                <div className="flex flex-col md:flex-row gap-8 items-center justify-between">
-                   <div>
-                     <h2 className="text-2xl font-black mb-4">Request a Corporate Proposal</h2>
-                     <p className="text-muted-foreground">Office relocations require a detailed site visit. Contact our commercial division for a comprehensive audit and commercial proposal.</p>
-                   </div>
-                   <Link href="tel:+917387661300" className="w-full md:w-auto text-center px-8 py-4 bg-primary text-white font-bold rounded-xl whitespace-nowrap">
-                     Call Commercial Head
-                   </Link>
-                </div>
-              </section>
-
-              <MovingFAQs faqs={faqs} />
-           </div>
-
-           {/* Sidebar */}
-           <div className="lg:col-span-4">
-              <div className="sticky top-28 bg-section p-8 rounded-[2.5rem] border border-border shadow-2xl">
-                 <h3 className="text-2xl font-black mb-6">Contact B2B Team</h3>
-                 <p className="text-sm text-muted-foreground mb-8">Submit details for your commercial move, and our project manager will contact you.</p>
-                 <NagpurQuoteForm />
-              </div>
-           </div>
-        </div>
-      </div>
-    </div>
+    <ServicePageTemplate
+      slug="office-relocation"
+      badgeText="Zero Business Downtime"
+      badgeIcon={Clock}
+      plainTitle="Office Relocation"
+      title={
+        <>
+          Corporate <span className="text-primary">Office Relocation</span>
+        </>
+      }
+      description="Relocating a business demands precision, speed, and security. We coordinate weekend transitions, IT asset packing, and modular furniture setup so your team gets back to work fast."
+      primaryCtaLabel="Schedule Pre-Move Survey"
+      introHeading="Why Businesses Choose Sunita Cargo"
+      introText="An office move involves sensitive records, expensive IT infrastructure, and strict operational deadlines. Our commercial team plans every step around your working hours in MIHAN, Hingna, Sitabuldi, and beyond."
+      features={[
+        {
+          icon: Zap,
+          title: 'Weekend & Night Moves',
+          desc: 'We pack after hours or on Friday evening and complete setup so operations resume smoothly on Monday.',
+        },
+        {
+          icon: Monitor,
+          title: 'IT & Server Handling',
+          desc: 'Anti-static wrapping for servers, systematic cable labeling, and cushioned crates for monitors and workstations.',
+        },
+        {
+          icon: HardHat,
+          title: 'Commercial Crew',
+          desc: 'Experienced technicians handle modular workstation dismantling, conference tables, and heavy storage racks.',
+        },
+        {
+          icon: ShieldCheck,
+          title: 'Document Security',
+          desc: 'Tamper-proof sealed crates for confidential files, HR archives, and physical records.',
+        },
+      ]}
+      stepsHeading="The Corporate Shifting Plan"
+      steps={[
+        {
+          title: 'Strategic Planning',
+          desc: 'A dedicated coordinator maps building access windows, lift slots, and the new floor plan with your admin team.',
+        },
+        {
+          title: 'Asset Tagging & Inventory',
+          desc: 'Desks, chairs, and computers are labeled by department and destination seat.',
+        },
+        {
+          title: 'IT Packing',
+          desc: 'Servers and workstations are wrapped in anti-static bubble film and loaded into reinforced crates.',
+        },
+        {
+          title: 'Modular Dismantling',
+          desc: 'Workstations, partitions, and cabinets are dismantled cleanly and wrapped to prevent scratches.',
+        },
+        {
+          title: 'Unloading & Deployment',
+          desc: 'Everything is positioned per your new layout and reassembled for your IT team to connect.',
+        },
+      ]}
+      callout={{
+        title: 'Request a Corporate Proposal',
+        text: 'Office relocations benefit from a site visit. Call our commercial desk to arrange an office audit and written proposal.',
+        ctaLabel: 'Call Commercial Desk',
+        ctaHref: 'tel:+917387661300',
+      }}
+      faqs={[
+        {
+          question: 'How can we limit downtime?',
+          answer:
+            'Group workstations by team and label boxes by destination desk. Agree on the shutdown window, building access, and priority equipment with your IT team.',
+        },
+        {
+          question: 'What should the office inventory include?',
+          answer:
+            'Count desks, chairs, screens, printers, cabinets, and cartons. List oversized items separately and send floor plans for both locations.',
+        },
+      ]}
+      sidebarTitle="Contact B2B Team"
+      sidebarText="Share your office size and timeline for a structured relocation proposal."
+    />
   );
 }

@@ -1,8 +1,12 @@
 'use client';
+import MobileList from '@/components/MobileList';
+import ReviewMessage from '@/components/ReviewMessage';
 import { useState, useEffect } from 'react';
-import { Star, Send, ShieldCheck, HeartHandshake, Loader2, CheckCircle2 } from 'lucide-react';
+import { Star, Send, ShieldCheck, HeartHandshake, Loader2, CheckCircle2, Phone } from 'lucide-react';
 import NextImage from 'next/image';
+import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
+import PageHero from '@/components/layout/PageHero';
 import { API_BASE_URL } from '@/lib/api-config';
 
 interface Feedback {
@@ -19,6 +23,7 @@ export default function FeedbackPage() {
   const [hoverRating, setHoverRating] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
   const [loadingFeedbacks, setLoadingFeedbacks] = useState(true);
@@ -27,37 +32,28 @@ export default function FeedbackPage() {
     fullName: '',
     email: '',
     phone: '',
-    message: ''
+    message: '',
   });
 
   const fetchFeedbacks = async () => {
     setLoadingFeedbacks(true);
     try {
       const res = await fetch(`${API_BASE_URL}/feedback`);
-
-      const contentType = res.headers.get("content-type");
-      if (!res.ok) {
-        if (res.status === 404) {
-          return;
-        }
-        throw new Error(`Server returned ${res.status}`);
-      }
-
-      if (!contentType || contentType.indexOf("application/json") === -1) {
-        throw new Error("Invalid response from server");
-      }
+      const contentType = res.headers.get('content-type');
+      if (!res.ok) return;
+      if (!contentType || contentType.indexOf('application/json') === -1) return;
 
       const data = await res.json();
-      if (data.success && data.feedbacks) {
-        if (data.feedbacks.length > 0) {
-          setFeedbacks(prev => {
-            const newFeedbacks = data.feedbacks.filter((df: Feedback) => !prev.some(p => p._id === df._id));
-            return [...newFeedbacks, ...prev];
-          });
-        }
+      if (data.success && data.feedbacks?.length > 0) {
+        setFeedbacks((prev) => {
+          const newFeedbacks = data.feedbacks.filter(
+            (df: Feedback) => !prev.some((p) => p._id === df._id)
+          );
+          return [...newFeedbacks, ...prev];
+        });
       }
     } catch (error) {
-      console.error("Failed to fetch feedbacks:", error);
+      console.error('Failed to fetch feedbacks:', error);
     } finally {
       setLoadingFeedbacks(false);
     }
@@ -69,8 +65,9 @@ export default function FeedbackPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg('');
     if (rating === 0) {
-      alert("Please select a star rating");
+      setErrorMsg('Please select a star rating before submitting.');
       return;
     }
 
@@ -78,179 +75,194 @@ export default function FeedbackPage() {
     try {
       const response = await fetch(`${API_BASE_URL}/feedback`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
-          rating
+          rating,
         }),
       });
 
-      const contentType = response.headers.get("content-type");
+      const contentType = response.headers.get('content-type');
       if (response.ok) {
         const data = await response.json().catch(() => null);
         setSubmitted(true);
         setFormData({ fullName: '', email: '', phone: '', message: '' });
         setRating(0);
 
-        // Add the new feedback to the list immediately for better UX
-        if (data && data.success && data.feedback) {
-          setFeedbacks(prev => {
-            // Avoid duplicates if fetchFeedbacks also runs
-            if (prev.some(p => p._id === data.feedback._id)) return prev;
+        if (data?.success && data.feedback) {
+          setFeedbacks((prev) => {
+            if (prev.some((p) => p._id === data.feedback._id)) return prev;
             return [data.feedback, ...prev];
           });
         } else {
           fetchFeedbacks();
         }
+      } else if (contentType && contentType.indexOf('application/json') !== -1) {
+        const errorData = await response.json();
+        setErrorMsg(errorData?.message || 'Something went wrong. Please try again.');
       } else {
-        // Handle non-JSON or missing error messages gracefully
-        if (contentType && contentType.indexOf("application/json") !== -1) {
-          const errorData = await response.json();
-          alert(`Error: ${errorData.message || 'Something went wrong.'}`);
-        } else {
-          if (response.status === 503 || response.status === 502) {
-            alert(`The feedback service is currently waking up or under maintenance. Please try again in 30 seconds.`);
-          } else if (response.status === 404) {
-            alert(`Service update in progress. The feedback endpoint is being initialized on the server. Please check back shortly.`);
-          } else {
-            alert(`Server Error (${response.status}). The service might be temporarily unavailable.`);
-          }
-        }
+        setErrorMsg('The feedback service is temporarily unavailable. Please try again shortly.');
       }
     } catch {
-      alert('Network Error: Failed to connect to the feedback service. Please check your internet connection or try again later.');
+      setErrorMsg('Network error. Please check your connection and try again.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="min-h-screen bg-background pt-32 pb-20 overflow-x-hidden">
-      <div className="container mx-auto px-4 relative mobile-95-container">
+    <div className="w-full sm:pb-20">
+      <PageHero
+        centered
+        showTruckArt={false}
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Feedback' }]}
+        badge={
+          <>
+            <HeartHandshake size={14} /> We Value Your Opinion
+          </>
+        }
+        title={
+          <>
+            How Was Your <span className="text-primary">Move?</span>
+          </>
+        }
+        description="Your feedback helps us keep improving our packing, pickup, transit, and delivery standards across Nagpur and India."
+      />
 
-        {/* Header Section */}
-        <div className="text-center mb-10 sm:mb-16 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-bold text-sm mb-6 border border-primary/20 backdrop-blur-md">
-            <HeartHandshake size={18} />
-            We Value Your Opinion
-          </div>
-          <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">
-            How was your move?
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto font-medium px-2">
-            Your feedback helps us continuously improve our packing and moving services. Let us know how we did!
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-20">
-
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+        <div className="grid grid-cols-1 items-start gap-5 sm:gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Feedback Form */}
           <div className="lg:col-span-8">
-            <div className="glass-panel p-5 sm:p-8 md:p-12 rounded-3xl sm:rounded-[2rem] border border-border shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2" />
-
+            <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-section p-4 shadow-2xl sm:p-10">
               {submitted ? (
-                <div className="text-center py-16 animate-in zoom-in duration-500">
-                  <div className="w-20 h-20 bg-emerald-500/10 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <ShieldCheck size={40} />
+                <div className="py-7 sm:py-12 text-center">
+                  <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15 text-emerald-400">
+                    <ShieldCheck size={32} />
                   </div>
-                  <h3 className="text-3xl font-bold mb-4">Thank You!</h3>
-                  <p className="text-muted-foreground text-lg mb-8">
-                    We truly appreciate you taking the time to share your experience with us.
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-white">Thank You!</h2>
+                  <p className="mx-auto mt-2 max-w-md text-sm text-slate-300">
+                    We appreciate you taking the time to share your experience with Sunita Cargo Packers Movers.
                   </p>
                   <Button
+                    type="button"
                     onClick={() => setSubmitted(false)}
                     variant="outline"
-                    className="rounded-full px-8"
+                    className="mt-6 h-11 rounded-xl border-white/20 px-6 text-xs font-bold uppercase tracking-wider text-white hover:bg-white/10"
                   >
                     Submit Another Response
                   </Button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-8 relative z-10">
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
                   {/* Star Rating */}
-                  <div className="space-y-4 text-center pb-8 border-b border-border">
-                    <label className="block text-sm font-bold text-muted-foreground uppercase tracking-widest">
+                  <div className="space-y-3 border-b border-white/10 pb-4 sm:pb-6 text-center">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-slate-400">
                       Rate Your Experience
-                    </label>
-                    <div className="flex justify-center gap-2">
+                    </span>
+                    <div className="flex justify-center gap-2" role="radiogroup" aria-label="Star rating">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button
                           key={star}
                           type="button"
-                          className="transition-transform hover:scale-110 focus:outline-none"
+                          role="radio"
+                          aria-checked={rating === star}
+                          aria-label={`Rate ${star} out of 5 stars`}
+                          className="rounded-lg p-1 transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-primary"
                           onMouseEnter={() => setHoverRating(star)}
                           onMouseLeave={() => setHoverRating(0)}
                           onClick={() => setRating(star)}
                         >
                           <Star
-                            size={48}
-                            className={`transition-colors duration-300 ${(hoverRating || rating) >= star
-                              ? 'fill-yellow-500 text-yellow-500 drop-shadow-[0_0_15px_rgba(234,179,8,0.4)]'
-                              : 'text-muted-foreground/30 hover:text-muted-foreground/50'
-                              }`}
+                            size={40}
+                            className={`transition-colors ${
+                              (hoverRating || rating) >= star
+                                ? 'fill-yellow-400 text-yellow-400'
+                                : 'text-slate-600 hover:text-slate-400'
+                            }`}
                           />
                         </button>
                       ))}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-3">
-                      <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Full Name</label>
+                  <div className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <label htmlFor="fb-name" className="block text-xs font-semibold text-slate-300">
+                        Full Name
+                      </label>
                       <input
+                        id="fb-name"
                         required
                         type="text"
+                        autoComplete="name"
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        placeholder="Enter Full Name"
-                        className="w-full h-14 px-6 rounded-2xl bg-background border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-medium"
+                        placeholder="Enter full name"
+                        className="h-12 w-full rounded-xl border border-white/15 bg-background px-4 text-sm font-medium text-white placeholder:text-slate-500 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30"
                       />
                     </div>
-                    <div className="space-y-3">
-                      <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Email Address (Optional)</label>
+                    <div className="space-y-1.5">
+                      <label htmlFor="fb-email" className="block text-xs font-semibold text-slate-300">
+                        Email Address (Optional)
+                      </label>
                       <input
+                        id="fb-email"
                         type="email"
+                        autoComplete="email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="Enter Email Address"
-                        className="w-full h-14 px-6 rounded-2xl bg-background border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-medium"
+                        placeholder="you@example.com"
+                        className="h-12 w-full rounded-xl border border-white/15 bg-background px-4 text-sm font-medium text-white placeholder:text-slate-500 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30"
                       />
                     </div>
                   </div>
 
-                  <div className="space-y-3">
-                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Phone Number</label>
+                  <div className="space-y-1.5">
+                    <label htmlFor="fb-phone" className="block text-xs font-semibold text-slate-300">
+                      Phone Number
+                    </label>
                     <input
+                      id="fb-phone"
                       required
                       type="tel"
+                      autoComplete="tel"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="Enter Phone Number"
-                      className="w-full h-14 px-6 rounded-2xl bg-background border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-medium"
+                      placeholder="+91 98765 43210"
+                      className="h-12 w-full rounded-xl border border-white/15 bg-background px-4 text-sm font-medium text-white placeholder:text-slate-500 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30"
                     />
                   </div>
 
-                  <div className="space-y-3">
-                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Your Feedback</label>
+                  <div className="space-y-1.5">
+                    <label htmlFor="fb-message" className="block text-xs font-semibold text-slate-300">
+                      Your Feedback
+                    </label>
                     <textarea
+                      id="fb-message"
                       required
+                      rows={5}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Enter Your Feedback"
-                      className="w-full h-40 p-6 rounded-2xl bg-background border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-medium resize-none"
-                    ></textarea>
+                      placeholder="Tell us about packing quality, staff behavior, delivery timing..."
+                      className="w-full resize-none rounded-xl border border-white/15 bg-background p-4 text-sm font-medium text-white placeholder:text-slate-500 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30"
+                    />
                   </div>
+
+                  {errorMsg && (
+                    <p
+                      role="alert"
+                      className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-xs font-medium text-red-300"
+                    >
+                      {errorMsg}
+                    </p>
+                  )}
 
                   <Button
                     type="submit"
-                    size="lg"
                     disabled={loading}
-                    className="w-full h-16 rounded-2xl text-lg font-bold shadow-xl shadow-primary/20 hover:-translate-y-1 transition-all"
+                    className="h-12 w-full rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/20 hover:bg-blue-700 disabled:opacity-70"
                   >
-                    {loading ? <Loader2 className="animate-spin mr-2" /> : <Send size={20} className="mr-2" />}
+                    {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Send size={16} className="mr-2" />}
                     Submit Feedback
                   </Button>
                 </form>
@@ -258,83 +270,111 @@ export default function FeedbackPage() {
             </div>
           </div>
 
-          {/* Sidebar / Info */}
-          <div className="lg:col-span-4 space-y-6 mobile-95-container">
-            <div className="bg-primary/5 border border-primary/10 p-8 rounded-3xl">
-              <h3 className="text-2xl font-black mb-4">Why your feedback matters?</h3>
-              <p className="text-muted-foreground leading-relaxed font-medium mb-6">
-                Tell us what went well and where our team could improve packing, pickup or delivery.
+          {/* Sidebar */}
+          <aside className="space-y-4 sm:space-y-5 lg:col-span-4">
+            <div className="rounded-2xl border border-primary/20 bg-section p-4 sm:p-8">
+              <h2 className="text-xl font-bold text-white">Why your feedback matters</h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+                Tell us what went well and where our team could improve packing, pickup, or delivery. Every review is read directly by our Nagpur supervisors.
               </p>
-              <div className="flex items-center gap-4 text-sm font-bold text-primary">
-                <ShieldCheck size={20} />
-                <span>100% Confidential & Secure</span>
+              <div className="mt-5 flex items-center gap-2.5 text-xs font-bold text-emerald-400">
+                <ShieldCheck size={18} />
+                <span>Private contact details are never shared</span>
               </div>
             </div>
-          </div>
+
+            <div className="rounded-2xl border border-white/10 bg-section/60 p-4 sm:p-6">
+              <h3 className="text-base font-bold text-white">Need urgent help with a move?</h3>
+              <p className="mt-1.5 text-sm text-slate-400">
+                Speak directly with our Wadi office manager.
+              </p>
+              <div className="mt-4 flex flex-col gap-2.5">
+                <a
+                  href="tel:+917387661300"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-white/5 border border-white/15 text-sm font-bold text-white hover:border-primary/50"
+                >
+                  <Phone size={15} className="text-primary" /> +91 7387661300
+                </a>
+                <Link href="/track" className="text-center text-xs font-semibold text-primary hover:underline pt-1">
+                  Track your shipment &rarr;
+                </Link>
+              </div>
+            </div>
+          </aside>
         </div>
 
         {/* Display Submitted Feedback */}
-        <div className="border-t border-border pt-16">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">What Our Customers Say</h2>
-            <p className="text-muted-foreground">Real feedback from recent relocations</p>
+        <div className="mt-8 sm:mt-16 border-t border-white/10 pt-7 sm:pt-14">
+          <div className="mb-5 sm:mb-10 text-center">
+            <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-3xl">
+              What Our Customers Say
+            </h2>
+            <p className="mt-2 text-sm text-slate-400">Real feedback from recent relocations</p>
           </div>
 
           {loadingFeedbacks ? (
-            <div className="flex justify-center items-center py-20">
-              <Loader2 className="animate-spin text-primary" size={40} />
+            <div className="flex items-center justify-center py-8 sm:py-16">
+              <Loader2 className="animate-spin text-primary" size={36} />
             </div>
           ) : feedbacks.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 md:px-0">
+            <MobileList label="reviews" className="grid grid-cols-1 items-start gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {feedbacks.map((fb) => (
-                <div key={fb._id} className="w-[96%] mx-auto sm:w-full bg-[#0B1224] backdrop-blur-xl p-6 sm:p-8 rounded-[2rem] border border-white/5 relative overflow-hidden group shadow-2xl">
-
-                  <div className="flex items-center gap-4 mb-5">
-                    <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-primary/20 shrink-0">
+                <article
+                  key={fb._id}
+                  className="flex h-full flex-col rounded-2xl border border-white/10 bg-section p-4 sm:p-6"
+                >
+                  <div className="mb-4 flex items-center gap-3.5">
+                    <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-primary/30">
                       <NextImage
-                        src={fb.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(fb.fullName)}&background=random`}
+                        src={
+                          fb.avatar ||
+                          `https://ui-avatars.com/api/?name=${encodeURIComponent(fb.fullName)}&background=1d4ed8&color=fff`
+                        }
                         alt={fb.fullName}
                         fill
+                        sizes="44px"
                         className="object-cover"
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <h4 className="font-bold text-white text-base leading-none">{fb.fullName}</h4>
-                        <div className="w-3.5 h-3.5 bg-emerald-500 rounded-full flex items-center justify-center">
-                          <CheckCircle2 className="text-white w-2.5 h-2.5" />
-                        </div>
+                        <h3 className="truncate text-sm font-bold text-white">{fb.fullName}</h3>
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
                       </div>
-                      <p className="text-[10px] text-white/40 uppercase tracking-widest mt-1 font-bold">
-                        {new Date(fb.createdAt || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                      <p className="text-xs text-slate-400">
+                        {new Date(fb.createdAt || Date.now()).toLocaleDateString('en-IN', {
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric',
+                        })}
                       </p>
                     </div>
                   </div>
 
-                  {/* Rating Stars */}
-                  <div className="flex gap-0.5 text-yellow-500 mb-4">
-                    {[1, 2, 3, 4, 5].map(i => (
-                      <Star key={i} size={14} fill={i <= fb.rating ? "currentColor" : "none"} className={i <= fb.rating ? "drop-shadow-[0_0_8px_rgba(234,179,8,0.3)]" : "text-white/10"} />
+                  <div className="mb-3 flex gap-0.5 text-yellow-400" aria-label={`${fb.rating} out of 5 stars`}>
+                    {[1, 2, 3, 4, 5].map((i) => (
+                      <Star
+                        key={i}
+                        size={14}
+                        fill={i <= fb.rating ? 'currentColor' : 'none'}
+                        className={i <= fb.rating ? '' : 'text-slate-600'}
+                      />
                     ))}
                   </div>
 
-                  {/* Feedback Text */}
-                  <p className="text-white/70 text-sm leading-relaxed mb-6 font-medium italic line-clamp-4">
-                    &quot;{fb.message}&quot;
-                  </p>
-
-
-                </div>
+                  <ReviewMessage message={fb.message} />
+                </article>
               ))}
-            </div>
+            </MobileList>
           ) : (
-            <div className="text-center py-12 bg-section/30 rounded-3xl border border-border border-dashed">
-              <p className="text-muted-foreground">No feedback found. Be the first to share your experience!</p>
+            <div className="rounded-2xl border border-dashed border-white/15 bg-section/40 py-7 sm:py-14 text-center">
+              <p className="text-sm text-slate-400">
+                No customer reviews loaded yet. Be the first to share your experience above!
+              </p>
             </div>
           )}
         </div>
-
-      </div>
-    </main>
+      </section>
+    </div>
   );
 }

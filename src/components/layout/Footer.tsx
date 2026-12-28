@@ -4,119 +4,121 @@ import Image from 'next/image';
 
 export default function Footer() {
   return (
-    <footer className="bg-background text-white pt-16 pb-8 border-t border-white/10">
-      <div className="container mx-auto px-4 md:px-6">
+    <footer className="border-t border-white/10 bg-background pb-[calc(5.75rem+env(safe-area-inset-bottom))] pt-6 text-white sm:pt-16 md:pb-8">
+      <div className="mx-auto max-w-[1344px] px-5 lg:px-10">
 
         {/* Pre-footer CTA */}
-        <div className="pb-12 mb-12 border-b border-white/10">
-          <div className="flex flex-col md:flex-row justify-between items-center bg-gradient-to-r from-white/5 to-white/0 p-8 md:p-12 rounded-3xl border border-white/10 backdrop-blur-xl relative overflow-hidden">
-            <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/30 rounded-full blur-[80px]" />
-            <div className="mb-8 md:mb-0 relative z-10">
-              <h3 className="text-3xl md:text-4xl font-extrabold text-white mb-3 tracking-tight">Ready for a stress-free move?</h3>
-              <p className="text-white/70 text-lg font-medium">Call our Wadi office or request a moving estimate online.</p>
+        <div className="mb-6 border-b border-white/10 pb-6 sm:mb-12 sm:pb-12">
+          <div className="relative flex flex-col items-center justify-between gap-4 overflow-hidden rounded-2xl sm:gap-8 sm:rounded-3xl border border-white/10 bg-section/80 px-3 py-5 sm:p-8 md:flex-row md:p-12">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-60 w-60 rounded-full bg-primary/25 blur-[90px]" />
+            <div className="relative z-10 text-center md:text-left">
+              <h2 className="mb-1.5 text-balance text-xl sm:mb-3 font-extrabold tracking-tight text-white sm:text-3xl md:text-4xl">Ready for a stress-free move?</h2>
+              <p className="text-balance text-sm leading-5 font-medium text-slate-300 sm:text-base md:text-lg">Call our Wadi office or request a written moving estimate online.</p>
             </div>
-            <div className="flex flex-col md:flex-row gap-6 md:gap-4 items-center relative z-10 w-full md:w-auto mt-8 md:mt-0">
-              <Link href="/contact" className="w-full md:w-auto">
-                <button className="bg-blue-600 text-white text-base md:text-lg px-6 md:px-8 py-4 rounded-xl font-bold hover:bg-blue-600/90 transition-all shadow-xl hover:shadow-primary/20 hover:-translate-y-1 w-full md:w-auto">
-                  Get Quick Quote Today
-                </button>
+            <div className="relative z-10 flex w-full items-center gap-2 sm:gap-4 sm:flex-row sm:justify-center md:w-auto md:justify-end">
+              <Link href="/contact" className="inline-flex w-full items-center justify-center rounded-xl bg-blue-600 min-h-11 px-1 py-2 text-[13px] sm:px-7 sm:py-4 sm:text-base font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:bg-blue-700 sm:w-auto whitespace-nowrap">
+                <span className="sm:hidden">Get a Quote</span><span className="hidden sm:inline">Get Quick Quote Today</span>
               </Link>
-              <div className="text-white/80 font-bold tracking-wide flex items-center gap-2 text-sm md:text-base">
-                <Phone size={18} className="text-primary" /> <a href="tel:+917387661300" className="hover:text-primary transition-colors whitespace-nowrap">Call +91 7387661300</a>
-              </div>
+              <a href="tel:+917387661300" className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 min-h-11 px-1 py-2 text-[13px] sm:px-6 sm:py-4 sm:text-base font-bold text-white transition-colors hover:border-primary/50 hover:bg-white/10 sm:w-auto whitespace-nowrap">
+                <Phone size={18} className="text-primary" /> <span className="sm:hidden">Call Now</span><span className="hidden sm:inline">+91 7387661300</span>
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 mb-12">
+        <div className="mb-6 grid grid-cols-[1.15fr_1fr] gap-x-3 gap-y-6 sm:mb-12 sm:grid-cols-1 sm:gap-10 md:grid-cols-2 lg:grid-cols-5 lg:gap-8">
 
           {/* Brand & Social Proof */}
-          <div className="flex flex-col gap-5 text-white/80 col-span-1 md:col-span-2">
-            <Link href="/" className="flex items-center gap-3 text-white">
-              <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-lg shadow-primary/20 shrink-0">
-                <Image
-                  src="/mark.svg"
-                  alt="Sunita Cargo Packers Logo"
-                  fill
-                  className="object-cover"
-                  sizes="40px"
-                />
-              </div>
-              <span className="font-extrabold text-2xl sm:text-3xl tracking-tighter">
-                Sunita Cargo
+          <div className="col-span-full flex flex-col gap-3 text-white/80 sm:col-span-1 sm:gap-5 md:col-span-2">
+            <Link href="/" className="inline-flex items-center gap-3 self-start text-white">
+              <Image
+                src="/logo.webp"
+                alt="Sunita Cargo Packers & Movers logo"
+                width={52}
+                height={52}
+                className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 object-contain"
+              />
+              <span className="leading-none">
+                <span className="block text-xl font-extrabold tracking-tight sm:text-[28px]">
+                  Sunita<span className="text-primary">Cargo</span>
+                </span>
+                <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+                  Packers &amp; Movers
+                </span>
               </span>
             </Link>
 
-
-
-            <p className="text-sm leading-relaxed max-w-sm text-white/60 font-medium">
-              India&apos;s premium packing and moving service. We handle your belongings with the utmost care, ensuring safe, secure, and on-time deliveries.
+            <p className="max-w-sm text-[13px] leading-5 text-slate-300 sm:text-sm sm:leading-relaxed sm:text-slate-400">
+              Nagpur&apos;s trusted packing and moving team based in Wadi. We handle home shifting, office relocation, vehicle transport, and storage with care and written pricing.
             </p>
 
-            <div className="flex gap-3 mt-2">
-              <a href="https://www.facebook.com/sunitacargopackersmovers" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="p-2.5 bg-white/5 border border-white/10 rounded-full hover:bg-primary hover:border-transparent transition-all shadow-sm"><Facebook size={18} /></a>
-              <a href="https://www.instagram.com/sunitacargopackersmovers" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2.5 bg-white/5 border border-white/10 rounded-full hover:bg-primary hover:border-transparent transition-all shadow-sm"><Instagram size={18} /></a>
+            <div className="flex gap-2 sm:gap-3 sm:pt-1">
+              <a href="https://www.facebook.com/sunitacargopackersmovers" target="_blank" rel="noopener noreferrer" aria-label="Sunita Cargo on Facebook" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-all hover:border-primary hover:bg-primary hover:text-white"><Facebook size={18} /></a>
+              <a href="https://www.instagram.com/sunitacargopackersmovers" target="_blank" rel="noopener noreferrer" aria-label="Sunita Cargo on Instagram" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-all hover:border-primary hover:bg-primary hover:text-white"><Instagram size={18} /></a>
             </div>
           </div>
 
           {/* Quick Links */}
-          <div className="flex flex-col gap-5"  >
-            <h3 className="text-lg font-bold tracking-tight text-white line-clamp-1">Our Services</h3>
-            <ul className="flex flex-col gap-4 text-sm text-white/60 font-medium">
-              <li><Link href="/packers-and-movers-nagpur" className="hover:text-primary transition flex items-center gap-2 font-bold text-white"><ChevronRight size={14} className="text-primary" /> Packers & Movers Nagpur</Link></li>
-              <li><Link href="/house-shifting-nagpur" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> House Shifting</Link></li>
-              <li><Link href="/office-relocation-nagpur" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Office Relocation</Link></li>
-              <li><Link href="/car-transport-nagpur" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Car Transport</Link></li>
-              <li><Link href="/bike-transport-nagpur" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Bike Transport</Link></li>
-              <li><Link href="/warehouse-storage-nagpur" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Warehouse Storage</Link></li>
+          <div className="flex min-w-0 flex-col gap-2 sm:gap-5">
+            <h3 className="text-base font-bold tracking-tight text-white">Our Services</h3>
+            <ul className="flex flex-col gap-0.5 text-[13px] leading-[1.35] font-medium text-slate-300 max-sm:[&_svg]:hidden max-sm:[&_a]:min-h-8 max-sm:[&_a]:py-1 sm:gap-3.5 sm:text-sm sm:text-slate-400">
+              <li><Link href="/packers-and-movers-nagpur" className="flex items-center gap-2 font-semibold text-white transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> Packers &amp; Movers Nagpur</Link></li>
+              <li><Link href="/house-shifting-wadi-nagpur" className="flex items-center gap-2 transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> Shifting in Wadi, Nagpur</Link></li>
+              <li><Link href="/services/house-shifting" className="flex items-center gap-2 transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> House Shifting</Link></li>
+              <li><Link href="/services/office-relocation" className="flex items-center gap-2 transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> Office Relocation</Link></li>
+              <li><Link href="/services/car-transport" className="flex items-center gap-2 transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> Car Transport</Link></li>
+              <li><Link href="/services/bike-transport" className="flex items-center gap-2 transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> Bike Transport</Link></li>
+              <li><Link href="/services/warehouse-storage" className="flex items-center gap-2 transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> Warehouse Storage</Link></li>
             </ul>
           </div>
 
           {/* Useful Links */}
-          <div className="flex flex-col gap-5">
-            <h3 className="text-lg font-bold tracking-tight text-white line-clamp-1">Support</h3>
-            <ul className="flex flex-col gap-4 text-sm text-white/60 font-medium">
-              <li><Link href="/about" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> About Us</Link></li>
-              <li><Link href="/track" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Track Shipment</Link></li>
-              <li><Link href="/contact" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Contact Us</Link></li>
-              <li><Link href="/feedback" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Customer Feedback</Link></li>
-              <li><Link href="/faq" className="hover:text-primary transition flex items-center gap-2"><ChevronRight size={14} className="text-primary" /> Moving FAQs</Link></li>
+          <div className="flex min-w-0 flex-col gap-2 sm:gap-5">
+            <h3 className="text-base font-bold tracking-tight text-white">Support</h3>
+            <ul className="flex flex-col gap-0.5 text-[13px] leading-[1.35] font-medium text-slate-300 max-sm:[&_svg]:hidden max-sm:[&_a]:min-h-8 max-sm:[&_a]:py-1 sm:gap-3.5 sm:text-sm sm:text-slate-400">
+              <li><Link href="/services" className="flex items-center gap-2 transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> All Services</Link></li>
+              <li><Link href="/about" className="flex items-center gap-2 transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> About Us</Link></li>
+              <li><Link href="/blog" className="flex items-center gap-2 transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> Moving Guides</Link></li>
+              <li><Link href="/track" className="flex items-center gap-2 transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> Track Shipment</Link></li>
+              <li><Link href="/contact" className="flex items-center gap-2 transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> Contact Us</Link></li>
+              <li><Link href="/feedback" className="flex items-center gap-2 transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> Customer Feedback</Link></li>
+              <li><Link href="/faq" className="flex items-center gap-2 transition hover:text-primary"><ChevronRight size={14} className="text-primary shrink-0" /> Moving FAQs</Link></li>
             </ul>
           </div>
 
           {/* Contact */}
-          <div className="flex flex-col gap-5">
-            <h3 className="text-lg font-bold tracking-tight text-white line-clamp-1">Contact Info</h3>
-            <ul className="flex flex-col gap-5 text-sm text-white/60 font-medium">
-              <li className="flex items-start gap-3 group cursor-pointer hover:text-white transition">
-                <div className="p-2 rounded-lg bg-white/5 border border-white/10 group-hover:bg-primary/20 group-hover:border-primary/30 transition">
-                  <MapPin className="text-primary shrink-0" size={16} />
-                </div>
-                <span className="mt-1">Plot No. 78 B, Sariputra Housing Society, Ganesh Nagar, Dawalameti, Amravati Road, Wadi, Nagpur 440023</span>
+          <div className="max-sm:col-span-full flex min-w-0 flex-col gap-2 sm:gap-5">
+            <h3 className="text-base font-bold tracking-tight text-white">Contact Info</h3>
+            <ul className="flex flex-col gap-2 text-[13px] leading-5 font-medium text-slate-300 sm:gap-4 sm:text-sm sm:text-slate-400">
+              <li className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+                  <MapPin className="text-primary" size={16} />
+                </span>
+                <span className="leading-relaxed">Plot No. 78 B, Sariputra Housing Society, Ganesh Nagar, Dawalameti, Amravati Road, Wadi, Nagpur 440023</span>
               </li>
-              <li className="flex items-center gap-3 group transition">
-                <div className="p-2 rounded-lg bg-white/5 border border-white/10 group-hover:bg-primary/20 group-hover:border-primary/30 transition">
-                  <Phone className="text-primary shrink-0" size={16} />
-                </div>
-                <a href="tel:+917387661300" className="hover:text-white transition cursor-pointer">+91 7387661300</a>
+              <li className="flex items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+                  <Phone className="text-primary" size={16} />
+                </span>
+                <a href="tel:+917387661300" className="transition hover:text-white">+91 7387661300</a>
               </li>
-              <li className="flex items-center gap-3 group transition">
-                <div className="p-2 rounded-lg bg-white/5 border border-white/10 group-hover:bg-primary/20 group-hover:border-primary/30 transition">
-                  <Mail className="text-primary shrink-0" size={16} />
-                </div>
-                <a href="mailto:info.sunitacargopackersmovers@gmail.com" className="hover:text-white transition cursor-pointer break-all">info.sunitacargopackersmovers@gmail.com</a>
+              <li className="flex items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+                  <Mail className="text-primary" size={16} />
+                </span>
+                <a href="mailto:info.sunitacargopackersmovers@gmail.com" className="min-w-0 [overflow-wrap:anywhere] transition hover:text-white">info.sunitacargopackersmovers@gmail.com</a>
               </li>
             </ul>
           </div>
 
         </div>
 
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/40 font-medium">
-          <p>© {new Date().getFullYear()} Sunita Cargo Packers Movers. All rights reserved.</p>
-          <div className="flex gap-6 mt-4 md:mt-0">
-            <a href="/admin" rel="nofollow" className="hover:text-white">Admin login</a>
-            <Link href="/privacy" className="hover:text-white transition">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-white transition">Terms of Service</Link>
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-4 text-center text-xs leading-5 font-medium text-slate-400 sm:gap-4 sm:pt-8 sm:text-sm md:text-left md:flex-row">
+          <p>&copy; {new Date().getFullYear()} Sunita Cargo Packers Movers. All rights reserved.</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-slate-300 max-sm:[&_a]:py-1 sm:gap-6 sm:text-slate-400">
+            <a href="/admin" rel="nofollow" className="transition hover:text-white">Admin login</a>
+            <Link href="/privacy" className="transition hover:text-white">Privacy Policy</Link>
+            <Link href="/terms" className="transition hover:text-white">Terms of Service</Link>
           </div>
         </div>
       </div>

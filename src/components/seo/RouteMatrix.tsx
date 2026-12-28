@@ -1,4 +1,5 @@
 'use client';
+import MobileList from '@/components/MobileList';
 import { motion } from 'framer-motion';
 import { MapPin, ArrowRight, Clock, ShieldCheck } from 'lucide-react';
 import { CITY_COORDS } from '@/components/home/CostCalculator';
@@ -64,17 +65,17 @@ export default function RouteMatrix({ city }: RouteMatrixProps) {
   });
 
   return (
-    <div className="space-y-10 py-10">
+    <div className="space-y-6 sm:space-y-10 py-10">
       <div className="flex items-center gap-4">
-        <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent">
+        <div className="shrink-0 w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent">
           <MapPin size={20} />
         </div>
-        <h2 className="text-3xl font-black tracking-tight text-foreground">
+        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground">
           Popular Shifting Routes from {city}
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <MobileList label="routes" className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {destinations.map((to, i) => {
           const { time, price } = getRouteDetails(city, to);
           
@@ -84,19 +85,19 @@ export default function RouteMatrix({ city }: RouteMatrixProps) {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.05 }}
-              className="flex items-center justify-between p-6 rounded-2xl border border-border bg-section/10 hover:bg-section/30 transition-all group"
+              className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between p-4 sm:p-6 rounded-2xl border border-border bg-section/10 hover:bg-section/30 transition-all group"
             >
               <div className="flex items-center gap-4">
-                 <div className="font-bold text-lg text-white group-hover:text-primary transition-colors">
+                 <div className="font-bold text-sm sm:text-lg text-white group-hover:text-primary transition-colors">
                    {city}
                  </div>
                  <ArrowRight size={16} className="text-white/20 group-hover:text-primary transition-all group-hover:translate-x-1" />
-                 <div className="font-bold text-lg text-white">
+                 <div className="font-bold text-sm sm:text-lg text-white">
                    {to}
                  </div>
               </div>
               
-              <div className="flex flex-col items-end">
+              <div className="flex items-center justify-between sm:flex-col sm:items-end">
                  <div className="flex items-center gap-1.5 text-[10px] font-black text-emerald-500 uppercase tracking-widest">
                     <Clock size={12} /> {time}
                  </div>
@@ -107,9 +108,9 @@ export default function RouteMatrix({ city }: RouteMatrixProps) {
             </motion.div>
           );
         })}
-      </div>
+      </MobileList>
 
-      <div className="p-6 rounded-3xl border border-dashed border-border flex items-center gap-4 bg-white/5">
+      <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-dashed border-border flex items-center gap-4 bg-white/5">
          <ShieldCheck className="text-primary shrink-0" size={32} />
          <p className="text-xs text-muted-foreground leading-relaxed">
            <strong>Note:</strong> Transit times are estimates for <strong>Sunita Cargo Enclosed Containers</strong>. Actual timing may vary based on terminal congestion and octroi clearance in cities like Mumbai/Bangalore.

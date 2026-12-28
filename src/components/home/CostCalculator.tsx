@@ -1,16 +1,29 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calculator, MapPin, Home, ArrowRightLeft, Info, Loader2, Sparkles, ChevronRight, CheckCircle2, Building2, Car } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
+import {
+  Calculator,
+  MapPin,
+  Home,
+  ArrowRightLeft,
+  Info,
+  Loader2,
+  Sparkles,
+  ChevronRight,
+  ChevronDown,
+  CheckCircle2,
+  Building2,
+  Car,
+  ArrowRight,
+  Phone,
+} from 'lucide-react';
 import { fetchPrices } from '@/lib/pricing';
 
 const CATEGORIES = [
-  { id: 'house', label: 'House Shifting', icon: <Home size={18} /> },
-  { id: 'office', label: 'Office Relocation', icon: <Building2 size={18} /> },
-  { id: 'vehicle', label: 'Car & Bike', icon: <Car size={18} /> }
+  { id: 'house', label: 'House Shifting', shortLabel: 'House', icon: Home },
+  { id: 'office', label: 'Office Relocation', shortLabel: 'Office', icon: Building2 },
+  { id: 'vehicle', label: 'Car & Bike', shortLabel: 'Vehicle', icon: Car },
 ];
 
 const CITIES = [
@@ -189,11 +202,17 @@ interface IPricingTier {
   };
 }
 
-export default function CostCalculator() {
-  const [activeCategory, setActiveCategory] = useState('house');
-  const [origin, setOrigin] = useState('Nagpur');
-  const [destination, setDestination] = useState('');
-  const [moveSize, setMoveSize] = useState("1 BHK Home");
+type CalculatorProps = { from?: string; to?: string; service?: string };
+
+export default function CostCalculator({ from = 'Nagpur', to = '', service = '' }: CalculatorProps) {
+  const category = service.startsWith('office') ? 'office' : /car|bike/.test(service) ? 'vehicle' : 'house';
+  const uid = useId();
+  const [activeCategory, setActiveCategory] = useState<string>(category);
+  const [origin, setOrigin] = useState(CITIES.includes(from) ? from : '');
+  const [destination, setDestination] = useState(CITIES.includes(to) ? to : '');
+  const [moveSize, setMoveSize] = useState<string>(
+    service === 'car-transport' ? 'Car Only' : service === 'car-bike-transport' ? 'Car + Bike' : CATEGORY_OPTIONS[category][0]
+  );
   const [result, setResult] = useState<string | null>(null);
   const [calculating, setCalculating] = useState(false);
   const [pricingData, setPricingData] = useState<Record<string, IPricingTier[]>>({});
@@ -216,31 +235,12 @@ export default function CostCalculator() {
     fetchPricing();
   }, []);
 
-  useEffect(() => {
-    // Reset moveSize when category changes
-    setMoveSize(CATEGORY_OPTIONS[activeCategory][0]);
-    setResult(null);
-  }, [activeCategory]);
-
   const calculateDistance = (city1: string, city2: string) => {
-    if (city1 === city2) return 20; // local shifting distance
-
+    if (city1 === city2) return 20;
     const coord1 = CITY_COORDS[city1];
     const coord2 = CITY_COORDS[city2];
-
-    if (!coord1 || !coord2) {
-      // Fallback if city not in coords list - use a default based on hash
-      const str = city1 + city2;
-      let hash = 0;
-      for (let i = 0; i < str.length; i++) {
-        hash = ((hash << 5) - hash) + str.charCodeAt(i);
-        hash |= 0;
-      }
-      return (Math.abs(hash) % 1500) + 100;
-    }
-
-    // Haversine formula to calculate real distance
-    const R = 6371; // Earth's radius in km
+    if (!coord1 || !coord2) return null;
+    const R = 6371;
     const dLat = (coord2[0] - coord1[0]) * Math.PI / 180;
     const dLon = (coord2[1] - coord1[1]) * Math.PI / 180;
     const a =
@@ -248,231 +248,366 @@ export default function CostCalculator() {
       Math.cos(coord1[0] * Math.PI / 180) * Math.cos(coord2[0] * Math.PI / 180) *
       Math.sin(dLon / 2) * Math.sin(dLon / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    const dist = R * c;
+    return Math.round(R * c * 1.15);
+  };
 
-    // Add 15% for road travel overhead (since birds fly straight, trucks don't)
-    return Math.round(dist * 1.15);
+  const handleSwap = () => {
+    if (!destination) return;
+    const prev = origin;
+    setOrigin(destination);
+    setDestination(prev);
+    setResult(null);
   };
 
   const handleCalculate = () => {
     if (!origin || !destination) return;
-
     setCalculating(true);
     setResult(null);
 
-    // Simulate calculation time
     setTimeout(() => {
       const d = calculateDistance(origin, destination);
       setDistance(d);
-
       const categoryTiers = pricingData[activeCategory] || [];
-      const tier = categoryTiers.find(t => t.type === moveSize);
-
-      if (tier) {
-        let priceRange = "";
-        if (d <= 50) priceRange = tier.costs.upTo50km;
-        else if (d <= 500) priceRange = tier.costs.upTo500km;
-        else if (d <= 1000) priceRange = tier.costs.upTo1000km;
-        else if (d <= 1500) priceRange = tier.costs.upTo1500km;
-        else priceRange = tier.costs.upTo2500km;
-
-        setResult(priceRange);
+      const tier = categoryTiers.find((t) => t.type === moveSize);
+      if (tier && d !== null && d <= 2500) {
+        if (d <= 50) setResult(tier.costs.upTo50km);
+        else if (d <= 500) setResult(tier.costs.upTo500km);
+        else if (d <= 1000) setResult(tier.costs.upTo1000km);
+        else if (d <= 1500) setResult(tier.costs.upTo1500km);
+        else setResult(tier.costs.upTo2500km);
       } else {
-        setResult("Contact for Quote");
+        setResult('Contact for Quote');
       }
       setCalculating(false);
-    }, 800);
+    }, 650);
   };
 
   return (
-    <section className="py-24 relative overflow-hidden bg-background" id="calculator">
-      {/* Decorative Blur */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] -z-10" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[100px] -z-10" />
+    <section
+      id="calculator"
+      className="relative overflow-hidden border-y border-white/10 bg-background py-7 sm:py-20 lg:py-24"
+    >
+      {/* Subtle Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/4 h-[420px] w-[420px] rounded-full bg-primary/15 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 right-1/4 h-[340px] w-[340px] rounded-full bg-blue-500/10 blur-[120px]"
+      />
 
-      <div className="w-full px-0 sm:px-4">
-        <div className="max-w-7xl mx-auto">
-
-          <div className="text-center mb-16 space-y-4">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-black uppercase tracking-widest"
-            >
-              <Sparkles size={14} /> Instant Estimator
-            </motion.div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
-              Know Your <span className="text-primary italic">Moving Cost</span> <br />
-              In Seconds.
-            </h2>
+      <div className="relative z-10 mx-auto w-full max-w-[1344px] px-4 sm:px-5 lg:px-10">
+        {/* Section Heading */}
+        <div className="mx-auto mb-5 max-w-2xl text-center sm:mb-12">
+          <div className="mb-2 sm:mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-blue-300">
+            <Sparkles size={13} /> Instant Estimator
           </div>
+          <h2 className="text-2xl text-balance font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+            <span className="block text-[clamp(1.25rem,6.6vw,1.875rem)] leading-tight sm:hidden">
+              <span className="whitespace-nowrap text-blue-400">Moving Cost</span> Calculator
+            </span>
+            <span className="hidden sm:inline">Know Your <span className="whitespace-nowrap text-primary">Moving Cost</span> in Seconds</span>
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+            Pick your service, cities, and move size for an instant indicative price range.
+          </p>
+        </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Input Form Column */}
-            <div className="lg:col-span-7 space-y-6">
-              <Card className="glass-panel border-none bg-white/5 backdrop-blur-3xl rounded-none sm:rounded-[2.5rem] shadow-2xl overflow-hidden">
-                {/* Category Tabs Inside Card */}
-                <div className="bg-white/5 border-b border-white/10 p-4">
-                  <div className="flex p-1 bg-black/20 rounded-xl overflow-x-auto scrollbar-none">
-                    {CATEGORIES.map((cat) => (
+        <div className="grid grid-cols-1 items-stretch gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-8">
+          {/* Calculator Form Card */}
+          <div className="lg:col-span-7">
+            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-section shadow-2xl shadow-black/40 sm:rounded-3xl">
+              {/* Top Blue Accent Line */}
+              <div className="h-1 w-full bg-gradient-to-r from-blue-500 via-primary to-sky-400" />
+
+              {/* Category Switcher — All 3 tabs ALWAYS visible on every phone width */}
+              <div className="border-b border-white/10 bg-background/50 p-3 sm:p-4">
+                <div
+                  role="tablist"
+                  aria-label="Service type"
+                  className="grid grid-cols-3 gap-1.5 rounded-xl border border-white/10 bg-background p-1"
+                >
+                  {CATEGORIES.map(({ id, label, shortLabel, icon: Icon }) => {
+                    const active = activeCategory === id;
+                    return (
                       <button
-                        key={cat.id}
-                        onClick={() => setActiveCategory(cat.id)}
-                        className={`flex items-center justify-center gap-2 flex-1 px-4 py-2.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all duration-300 shrink-0 ${activeCategory === cat.id
-                            ? 'bg-primary text-white shadow-lg shadow-primary/20'
-                            : 'text-white/40 hover:text-white hover:bg-white/5'
-                          }`}
+                        key={id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => {
+                          if (active) return;
+                          setActiveCategory(id);
+                          setMoveSize(CATEGORY_OPTIONS[id][0]);
+                          setResult(null);
+                        }}
+                        className={`flex min-h-11 sm:min-h-0 items-center justify-center gap-1 rounded-lg px-1 sm:px-2 py-2 text-xs font-bold transition-all sm:flex-row sm:gap-2 sm:py-2.5 sm:text-xs ${
+                          active
+                            ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                            : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                        }`}
                       >
-                        {cat.icon}
-                        <span>{cat.label}</span>
+                        <Icon size={16} className="shrink-0 max-[349px]:hidden" />
+                        <span className="sm:hidden">{shortLabel}</span>
+                        <span className="hidden sm:inline">{label}</span>
                       </button>
-                    ))}
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Fields */}
+              <div className="flex flex-1 flex-col px-4 py-5 sm:p-7">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-1.5 sm:gap-3">
+                  {/* <span className="sm:hidden">From</span><span className="hidden sm:inline">Starting City</span> */}
+                  <div className="min-w-0 space-y-1.5">
+                    <label
+                      htmlFor={`${uid}-from`}
+                      className="block text-xs sm:text-[11px] font-bold uppercase tracking-wider text-blue-300"
+                    >
+                      <span className="sm:hidden">From</span><span className="hidden sm:inline">Starting City</span>
+                    </label>
+                    <div className="relative">
+                      <MapPin
+                        size={17}
+                        className="pointer-events-none absolute hidden sm:block left-3.5 top-1/2 -translate-y-1/2 text-blue-400"
+                      />
+                      <select
+                        id={`${uid}-from`}
+                        value={origin}
+                        onChange={(e) => {
+                          setOrigin(e.target.value);
+                          setResult(null);
+                        }}
+                        className="h-11 sm:h-12 w-full min-w-0 truncate cursor-pointer appearance-none rounded-xl border border-white/15 bg-background pl-2 pr-6 sm:pl-10 sm:pr-10 text-base font-semibold text-white outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30 sm:text-sm"
+                      >
+                        {!origin && <option value="">Select city</option>}
+                        {CITIES.map((city) => (
+                          <option key={city} value={city} className="bg-[#0B1120] text-white">
+                            {city}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown
+                        size={16}
+                        className="pointer-events-none absolute right-2 sm:right-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Swap Button */}
+                  <div className="flex justify-center pb-0.5 sm:pb-1">
+                    <button
+                      type="button"
+                      onClick={handleSwap}
+                      disabled={!destination}
+                      aria-label="Swap starting and destination cities"
+                      title="Swap cities"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-background text-slate-300 transition-colors hover:border-primary hover:bg-primary/15 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      <ArrowRightLeft size={16} />
+                    </button>
+                  </div>
+
+                  {/* <span className="sm:hidden">To</span><span className="hidden sm:inline">Destination City</span> */}
+                  <div className="min-w-0 space-y-1.5">
+                    <label
+                      htmlFor={`${uid}-to`}
+                      className="block text-xs sm:text-[11px] font-bold uppercase tracking-wider text-blue-300"
+                    >
+                      <span className="sm:hidden">To</span><span className="hidden sm:inline">Destination City</span>
+                    </label>
+                    <div className="relative">
+                      <MapPin
+                        size={17}
+                        className="pointer-events-none absolute hidden sm:block left-3.5 top-1/2 -translate-y-1/2 text-accent"
+                      />
+                      <select
+                        id={`${uid}-to`}
+                        value={destination}
+                        onChange={(e) => {
+                          setDestination(e.target.value);
+                          setResult(null);
+                        }}
+                        className="h-11 sm:h-12 w-full min-w-0 truncate cursor-pointer appearance-none rounded-xl border border-white/15 bg-background pl-2 pr-6 sm:pl-10 sm:pr-10 text-base font-semibold text-white outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30 sm:text-sm"
+                      >
+                        <option value="" className="bg-[#0B1120] text-slate-400">
+                          Select city
+                        </option>
+                        {CITIES.map((city) => (
+                          <option key={city} value={city} className="bg-[#0B1120] text-white">
+                            {city}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown
+                        size={16}
+                        className="pointer-events-none absolute right-2 sm:right-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                      />
+                    </div>
                   </div>
                 </div>
 
-                <div className="p-4 sm:p-10">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {/* From City */}
-                    <div className="space-y-2">
-                      <label className="text-[10px] uppercase font-black text-primary/70 tracking-widest pl-1">Starting City</label>
-                      <div className="relative group">
-                        <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary group-focus-within:scale-110 transition-transform" size={18} />
-                        <select
-                          className="w-full h-14 pl-12 pr-6 rounded-2xl border border-white/10 bg-white/5 outline-none focus:border-primary transition-all text-white font-bold appearance-none cursor-pointer"
-                          value={origin}
-                          onChange={(e) => setOrigin(e.target.value)}
+                {/* Move Size */}
+                <div className="mt-5 space-y-2.5 sm:mt-6 sm:space-y-2">
+                  <span className="block text-xs sm:text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                    {activeCategory === 'vehicle' ? 'Vehicle Type' : 'Scale of Move'}
+                  </span>
+                  <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+                    {CATEGORY_OPTIONS[activeCategory].map((option) => {
+                      const active = moveSize === option;
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => {
+                            setMoveSize(option);
+                            setResult(null);
+                          }}
+                          aria-pressed={active} className={`min-h-11 min-w-0 rounded-lg sm:rounded-xl border px-0.5 sm:px-3 text-[11px] min-[375px]:text-xs leading-tight font-bold transition-all ${
+                            active
+                              ? 'border-blue-500 bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                              : 'border-white/15 bg-background text-slate-200 hover:border-primary/60 hover:text-white'
+                          }`}
                         >
-                          {CITIES.map(city => <option key={city} value={city} className="bg-[#0B1120]">{city}</option>)}
-                        </select>
-                      </div>
-                    </div>
-
-                    {/* To City */}
-                    <div className="space-y-2">
-                      <label className="text-[10px] uppercase font-black text-primary/70 tracking-widest pl-1">Destination City</label>
-                      <div className="relative group">
-                        <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-accent group-focus-within:scale-110 transition-transform" size={18} />
-                        <select
-                          className="w-full h-14 pl-12 pr-6 rounded-2xl border border-white/10 bg-white/5 outline-none focus:border-primary transition-all text-white font-bold appearance-none cursor-pointer"
-                          value={destination}
-                          onChange={(e) => setDestination(e.target.value)}
-                        >
-                          <option value="" className="bg-[#0B1120]">Select Destination</option>
-                          {CITIES.map(city => <option key={city} value={city} className="bg-[#0B1120]">{city}</option>)}
-                        </select>
-                      </div>
-                    </div>
-
-                    {/* Move Size / Options */}
-                    <div className="md:col-span-2 space-y-2">
-                      <label className="text-[10px] uppercase font-black text-primary/70 tracking-widest pl-1">
-                        {activeCategory === 'vehicle' ? 'Which vehicle?' : 'Scale of Move'}
-                      </label>
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                        {CATEGORY_OPTIONS[activeCategory].map(option => (
-                          <button
-                            key={option}
-                            onClick={() => setMoveSize(option)}
-                            className={`h-12 rounded-xl text-[10px] font-black uppercase tracking-tighter border transition-all ${moveSize === option
-                                ? 'bg-primary border-primary text-white shadow-lg shadow-primary/20'
-                                : 'bg-white/5 border-white/10 text-white/60 hover:border-white/20'
-                              }`}
-                          >
-                            {option.replace(' Home', '').replace(' Office', '')}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
+                          {option.replace(' Home', '').replace(' Office', '')}
+                        </button>
+                      );
+                    })}
                   </div>
+                </div>
 
-                  <Button
+                {/* Action Button */}
+                <div className="mt-5 sm:mt-7">
+                  <button
+                    type="button"
                     onClick={handleCalculate}
                     disabled={!origin || !destination || calculating}
-                    className="w-full h-16 rounded-2xl mt-10 text-lg font-black bg-primary text-white shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all"
+                    className={`flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold transition-all sm:h-13 sm:text-base ${
+                      !origin || !destination
+                        ? 'cursor-not-allowed border border-white/10 bg-white/10 text-slate-400'
+                        : 'bg-blue-600 text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 active:scale-[0.99]'
+                    }`}
                   >
-                    {calculating ? <Loader2 className="mr-2 animate-spin" /> : <Calculator className="mr-2" />}
-                    {calculating ? "Analyzing Routes..." : "Calculate Moving Cost"}
-                  </Button>
+                    {calculating ? (
+                      <>
+                        <Loader2 size={18} className="animate-spin" />
+                        <span>Calculating estimate...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Calculator size={18} />
+                        <span>Calculate Moving Cost</span>
+                      </>
+                    )}
+                  </button>
+                  {!destination && (
+                    <p className="mt-1.5 sm:mt-2.5 text-center text-xs text-slate-400">
+                      Select a destination to see your estimate.
+                    </p>
+                  )}
                 </div>
-              </Card>
-
-              <div className="flex items-center gap-4 p-6 rounded-3xl bg-white/5 border border-white/10">
-                <Info size={24} className="text-primary shrink-0" />
-                <p className="text-xs text-secondary leading-relaxed font-medium">
-                  This estimator provides a data-driven range based on current market trends and distance.
-                  Actual price might vary slightly based on item volume and packing complexity.
-                </p>
               </div>
             </div>
+          </div>
 
-            {/* Results Column */}
-            <div className="lg:col-span-5">
-              <div className="relative h-full min-h-[400px]">
-                <AnimatePresence mode="wait">
-                  {!result ? (
-                    <motion.div
-                      key="placeholder"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="absolute inset-0 flex flex-col items-center justify-center p-12 text-center rounded-[2.5rem] border-2 border-dashed border-white/10"
-                    >
-                      <div className="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center mb-6">
-                        <ArrowRightLeft size={32} className="text-white/20" />
-                      </div>
-                      <h4 className="text-xl font-bold text-white/40 mb-2">Price Summary</h4>
-                      <p className="text-sm text-white/30 max-w-xs">Select your origin, destination and move size to see a verified price estimate.</p>
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="result"
-                      initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      className="glass-panel overflow-hidden border-none bg-gradient-to-br from-primary/20 to-accent/10 backdrop-blur-3xl rounded-[2.5rem] shadow-2xl p-10 flex flex-col h-full"
-                    >
-                      <div className="flex justify-between items-center mb-8">
-                        <div className="px-4 py-1.5 rounded-full bg-emerald-500/20 text-emerald-500 text-[10px] font-black uppercase tracking-widest border border-emerald-500/20">
-                          Estimate Ready
-                        </div>
-                        <div className="text-primary font-black text-sm">
-                          {distance} KM Range
-                        </div>
-                      </div>
+          {/* Results Summary Card */}
+          <div className="flex min-w-0 flex-col gap-3 sm:gap-4 lg:col-span-5">
+            <div className="flex flex-1 flex-col rounded-2xl border border-white/15 bg-section px-4 py-5 shadow-2xl shadow-black/40 sm:rounded-3xl sm:p-8">
+              <AnimatePresence mode="wait">
+                {!result ? (
+                  <motion.div
+                    key="placeholder"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="flex flex-1 flex-col items-center justify-center py-1 text-center sm:py-6"
+                  >
+                    <div className="mb-4 hidden sm:flex h-16 w-16 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 text-primary">
+                      <ArrowRightLeft size={28} />
+                    </div>
+                    <h3 className="text-base sm:text-xl font-bold text-white">Price Summary</h3>
+                    <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-400">
+                      Select your starting city, destination, and move size to see an indicative shifting cost range.
+                    </p>
+                    <div className="mt-6 hidden sm:flex flex-wrap justify-center gap-2 text-[11px] font-semibold text-slate-300">
+                      <span className="rounded-full border border-white/10 bg-background px-3 py-1">No signup needed</span>
+                      <span className="rounded-full border border-white/10 bg-background px-3 py-1">Local &amp; intercity</span>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="result"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    className="flex flex-1 flex-col"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                        <CheckCircle2 size={13} /> Estimate Ready
+                      </span>
+                      <span className="text-xs font-bold text-blue-300">{distance === null ? 'Distance unavailable' : '~' + distance + ' KM'}</span>
+                    </div>
 
-                      <div className="space-y-2 mb-10">
-                        <p className="text-xs font-black uppercase tracking-widest text-white/60">Estimated Cost Range</p>
-                        <h3 className="text-5xl md:text-6xl font-black text-white tracking-tighter flex items-center">
-                          {result}
-                        </h3>
-                      </div>
+                    <div className="mt-3 sm:mt-4 flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-300">
+                      <span className="text-white">{origin}</span>
+                      <ArrowRight size={15} className="text-primary" />
+                      <span className="text-white">{destination}</span>
+                      <span className="text-slate-500">&middot;</span>
+                      <span className="text-blue-300">{moveSize.replace(' Home', '')}</span>
+                    </div>
 
-                      <div className="space-y-4 mb-10 pt-8 border-t border-white/10">
-                        <div className="flex items-center gap-3 text-sm text-white/80">
-                          <CheckCircle2 size={16} className="text-emerald-500" />
-                          <span>Transparent Door-to-Door Pricing</span>
-                        </div>
-                        <div className="flex items-center gap-3 text-sm text-white/80">
-                          <CheckCircle2 size={16} className="text-emerald-500" />
-                          <span>Professional Multi-Layer Packing</span>
-                        </div>
-                        <div className="flex items-center gap-3 text-sm text-white/80">
-                          <CheckCircle2 size={16} className="text-emerald-500" />
-                          <span>Transit Insurance Included</span>
-                        </div>
-                      </div>
+                    <div className="mt-4 rounded-xl border border-primary/25 bg-primary/10 p-4 sm:mt-5 sm:rounded-2xl sm:p-5">
+                      <p className="text-xs sm:text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                        {result === 'Contact for Quote' ? 'Custom estimate' : 'Indicative Cost Range'}
+                      </p>
+                      <p className="mt-1 break-words text-[clamp(1.125rem,6vw,1.625rem)] leading-tight font-extrabold tracking-tight text-white sm:text-4xl">
+                        {result}
+                      </p>
+                    </div>
 
-                      <div className="mt-auto pt-6">
-                        <Button asChild size="lg" variant="accent" className="w-full h-16 rounded-2xl text-lg font-black shadow-xl shadow-accent/20">
-                          <a href="#quote" className="flex items-center justify-center">
-                            Book My Move <ChevronRight className="ml-2" />
-                          </a>
-                        </Button>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                    <ul className="mt-4 space-y-2.5 text-sm leading-5 text-slate-300 sm:mt-5 sm:space-y-2.5 sm:text-sm">
+                      <li className="flex items-center gap-2 sm:gap-2.5">
+                        <CheckCircle2 size={16} className="shrink-0 text-emerald-400" />
+                        <span>Door-to-door enclosed container transport</span>
+                      </li>
+                      <li className="flex items-center gap-2 sm:gap-2.5">
+                        <CheckCircle2 size={16} className="shrink-0 text-emerald-400" />
+                        <span>Multi-layer protective packing &amp; labeling</span>
+                      </li>
+                      <li className="flex items-center gap-2 sm:gap-2.5">
+                        <CheckCircle2 size={16} className="shrink-0 text-emerald-400" />
+                        <span>Optional transit insurance available</span>
+                      </li>
+                    </ul>
+
+                    <div className="mt-auto grid grid-cols-[1.2fr_1fr] gap-2 pt-5 sm:grid-cols-2 sm:gap-2.5 sm:pt-6">
+                      <a
+                        href="#quote"
+                        className="inline-flex min-h-11 items-center sm:h-12 justify-center gap-1.5 rounded-xl bg-blue-600 px-1 text-[13px] sm:px-5 sm:text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-colors hover:bg-blue-700"
+                      >
+                        Get Exact Quote <ChevronRight size={16} className="hidden sm:block" />
+                      </a>
+                      <a
+                        href="tel:+917387661300"
+                        className="inline-flex min-h-11 items-center sm:h-12 justify-center gap-2 rounded-xl border border-white/15 bg-background px-1 text-[13px] sm:px-5 sm:text-sm font-bold text-white transition-colors hover:border-primary/60"
+                      >
+                        <Phone size={15} className="text-primary" /> Call Now
+                      </a>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Info Note */}
+            <div className="flex items-start gap-2 rounded-2xl border border-white/10 bg-section/60 p-3.5 sm:gap-3 sm:p-4">
+              <Info size={18} className="mt-0.5 shrink-0 text-primary" />
+              <p className="text-xs leading-relaxed text-slate-400">
+                Estimates are based on distance and typical volume. Final price depends on floor access, lift availability, packing needs, and exact inventory.
+              </p>
             </div>
           </div>
         </div>

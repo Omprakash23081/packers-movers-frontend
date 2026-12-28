@@ -1,222 +1,288 @@
+import MobileList from '@/components/MobileList';
 import Link from 'next/link';
-import { Metadata } from 'next';
-
-import { Button } from '@/components/ui/Button';
-import { CheckCircle2, Truck, ShieldCheck, Clock, MapPin, Star, Zap, Award, HelpCircle } from 'lucide-react';
+import type { Metadata } from 'next';
+import {
+  CheckCircle2,
+  Truck,
+  ShieldCheck,
+  Clock,
+  MapPin,
+  Star,
+  Zap,
+  Award,
+  Phone,
+} from 'lucide-react';
 import dynamic from 'next/dynamic';
 import FAQSchema from '@/components/seo/FAQSchema';
+import ServiceSchema from '@/components/seo/ServiceSchema';
+import PageHero from '@/components/layout/PageHero';
+import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 const VisualProof = dynamic(() => import('@/components/home/VisualProof'));
-import NagpurQuoteForm from '@/components/forms/NagpurQuoteForm';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/packers-and-movers-nagpur' },
-  title: 'Local and Intercity Moving in Nagpur',
-  description: 'Moving from Nagpur? Plan pickup with our Wadi team, check packing and storage options and request a quote for your home, office or vehicle.',
+  title: 'Packers and Movers in Nagpur — Local & Intercity Shifting',
+  description:
+    'Trusted packers and movers in Nagpur based in Wadi. Check local moving rates, packing quality, vehicle transport, and storage, then request a written quote.',
+  openGraph: {
+    title: 'Packers and Movers in Nagpur | Sunita Cargo',
+    description:
+      'Local and intercity shifting from Wadi, Dharampeth, Manish Nagar, MIHAN, and all Nagpur localities.',
+    url: '/packers-and-movers-nagpur',
+    images: ['/images/nagpur.webp'],
+  },
 };
 
+const nagpurFaqs = [
+  {
+    question: 'Are you registered and insured?',
+    answer:
+      'Yes, we are a GST-registered company based in Wadi, Nagpur. All moves include optional transit insurance to cover 100% of the declared value.',
+  },
+  {
+    question: 'How do you handle moves during Nagpur summers?',
+    answer:
+      'We use heat-resistant bubble wrap and schedule packing for early mornings to protect your belongings and our crew.',
+  },
+  {
+    question: 'Do you provide warehousing in Nagpur?',
+    answer:
+      'Yes, we have a secure, CCTV-monitored warehouse in Wadi for short-term and long-term storage.',
+  },
+  {
+    question: 'Will you dismantle my AC and bed?',
+    answer:
+      'Yes, our team includes skilled carpenters and technicians for basic dismantling and reassembling in your new Nagpur home.',
+  },
+  {
+    question: 'Can I track my truck during the move?',
+    answer:
+      'For intercity moves (e.g., Nagpur to Pune), we provide live tracking updates of your enclosed container.',
+  },
+];
+
 export default function NagpurPage() {
-  const nagpurFaqs = [
-    { question: 'Are you registered and insured?', answer: 'Yes, we are a GST-registered company based in Wadi, Nagpur. All moves include optional transit insurance to cover 100% of the value.' },
-    { question: 'How do you handle moves during Nagpur heat waves?', answer: 'We use industrial-grade, heat-resistant bubble wrap and schedule packing for early mornings to protect your belongings and our team.' },
-    { question: 'Do you provide warehousing in Nagpur?', answer: 'Yes, we have a secure, CCTV-monitored warehouse in Wadi for short-term and long-term storage.' },
-    { question: 'Will you dismantle my AC and Bed?', answer: 'Yes, our team includes skilled carpenters and electricians for basic dismantling and reassembling in your new Nagpur home.' },
-    { question: 'Can I track my truck during the move?', answer: 'For all intercity moves (e.g., Nagpur to Pune), we provide real-time GPS coordinates of your enclosed container.' }
-  ];
-
   return (
-    <div className="w-full">
+    <div className="w-full sm:pb-12">
       <FAQSchema faqs={nagpurFaqs} />
+      <ServiceSchema
+        name="Packers and Movers in Nagpur"
+        description="Local house shifting, office relocation, car and bike transport, and intercity moving services from Wadi, Nagpur."
+        url="/packers-and-movers-nagpur"
+        areaServed="Nagpur, Maharashtra, India"
+      />
 
-      {/* Hero Section */}
-      <section className="relative pt-24 pb-20 bg-gradient-to-b from-primary/10 to-background overflow-hidden">
-        <div className="container mx-auto px-4 max-w-6xl relative z-10">
-          <div className="flex flex-col items-center text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-bold text-xs mb-8 border border-primary/20 backdrop-blur-md animate-in fade-in slide-in-from-top-4 duration-700 uppercase tracking-widest">
-              <Award size={16} /> #1 Rated Packers & Movers in Nagpur
-            </div>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight mb-8 leading-[1.1] text-balance">
-              Trusted Packers and Movers in <span className="text-primary">Nagpur</span>
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-3xl leading-relaxed font-medium">
-              Moving your home or office in Nagpur shouldn&apos;t be a nightmare. From <strong>Dharampeth</strong> to <strong>Manish Nagar</strong>, we offer safe, stress-free shifting with 15+ years of local expertise.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-              <Button asChild size="lg" className="rounded-full shadow-apple h-14 px-8 text-lg font-bold">
-                <a href="tel:+917387661300">Call +91 7387661300</a>
-              </Button>
-              <Button asChild size="lg" className="rounded-full bg-[#25D366] hover:bg-[#1DA851] text-white h-14 px-8 text-lg font-bold border border-[#25D366]/50 shadow-lg shadow-[#25D366]/20 transition-all animate-whatsapp-pulse">
-                <a href="https://wa.me/917387661300?text=Hi%2C%20I%20am%20looking%20for%20a%20packers%20and%20movers%20quotation%20in%20Nagpur.">Get WhatsApp Quote</a>
-              </Button>
-            </div>
-          </div>
-        </div>
-        
-        {/* Background Decorative Circles */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-10 opacity-30">
-          <div className="absolute top-20 left-10 w-64 h-64 bg-primary/20 rounded-full blur-[100px]" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/20 rounded-full blur-[120px]" />
-        </div>
-        <nav className="relative mt-6 flex flex-wrap justify-center gap-5 text-primary underline" aria-label="Nagpur services">
-          <Link href="/house-shifting-wadi-nagpur">House shifting in Wadi</Link>
-          <Link href="/car-transport-nagpur">Car transport in Nagpur</Link>
+      <PageHero
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Nagpur' }]}
+        badge={
+          <>
+            <Award size={14} /> Nagpur&apos;s Trusted Local Movers
+          </>
+        }
+        title={
+          <>
+            Trusted Packers and Movers in <span className="text-primary">Nagpur</span>
+          </>
+        }
+        description="Moving your home or office across Dharampeth, Manish Nagar, Wadi, Civil Lines, or out of state? Our in-house Nagpur crew delivers safe, written-price shifting."
+        actions={
+          <>
+            <a
+              href="tel:+917387661300"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 text-sm font-bold text-white shadow-lg shadow-blue-600/20 hover:bg-blue-700 max-sm:px-4 max-sm:text-center"
+            >
+              <Phone size={16} /> Call +91 7387661300
+            </a>
+            <a
+              href="https://wa.me/917387661300?text=Hi%2C%20I%20am%20looking%20for%20a%20packers%20and%20movers%20quotation%20in%20Nagpur."
+              className="inline-flex h-12 items-center justify-center rounded-xl border border-[#237762] bg-[#09302d] px-7 text-sm font-bold text-[#6ee7b7] transition-colors hover:bg-[#11463e] max-sm:px-4 max-sm:text-center"
+            >
+              WhatsApp Quote
+            </a>
+          </>
+        }
+      />
+
+      {/* Quick Nagpur Links Strip */}
+      <div className="border-b border-white/10 bg-section/50">
+        <nav
+          aria-label="Nagpur services"
+          className="mx-auto flex max-w-[1344px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 text-sm font-semibold text-primary lg:px-10"
+        >
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Quick links:</span>
+          <Link href="/house-shifting-wadi-nagpur" className="hover:underline">House shifting in Wadi</Link>
+          <Link href="/car-transport-nagpur" className="hover:underline">Car transport in Nagpur</Link>
+          <Link href="/bike-transport-nagpur" className="hover:underline">Bike transport in Nagpur</Link>
+          <Link href="/services/office-relocation" className="hover:underline">Office relocation</Link>
         </nav>
-      </section>
+      </div>
 
-      {/* Differentiation Section */}
-      <section className="py-24 container mx-auto px-4 max-w-6xl">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8">
-            <h2 className="text-3xl md:text-5xl font-black tracking-tight leading-tight">
-              Why We Outperform National Brands in the Orange City
-            </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Unlike generic aggregators, Sunita Cargo is a **local Nagpur-based moving company**. We don&apos;t outsource your move. Our permanent staff handles everything, ensuring local accountability.
-            </p>
-            
-            <div className="space-y-6">
+      {/* Why Us + Quote Form */}
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+        <div className="grid items-start gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12 grid-cols-1">
+          <div className="space-y-5 sm:space-y-8 lg:col-span-7">
+            <div>
+              <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-4xl">
+                Why Nagpur Residents Choose Sunita Cargo
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-slate-300">
+                Unlike generic aggregators, Sunita Cargo is a <strong className="text-white">local Nagpur-based moving company</strong>. We don&apos;t outsource your move. Our permanent staff handles packing, loading, and delivery with direct accountability.
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 grid-cols-1">
               {[
-                { title: 'Local Expertise', desc: 'We know the narrow lanes of Wadi and the traffic restrictions in Sitabuldi.' },
-                { title: 'Climate-Smart Packing', desc: 'Ask about early pickup slots for heat-sensitive items.' },
-                { title: 'Vehicle Access', desc: 'Share your gate and lane dimensions before choosing the truck.' },
-                { title: 'No Hidden Fees', desc: 'Ask for packing, transport, unloading and any extra charges in writing.' }
-              ].map((item, i) => (
-                <div key={i} className="flex gap-4 group">
-                  <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all shrink-0">
-                    <CheckCircle2 size={24} />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-xl mb-1">{item.title}</h4>
-                    <p className="text-muted-foreground">{item.desc}</p>
-                  </div>
+                { title: 'Local Expertise', desc: 'We know the narrow lanes of Wadi and traffic rules across Sitabuldi and Dharampeth.' },
+                { title: 'Climate-Smart Packing', desc: 'Early-morning pickup slots and moisture-resistant wraps protect heat-sensitive goods.' },
+                { title: 'Vehicle Access Planning', desc: 'We check gate and lane dimensions before dispatching the right-sized closed truck.' },
+                { title: 'No Hidden Fees', desc: 'Packing, transport, unloading, and optional insurance are detailed in writing.' },
+              ].map((item) => (
+                <div key={item.title} className="rounded-2xl border border-white/10 bg-section p-4 sm:p-5">
+                  <CheckCircle2 size={22} className="mb-3 text-primary" />
+                  <h3 className="text-base font-bold text-white">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{item.desc}</p>
                 </div>
               ))}
             </div>
           </div>
-          
-          <div className="relative">
-            <div className="absolute -inset-4 bg-primary/20 rounded-[2rem] blur-2xl -z-10 opacity-50" />
-            <div className="bg-section p-5 md:p-12 rounded-[2rem] border border-border space-y-8">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 font-bold text-[10px] uppercase tracking-widest border border-emerald-500/20">
-                <ShieldCheck size={14} /> Guaranteed Price
-              </div>
-              <h3 className="text-3xl font-black">Get a Local Quote</h3>
-              <NagpurQuoteForm />
-              <p className="text-center text-xs text-muted-foreground">
-                <Clock size={12} className="inline mr-1" /> 5-Minute Call Back Guarantee for Nagpur Residents
-              </p>
+
+          <aside className="self-start rounded-2xl sm:rounded-3xl border border-white/10 bg-section p-4 shadow-2xl sm:p-8 lg:sticky lg:top-28 lg:col-span-5">
+            <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+              <ShieldCheck size={14} /> Written Estimate
             </div>
-          </div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-white">Get a Local Quote</h2>
+            <p className="mb-4 sm:mb-6 mt-1 text-sm text-slate-400">
+              Fast callback from our Wadi, Nagpur office.
+            </p>
+            <NagpurQuoteForm originCity="Nagpur" serviceType="Nagpur Hub Quote" />
+          </aside>
         </div>
       </section>
 
       {/* Services Grid */}
-      <section className="py-24 bg-section/30">
-        <div className="w-full px-2 max-w-6xl mx-auto text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-black mb-6">Premium Shifting Services in Nagpur</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-medium">
-            Tailored logistics solutions designed to handle the unique challenges of Nagpur&apos;s terrain and traffic.
-          </p>
-        </div>
-        
-        <div className="w-full px-2 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {[
-            { icon: <MapPin />, title: 'Local House Shifting', desc: 'Moving from Civil Lines to Narendra Nagar? We provide end-to-end local relocation.' },
-            { icon: <Truck />, title: 'Intercity Shifting', desc: 'Plan pickup and delivery dates for Pune, Mumbai and Hyderabad.' },
-            { icon: <ShieldCheck />, title: 'Vehicle Transport', desc: 'Confirm the carrier type, handover point and insurance options.' },
-            { icon: <Zap />, title: 'Office Relocation', desc: 'Minimal downtime shifting for businesses in MIHAN and Hingna.' },
-            { icon: <Clock />, title: 'Storage & Warehouse', desc: 'Safe, CCTV-monitored storage in Wadi for short & long terms.' },
-            { icon: <Star />, title: 'Packing Expertise', desc: 'protective packing to protect against heat and impact.' }
-          ].map((service, i) => (
-            <div key={i} className="p-10 rounded-3xl bg-background border border-border hover:border-primary/50 transition-all group">
-              <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
-                {service.icon}
-              </div>
-              <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{service.desc}</p>
-            </div>
-          ))}
+      <section className="border-y border-white/10 bg-section/40">
+        <div className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+          <div className="mb-5 sm:mb-10 max-w-2xl">
+            <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-3xl">
+              Shifting Services in Nagpur
+            </h2>
+            <p className="mt-2 text-sm text-slate-400 sm:text-base">
+              Tailored logistics solutions built for Nagpur homes, apartments, and businesses.
+            </p>
+          </div>
+
+          <MobileList label="services" className="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3 grid-cols-1">
+            {[
+              { icon: MapPin, title: 'Local House Shifting', desc: 'Moving from Civil Lines to Narendra Nagar? Complete end-to-end local relocation.', href: '/services/local-shifting' },
+              { icon: Truck, title: 'Intercity Shifting', desc: 'Scheduled pickup and delivery dates for Pune, Mumbai, Bangalore, and Hyderabad.', href: '/services/house-shifting' },
+              { icon: ShieldCheck, title: 'Vehicle Transport', desc: 'Enclosed car carriers and scratch-proof bike wrapping with inspection sheets.', href: '/services/car-transport' },
+              { icon: Zap, title: 'Office Relocation', desc: 'Minimal downtime weekend shifting for offices in MIHAN and Hingna.', href: '/services/office-relocation' },
+              { icon: Clock, title: 'Storage & Warehouse', desc: 'Safe, CCTV-monitored storage in Wadi for short- and long-term needs.', href: '/services/warehouse-storage' },
+              { icon: Star, title: 'Packing Expertise', desc: 'Multi-layer bubble wrap, corrugated sheets, and custom crating.', href: '/services/packing-unpacking' },
+            ].map(({ icon: Icon, title, desc, href }) => (
+              <Link
+                key={title}
+                href={href}
+                className="group flex h-full flex-col rounded-2xl border border-white/10 bg-background p-4 sm:p-6 transition-colors hover:border-primary/50"
+              >
+                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                  <Icon size={22} />
+                </span>
+                <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">{desc}</p>
+              </Link>
+            ))}
+          </MobileList>
         </div>
       </section>
 
       {/* Pricing Breakdown */}
-      <section className="py-24 container mx-auto px-4 max-w-6xl">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-black mb-6">Moving Charges in Nagpur (2026)</h2>
-          <p className="text-muted-foreground font-medium italic">Honest pricing. No hidden &quot;loading&quot; surprises.</p>
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+        <div className="mb-5 sm:mb-10 text-center">
+          <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-3xl">
+            Estimated Moving Charges in Nagpur (2026)
+          </h2>
+          <p className="mt-2 text-sm text-slate-400 sm:text-base">
+            Indicative rates—request a free survey for your exact written quote.
+          </p>
         </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+
+        <div className="grid gap-4 sm:gap-5 md:grid-cols-3 grid-cols-1">
           {[
-            { size: '1 BHK', local: '₹4,500 – ₹9,000', intercity: '₹14,000 – ₹22,000', color: 'bg-blue-500/10 text-blue-500' },
-            { size: '2 BHK', local: '₹7,500 – ₹15,000', intercity: '₹20,000 – ₹35,000', color: 'bg-primary/10 text-primary' },
-            { size: '3 BHK+', local: '₹12,000 – ₹22,000', intercity: '₹30,000 – ₹55,000+', color: 'bg-purple-500/10 text-purple-500' }
-          ].map((item, i) => (
-            <div key={i} className="p-10 rounded-[2.5rem] bg-section border border-border space-y-6 text-center hover:scale-105 transition-transform">
-              <div className={`w-20 h-10 rounded-full mx-auto flex items-center justify-center font-black text-xs uppercase tracking-widest ${item.color}`}>
-                {item.size} Move
+            { size: '1 BHK Move', local: '₹4,500 – ₹9,000', intercity: '₹14,000 – ₹22,000' },
+            { size: '2 BHK Move', local: '₹7,500 – ₹15,000', intercity: '₹20,000 – ₹35,000' },
+            { size: '3 BHK+ Move', local: '₹12,000 – ₹22,000', intercity: '₹30,000 – ₹55,000+' },
+          ].map((item) => (
+            <div
+              key={item.size}
+              className="rounded-2xl border border-white/10 bg-section p-4 sm:p-8 text-center transition-colors hover:border-primary/50"
+            >
+              <span className="inline-block rounded-full border border-primary/30 bg-primary/15 px-4 py-1 text-xs font-bold uppercase tracking-wider text-blue-300">
+                {item.size}
+              </span>
+              <div className="mt-6 space-y-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Local Shifting</p>
+                <p className="text-xl sm:text-2xl font-extrabold text-white">{item.local}</p>
               </div>
-              <div className="space-y-2">
-                <p className="text-xs font-bold text-muted-foreground uppercase">Local Shifting</p>
-                <p className="text-3xl font-black">{item.local}</p>
-              </div>
-              <div className="h-px bg-border w-1/2 mx-auto" />
-              <div className="space-y-2">
-                <p className="text-xs font-bold text-muted-foreground uppercase">Intercity (Nagpur → Outside)</p>
-                <p className="text-3xl font-black">{item.intercity}</p>
+              <div className="my-5 h-px w-2/3 mx-auto bg-white/10" />
+              <div className="space-y-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Intercity (Nagpur &rarr; Outside)</p>
+                <p className="text-xl sm:text-2xl font-extrabold text-primary">{item.intercity}</p>
               </div>
             </div>
           ))}
         </div>
-        
-        <div className="bg-primary/5 p-8 rounded-3xl border border-primary/10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <Zap className="text-primary shrink-0" size={32} />
-            <p className="font-bold text-lg leading-tight">Need a custom quote? Our local Nagpur agents respond in under 5 minutes.</p>
-          </div>
-          <Button asChild size="lg" className="rounded-full px-10 font-bold">
-            <a href="tel:+917387661300">Call Expert Now</a>
-          </Button>
-        </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-24 bg-section/30">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <h2 className="text-3xl md:text-5xl font-black mb-16 text-center flex items-center justify-center gap-4">
-            <HelpCircle className="text-primary" size={48} /> Nagpur Shifting FAQs
+      {/* FAQs */}
+      <section className="mx-auto max-w-[1344px] px-5 pb-7 sm:pb-14 lg:px-10">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="mb-5 sm:mb-8 text-center text-xl font-extrabold tracking-tight text-white sm:text-3xl">
+            Nagpur Shifting FAQs
           </h2>
-          
-          <div className="space-y-8">
-            {nagpurFaqs.map((faq, i) => (
-              <div key={i} className="p-8 rounded-3xl bg-background border border-border hover:border-primary/30 transition-all">
-                <h4 className="text-xl font-bold mb-4 flex gap-3">
-                  {faq.question}
-                </h4>
-                <p className="text-muted-foreground pl-8 text-sm leading-relaxed border-l-2 border-primary/20">{faq.answer}</p>
-              </div>
+          <div className="space-y-4">
+            {nagpurFaqs.map((faq, idx) => (
+              <details
+                key={faq.question}
+                open={idx === 0}
+                className="group rounded-2xl border border-white/10 bg-section p-4 open:border-primary/40 sm:p-6"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-white sm:text-lg">
+                  <span>{faq.question}</span>
+                  <span className="text-xl font-normal text-primary transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 border-t border-white/10 pt-3 text-sm leading-relaxed text-slate-300">
+                  {faq.answer}
+                </p>
+              </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="py-24">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="bg-black p-12 md:p-20 rounded-[3rem] text-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[150px] -z-0 translate-x-1/2 -translate-y-1/2" />
-            <h2 className="text-4xl md:text-6xl font-black mb-8 text-white relative z-10">Ready for a Stress-Free Move in Nagpur?</h2>
-            <p className="text-lg text-white/60 mb-12 max-w-2xl mx-auto font-medium relative z-10">
-              Share your moving date, pickup location and inventory for a Nagpur estimate.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-6 relative z-10">
-              <Button asChild size="lg" className="rounded-full px-12 h-16 text-xl font-bold">
-                <a href="tel:+917387661300">Book Your Move Now</a>
-              </Button>
-              <Button asChild size="lg" className="rounded-full bg-[#25D366] hover:bg-[#1DA851] text-white border border-[#25D366]/50 px-12 h-16 text-xl font-bold shadow-lg shadow-[#25D366]/20 transition-all animate-whatsapp-pulse">
-                <a href="https://wa.me/917387661300?text=Hi%2C%20I%20am%20looking%20for%20a%20packers%20and%20movers%20quotation%20in%20Nagpur.">WhatsApp Quote</a>
-              </Button>
-            </div>
+      {/* CTA */}
+      <section className="mx-auto max-w-[1344px] px-5 pb-6 sm:pb-10 lg:px-10">
+        <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-gradient-to-br from-section to-background p-4 text-center sm:p-14">
+          <h2 className="text-xl font-extrabold text-white sm:text-4xl">
+            Ready for a stress-free move in Nagpur?
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
+            Share your moving date, pickup location, and inventory for a clear Nagpur estimate.
+          </p>
+          <div className="mt-5 sm:mt-7 flex flex-col justify-center gap-3.5 sm:flex-row">
+            <a
+              href="tel:+917387661300"
+              className="inline-flex h-12 items-center justify-center rounded-xl bg-blue-600 px-8 text-sm font-bold text-white shadow-lg shadow-blue-600/20 hover:bg-blue-700 max-sm:px-4 max-sm:text-center"
+            >
+              Book Your Move Now
+            </a>
+            <a
+              href="https://wa.me/917387661300?text=Hi%2C%20I%20am%20looking%20for%20a%20packers%20and%20movers%20quotation%20in%20Nagpur."
+              className="inline-flex h-12 items-center justify-center rounded-xl border border-[#237762] bg-[#09302d] px-8 text-sm font-bold text-[#6ee7b7] hover:bg-[#11463e] max-sm:px-4 max-sm:text-center"
+            >
+              WhatsApp Quote
+            </a>
           </div>
         </div>
       </section>

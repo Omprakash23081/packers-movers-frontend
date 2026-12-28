@@ -1,3 +1,4 @@
+import MobileList from '@/components/MobileList';
 import { ArrowUpRight, Bike, Building2, Car, Home, MapPin, PackageOpen, Truck, Warehouse } from 'lucide-react';
 import Link from 'next/link';
 
@@ -14,20 +15,20 @@ const services = [
 
 export default function ServiceCards() {
   return (
-    <section className="moving-wrap py-14 md:py-20" id="services">
-      <h2 className="mb-8 text-3xl font-bold md:text-4xl">Moving services in Nagpur</h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10 lg:py-20" id="services">
+      <h2 className="mb-6 sm:mb-8 text-2xl sm:text-3xl font-bold md:text-4xl">Moving services in Nagpur</h2>
+      <MobileList label="services" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {services.map(({ icon: Icon, title, slug, detail }) => (
           <Link key={slug} href={'/services/' + slug}
-            className="rounded-xl border border-white/10 bg-section p-6 text-white transition-colors hover:border-primary">
-            <div className="mb-5 flex justify-between">
-              <Icon size={30} className="text-blue-400" /><ArrowUpRight size={20} />
+            className="rounded-xl border border-white/10 bg-section p-5 sm:p-6 text-white transition-colors hover:border-primary">
+            <div className="mb-4 sm:mb-5 flex justify-between">
+              <Icon size={28} className="text-blue-400" /><ArrowUpRight size={20} />
             </div>
             <h3 className="mb-2 text-lg font-bold">{title}</h3>
             <p className="text-sm leading-6 text-slate-300">{detail}</p>
           </Link>
         ))}
-      </div>
+      </MobileList>
     </section>
   );
 }

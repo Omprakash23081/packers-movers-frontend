@@ -1,153 +1,189 @@
-import { Clock, Calendar, User, Share2, Facebook, Twitter, Linkedin, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { Clock, Calendar, User, CheckCircle2, ArrowRight, Phone } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { Button } from '@/components/ui/Button';
-
-import { Metadata } from 'next';
-import { blogContent } from '@/lib/blog-content';
-
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { blogContent } from '@/lib/blog-content';
+import PageHero from '@/components/layout/PageHero';
+
+const SITE_URL = 'https://sunitacargopackersmovers.com';
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return Object.keys(blogContent).map(slug => ({ slug }));
+  return Object.keys(blogContent).map((slug) => ({ slug }));
 }
 
 type Props = { params: { slug: string } };
 
+function getDescription(content: string) {
+  const summary = content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return summary.length > 160 ? summary.slice(0, 157).replace(/\s+\S*$/, '') + '...' : summary;
+}
+
 export function generateMetadata({ params }: Props): Metadata {
   const post = blogContent[params.slug];
   if (!post) notFound();
-  const summary = post.content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const description = getDescription(post.content);
   return {
     title: { absolute: post.shortTitle + ' | Sunita Cargo' },
-    description: summary.length > 160 ? summary.slice(0, 157).replace(/\s+\S*$/, '') + '...' : summary,
+    description,
     alternates: { canonical: '/blog/' + params.slug },
+    openGraph: {
+      type: 'article',
+      title: post.title,
+      description,
+      url: '/blog/' + params.slug,
+      images: ['/images/nagpur.webp'],
+    },
   };
 }
 
 export default function BlogPost({ params }: Props) {
   const post = blogContent[params.slug];
   if (!post) notFound();
-  const { title } = post;
+
+  const relatedPosts = Object.entries(blogContent)
+    .filter(([slug]) => slug !== params.slug)
+    .slice(0, 4);
+
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: getDescription(post.content),
+    image: `${SITE_URL}/images/nagpur.webp`,
+    author: {
+      '@type': 'Organization',
+      name: 'Sunita Cargo Packers Movers',
+      url: SITE_URL,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Sunita Cargo Packers Movers',
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/brand.png`,
+      },
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/blog/${params.slug}`,
+    },
+  };
 
   return (
-    <div className="min-h-screen pb-20">
-      {/* Full-width Hero Image with Overlay Header */}
-      <div className="relative w-full h-[60vh] min-h-[500px] flex items-end mb-16">
-         <Image src="/images/nagpur.webp" alt="" fill sizes="100vw" className="object-contain object-right opacity-70" priority />
-         {/* Top gradient for navbar visibility, bottom gradient for text readability */}
-         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent z-10" />
-         <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-transparent to-transparent h-40 z-10" />
-         
-         <div className="container mx-auto px-4 sm:px-6 relative z-20 pb-12">
-            <div className="max-w-4xl mx-auto">
-               {/* Breadcrumbs */}
-               <nav className="flex items-center gap-2 text-[10px] font-bold text-white/50 uppercase tracking-widest mb-8">
-                 <Link href="/" className="hover:text-primary">Home</Link>
-                 <ChevronRight size={10} />
-                 <Link href="/blog" className="hover:text-primary">Resource Center</Link>
-                 <ChevronRight size={10} />
-                 <span className="text-white/80 truncate">{title}</span>
-               </nav>
+    <div className="w-full sm:pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
 
-               <header className="space-y-6">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-[10px] font-black uppercase tracking-widest backdrop-blur-md">
-                    Relocation Strategy
-                  </div>
-                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white max-w-4xl text-balance drop-shadow-lg">
-                    {title}
-                  </h1>
-                  
-                  <div className="flex flex-wrap items-center gap-6 pt-6 mt-6 border-t border-white/20 max-w-4xl">
-                     <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary backdrop-blur-md">
-                          <User size={14} />
-                        </div>
-                        <span className="text-xs font-bold text-white drop-shadow-md">By Sunita Cargo Editorial</span>
-                     </div>
-                     <div className="flex items-center gap-2 text-white/90 text-xs font-medium drop-shadow-md">
-                        <Calendar size={14} /> {post.date}
-                     </div>
-                     <div className="flex items-center gap-2 text-white/90 text-xs font-medium drop-shadow-md">
-                        <Clock size={14} /> {post.readTime}
-                     </div>
-                  </div>
-               </header>
+      <PageHero
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Blog', href: '/blog' },
+          { label: post.shortTitle },
+        ]}
+        badge="Relocation Guide"
+        title={post.title}
+        description={
+          <span className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-white">
+              <User size={15} className="text-primary" /> Sunita Cargo Editorial
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar size={15} className="text-primary" /> {post.date}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock size={15} className="text-primary" /> {post.readTime}
+            </span>
+          </span>
+        }
+      />
+
+      <div className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+        <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12 grid-cols-1">
+          {/* Article Content */}
+          <article className="lg:col-span-8">
+            <div className="rounded-2xl border border-white/10 bg-section/60 p-4 sm:p-10">
+              <div
+                className="prose prose-sm sm:prose-lg dark:prose-invert max-w-none prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-white prose-h2:mt-8 prose-h2:text-2xl prose-h3:text-xl prose-p:leading-relaxed prose-p:text-slate-300 prose-li:text-slate-300 prose-a:text-primary [overflow-wrap:anywhere] max-sm:[&_table]:block max-sm:[&_table]:overflow-x-auto"
+                dangerouslySetInnerHTML={{ __html: post.content }}
+              />
+
+              <div className="mt-6 sm:mt-10 border-t border-white/10 pt-8">
+                <p className="text-sm text-slate-300">
+                  Need a tailored moving estimate based on your exact inventory and pickup access?
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <Link
+                    href="/contact"
+                    className="inline-flex h-11 items-center justify-center rounded-xl bg-blue-600 px-6 text-sm font-bold text-white transition-colors hover:bg-blue-700"
+                  >
+                    Request Written Quote
+                  </Link>
+                  <Link
+                    href="/blog"
+                    className="inline-flex h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                  >
+                    All Moving Guides
+                  </Link>
+                </div>
+              </div>
             </div>
-         </div>
-      </div>
+          </article>
 
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-            {/* Content Body */}
-            <div className="lg:col-span-8 prose prose-lg dark:prose-invert max-w-none prose-headings:font-black prose-headings:tracking-tight prose-a:text-primary prose-strong:text-white">
-               <div dangerouslySetInnerHTML={{ __html: post.content }} />
-               
-               <p className="mt-10 pt-10 border-t border-white/10 text-white/70 italic">
-                 We hope this guide helps you plan your next shift with confidence. For a more tailored estimate, use our instant cost calculator below.
-               </p>
-
-               {/* Share Buttons */}
-               <div className="pt-16 border-t border-white/5 flex items-center gap-4 not-prose">
-                  <span className="text-xs font-black uppercase tracking-widest text-white/40">Share this guide:</span>
-                  <div className="flex gap-2">
-                    {[Facebook, Twitter, Linkedin, Share2].map((Icon, idx) => (
-                      <button key={idx} className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:bg-primary hover:text-white hover:border-primary transition-all">
-                        <Icon size={16} />
-                      </button>
-                    ))}
-                  </div>
-               </div>
+          {/* Sidebar */}
+          <aside className="space-y-4 sm:space-y-6 self-start lg:sticky lg:top-28 lg:col-span-4">
+            <div className="rounded-2xl border border-primary/25 bg-section p-4 sm:p-8">
+              <h2 className="text-xl font-bold text-white">Plan Your Move With Us</h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+                Get a clear, itemized moving estimate from our Wadi, Nagpur team.
+              </p>
+              <div className="mt-5 flex flex-col gap-3">
+                <Link
+                  href="/#quote"
+                  className="inline-flex h-12 items-center justify-center rounded-xl bg-blue-600 px-6 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-colors hover:bg-blue-700 max-sm:px-4 max-sm:text-center"
+                >
+                  Get Free Quote
+                </Link>
+                <a
+                  href="tel:+917387661300"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-bold text-white transition-colors hover:bg-white/10 max-sm:px-4 max-sm:text-center"
+                >
+                  <Phone size={16} className="text-primary" /> +91 7387661300
+                </a>
+              </div>
+              <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-xs font-semibold text-slate-300">
+                {['Written Itemized Pricing', 'Enclosed Carrier Fleet', 'Optional Transit Insurance'].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5">
+                    <CheckCircle2 size={15} className="shrink-0 text-emerald-400" /> {item}
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* Sidebar CTA */}
-            <div className="lg:col-span-4 space-y-8">
-               <div className="sticky top-24 space-y-8">
-                  <div className="bg-[#0B1120] p-8 rounded-[2.5rem] border border-primary/20 shadow-2xl shadow-primary/5">
-                     <h4 className="text-xl font-black text-white mb-4 leading-tight">Ready to Experience the Difference?</h4>
-                     <p className="text-sm text-white/60 mb-8 font-medium leading-relaxed">
-                       Don&apos;t settle for mediocre service. Get a premium moving quote from Nagpur&apos;s highest-rated team.
-                     </p>
-                     <Button asChild className="w-full h-14 rounded-2xl font-black text-lg shadow-xl shadow-primary/20">
-                        <Link href="/#quote">Get Free Quote</Link>
-                     </Button>
-                     
-                     <div className="mt-8 space-y-4">
-                        {[
-                          "Verified Pricing",
-                          "IBA Approved Fleet",
-                          "100% Transit Insurance"
-                        ].map(item => (
-                          <div key={item} className="flex items-center gap-3 text-xs font-bold text-white/80">
-                             <CheckCircle2 size={16} className="text-emerald-500" /> {item}
-                          </div>
-                        ))}
-                     </div>
-                  </div>
-
-                  <div className="p-8 rounded-[2.5rem] border border-white/5 bg-white/5">
-                     <h4 className="text-sm font-black uppercase tracking-widest text-white/40 mb-6">Popular Resources</h4>
-                     <div className="space-y-6">
-                        {[
-                          "Moving Charges in India (2024)",
-                          "How to Pack Fragile Items",
-                          "Nagpur to Pune Route Guide"
-                        ].map(r => (
-                          <Link key={r} href="#" className="block group">
-                             <p className="text-sm font-bold text-white group-hover:text-primary transition-colors mb-1">{r}</p>
-                             <div className="flex items-center gap-2 text-[10px] text-white/40 uppercase font-bold">
-                               <Clock size={10}/> 5 Min Read
-                             </div>
-                          </Link>
-                        ))}
-                     </div>
-                  </div>
-               </div>
+            <div className="rounded-2xl border border-white/10 bg-section/60 p-4 sm:p-6">
+              <h2 className="mb-4 text-xs font-bold uppercase tracking-wider text-slate-400">
+                More Moving Guides
+              </h2>
+              <ul className="space-y-4">
+                {relatedPosts.map(([slug, item]) => (
+                  <li key={slug} className="border-b border-white/5 pb-4 last:border-0 last:pb-0">
+                    <Link href={`/blog/${slug}`} className="group block">
+                      <p className="text-sm font-bold text-white transition-colors group-hover:text-primary">
+                        {item.shortTitle}
+                      </p>
+                      <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-400">
+                        <Clock size={12} /> {item.readTime}
+                        <ArrowRight size={12} className="ml-1 text-primary opacity-0 transition-opacity group-hover:opacity-100" />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </div>

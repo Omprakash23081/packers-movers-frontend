@@ -139,11 +139,11 @@ export default function FloatingButtons() {
           </div>
 
           {/* Mobile Sticky Bottom Bar */}
-          <div className="md:hidden fixed bottom-0 left-0 w-full bg-background border-t border-border shadow-[0_-10px_20px_rgba(0,0,0,0.1)] z-50 p-3 flex gap-3">
-            <a href="tel:+917387661300" className="flex-1 bg-primary text-white flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm animate-call-pulse">
+          <div className="md:hidden fixed bottom-0 left-0 w-full bg-background/95 backdrop-blur-md border-t border-white/10 shadow-[0_-10px_24px_rgba(0,0,0,0.4)] z-50 px-3 pt-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))] flex gap-2.5">
+            <a href="tel:+917387661300" className="flex-1 bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm shadow-md shadow-blue-600/25 transition-colors">
               <Phone size={16} fill="currentColor" /> Call Now
             </a>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex-1 bg-[#25D366] text-white flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm animate-whatsapp-pulse animation-delay-2000">
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex-1 bg-[#25D366] hover:bg-[#1ebe5a] text-white flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm shadow-md shadow-[#25D366]/25 transition-colors">
               <WhatsAppIcon className="w-4 h-4" /> WhatsApp
             </a>
           </div>

@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
 import React, { useState, useEffect, Suspense } from 'react';
 import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
 import { Search, Map, PackageCheck, Truck, Phone, ChevronRight, Clock, MapPin } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
+import PageHero from '@/components/layout/PageHero';
 import { API_BASE_URL } from '@/lib/api-config';
 
 interface Shipment {
@@ -20,17 +20,27 @@ interface Shipment {
 
 export default function TrackShipment() {
   return (
-    <Suspense fallback={
-      <div className="w-full h-screen flex flex-col gap-4 items-center justify-center">
-        <h1 className="text-3xl font-bold">Track your shipment</h1>
-        <p>Have your tracking ID ready to check your delivery status.</p>
-        <PackageCheck className="w-12 h-12 text-primary animate-pulse" />
-      </div>
-    }>
+    <Suspense
+      fallback={
+        <div className="mx-auto flex min-h-[50vh] max-w-[1344px] flex-col items-center justify-center gap-3 px-5 py-8 sm:py-20 text-center">
+          <PackageCheck className="h-10 w-10 animate-pulse text-primary" />
+          <h1 className="text-xl sm:text-2xl font-bold text-white">Track your shipment</h1>
+          <p className="text-sm text-slate-400">Loading tracking tool...</p>
+        </div>
+      }
+    >
       <TrackContent />
     </Suspense>
   );
 }
+
+const STAGES = [
+  { status: 'booked', label: 'Booked', icon: MapPin },
+  { status: 'packing', label: 'Packed', icon: PackageCheck },
+  { status: 'in_transit', label: 'In Transit', icon: Truck },
+  { status: 'out_for_delivery', label: 'Out for Delivery', icon: MapPin },
+  { status: 'delivered', label: 'Delivered', icon: PackageCheck },
+];
 
 function TrackContent() {
   const searchParams = useSearchParams();
@@ -38,18 +48,16 @@ function TrackContent() {
   const [shipment, setShipment] = useState<Shipment | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-
   const [showFullLogs, setShowFullLogs] = useState(false);
 
   const performTracking = async (id: string) => {
     if (!id.trim()) return;
-
     setLoading(true);
     setError('');
     setShipment(null);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/shipments/track/${id.toUpperCase()}`);
+      const res = await fetch(`${API_BASE_URL}/shipments/track/${id.trim().toUpperCase()}`);
       const data = await res.json();
 
       if (data.success) {
@@ -58,7 +66,7 @@ function TrackContent() {
         setError(data.message || 'Tracking ID not found. Please check and try again.');
       }
     } catch {
-      setError('Something went wrong. Please check your connection.');
+      setError('Unable to fetch tracking details right now. Please check your connection or call +91 7387661300.');
     } finally {
       setLoading(false);
     }
@@ -79,257 +87,272 @@ function TrackContent() {
 
   const getStatusProgress = (status: string) => {
     switch (status) {
-      case 'booked': return 10;
-      case 'packing': return 30;
-      case 'in_transit': return 65;
-      case 'out_for_delivery': return 90;
-      case 'delivered': return 100;
-      default: return 0;
+      case 'booked':
+        return 10;
+      case 'packing':
+        return 30;
+      case 'in_transit':
+        return 65;
+      case 'out_for_delivery':
+        return 90;
+      case 'delivered':
+        return 100;
+      default:
+        return 0;
     }
   };
 
+  const statusOrder = STAGES.map((s) => s.status);
+
   return (
-    <div className="w-full min-h-[80vh] flex flex-col">
-      <section className="bg-gradient-to-br from-primary/10 to-background pt-20 pb-32 border-b border-border flex-grow flex items-center justify-center relative overflow-hidden">
-
-        {/* Background Maps Illustration */}
-        <div className="absolute inset-0 opacity-5 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at center, #000 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
-
-        <div className="w-full px-2 max-w-4xl relative z-10 text-center">
-          <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-medium text-primary mb-6">
-            <PackageCheck size={16} className="mr-2" />
-            Real-Time Live Tracking
-          </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 mt-2 text-balance">
+    <div className="w-full [overflow-wrap:anywhere] sm:pb-20">
+      <PageHero
+        centered
+        showTruckArt={false}
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Track Shipment' }]}
+        badge={
+          <>
+            <PackageCheck size={14} /> Real-Time Live Tracking
+          </>
+        }
+        title={
+          <>
             Track Your <span className="text-primary">Shipment</span>
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground mb-12 text-balance leading-relaxed">
-            Enter your 10-digit mobile number or Tracking ID to instantly check the live status of your cargo.
-          </p>
+          </>
+        }
+        description="Enter your 10-digit mobile number or Tracking ID to check the current status and delivery log of your cargo."
+      />
 
-          <Card className="shadow-[0_24px_48px_-12px_rgba(0,0,0,0.5)] border-white/10 glass-panel relative overflow-hidden text-left bg-white/5 backdrop-blur-3xl p-6 md:p-8 max-w-4xl mx-auto rounded-[3rem] mb-12">
-            <CardContent className="relative z-10 p-0">
-              <form onSubmit={handleTrack} className="flex flex-col gap-6">
-                <div className="flex-1 space-y-3">
-                  <label className="text-sm font-bold text-white/50 ml-1 uppercase tracking-widest">Tracking ID or Mobile Number</label>
-                  <div className="relative">
-                    <Search size={22} className="absolute left-5 top-1/2 -translate-y-1/2 text-indigo-400" />
-                    <input
-                      type="text"
-                      className="w-full h-16 pl-14 pr-6 rounded-2xl border border-white/10 bg-white/5 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-xl font-bold tracking-wide uppercase text-white placeholder:text-white/20"
-                      placeholder="Enter Mobile Number or Tracking ID"
-                      value={trackingId}
-                      onChange={(e) => setTrackingId(e.target.value)}
-                      required
-                    />
-                  </div>
-                </div>
-                <Button type="submit" className="w-full h-16 bg-indigo-500 hover:bg-indigo-600 text-white font-black text-lg tracking-widest rounded-2xl shadow-lg shadow-indigo-500/20 transition-all border-none" disabled={loading}>
-                  {loading ? <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : 'TRACK SHIPMENT'}
-                </Button>
-              </form>
-              {error && (
-                <div className="mt-4 p-4 rounded-xl bg-destructive/10 text-destructive text-sm font-medium border border-destructive/20 text-center">
-                  {error}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
-          {/* Tracking Result */}
-          {shipment && (
-            <div className="animate-in fade-in slide-in-from-bottom-8 duration-700 max-w-4xl mx-auto text-left">
-              <Card className="border-white/10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.6)] overflow-hidden rounded-[3rem] bg-white/5 backdrop-blur-3xl relative">
-                {/* Decorative background glow */}
-                <div className="absolute -top-24 -right-24 w-80 h-80 bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none" />
-                <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none" />
-
-                <div className="px-8 py-10 border-b border-white/5 relative z-10">
-                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <div className="space-y-4">
-                      <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/10 rounded-full border border-indigo-500/20">
-                        <div className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-400">Shipment Live</span>
-                      </div>
-                      <h2 className="text-4xl md:text-5xl font-black text-white capitalize tracking-tighter flex items-center gap-4">
-                        {shipment.currentStatus === 'delivered' ? (
-                          <PackageCheck className="w-14 h-14 text-emerald-500 shrink-0" />
-                        ) : (
-                          <Truck className="w-14 h-14 text-indigo-400 shrink-0 animate-bounce [animation-duration:3s]" />
-                        )}
-                        {shipment.currentStatus.replace(/_/g, ' ')}
-                      </h2>
-                    </div>
-                    <div className="md:text-right bg-gradient-to-br from-indigo-500/20 to-transparent p-6 rounded-3xl border border-indigo-500/20 backdrop-blur-xl group hover:from-indigo-500/30 transition-all duration-500">
-                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-400 mb-1">Tracking ID</p>
-                      <p className="text-3xl font-black font-mono tracking-tighter text-white drop-shadow-[0_0_8px_rgba(129,140,248,0.5)]">{shipment.trackingId}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <CardContent className="p-6 space-y-8 relative z-10">
-                  {/* Route & Driver Section */}
-                  <div className="grid md:grid-cols-2 gap-6">
-                    {/* Route Card */}
-                    <div className="p-6 rounded-3xl bg-gradient-to-br from-white/5 to-transparent border border-white/10 space-y-4">
-                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 flex items-center gap-2">
-                        <MapPin size={12} className="text-primary" /> Delivery Route
-                      </p>
-                      <div className="flex flex-col gap-0.5">
-                        <span className="text-lg font-bold text-white tracking-tight">{shipment.origin}</span>
-                        <div className="flex items-center gap-2 py-0.5">
-                          <div className="w-0.5 h-3 bg-indigo-500/20 rounded-full" />
-                          <ChevronRight className="w-3 h-3 text-indigo-400/40 rotate-90 md:rotate-0" />
-                          <div className="w-0.5 h-3 bg-indigo-500/20 rounded-full md:hidden" />
-                        </div>
-                        <span className="text-lg font-bold text-white tracking-tight">{shipment.destination}</span>
-                      </div>
-                    </div>
-
-                    {/* Driver Card */}
-                    {shipment.driverName && (
-                      <div className="p-6 rounded-[2rem] bg-gradient-to-br from-indigo-500/10 via-indigo-500/5 to-transparent border border-indigo-500/20 flex items-center justify-between group hover:border-indigo-500/40 transition-all duration-500">
-                        <div className="space-y-2">
-                          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-400">Assigned In-Charge</p>
-                          <div>
-                            <p className="text-xl font-bold text-white tracking-tight">{shipment.driverName}</p>
-                            <p className="text-[10px] text-white/40 font-black uppercase tracking-[0.2em] mt-1 italic">
-                              {shipment.vehicleNumber || 'Wait for update'}
-                            </p>
-                          </div>
-                        </div>
-                        {shipment.driverPhone && (
-                          <a
-                            href={`tel:${shipment.driverPhone}`}
-                            className="w-14 h-14 rounded-2xl bg-indigo-500 text-white flex items-center justify-center shadow-[0_16px_32px_-8px_rgba(99,102,241,0.5)] hover:scale-110 hover:-rotate-12 transition-all duration-300"
-                          >
-                            <Phone className="w-6 h-6 fill-current" />
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Progress Bar Container */}
-                  <div className="space-y-5">
-                    <div className="flex justify-between items-end">
-                      <div className="space-y-1">
-                        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40">Journey Completion</p>
-                        <p className="text-2xl font-black text-white tracking-tighter">{getStatusProgress(shipment.currentStatus)}%</p>
-                      </div>
-                      <div className="px-3 py-1 bg-white/5 rounded-lg border border-white/10 text-[10px] font-bold text-white/60">
-                        {shipment.updates.length} UPDATES
-                      </div>
-                    </div>
-                    <div className="w-full bg-white/5 h-3 rounded-full overflow-hidden border border-white/5 p-0.5">
-                      <div
-                        className="h-full bg-gradient-to-r from-primary/60 to-primary rounded-full shadow-[0_0_20px_rgba(var(--primary),0.4)] transition-all duration-1000 ease-out relative"
-                        style={{ width: `${getStatusProgress(shipment.currentStatus)}%` }}
-                      >
-                        <div className="absolute inset-0 bg-white/20 animate-pulse" />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Journey Timeline */}
-                  <div className="space-y-6 pt-2">
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/30 flex items-center gap-2">
-                       Journey Log
-                    </h3>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-                      {[
-                        { status: 'booked', label: 'Ordered', icon: MapPin },
-                        { status: 'packing', label: 'Packed', icon: PackageCheck },
-                        { status: 'in_transit', label: 'Shipped', icon: Truck },
-                        { status: 'out_for_delivery', label: 'Arrived', icon: MapPin },
-                        { status: 'delivered', label: 'Success', icon: PackageCheck },
-                      ].map((stage, index) => {
-                        const statusOrder = ['booked', 'packing', 'in_transit', 'out_for_delivery', 'delivered'];
-                        const currentIndex = statusOrder.indexOf(shipment.currentStatus);
-                        const stageIndex = statusOrder.indexOf(stage.status);
-                        const isCompleted = currentIndex > stageIndex || (currentIndex === stageIndex && shipment.currentStatus === 'delivered');
-                        const isActive = shipment.currentStatus === stage.status;
-
-                        return (
-                          <div key={stage.status} className="relative flex md:flex-col items-center gap-3 md:gap-3 flex-1">
-                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center border transition-all duration-500 ${
-                              isCompleted ? 'bg-indigo-500 border-indigo-500 text-white shadow-lg shadow-indigo-500/20' :
-                              isActive ? 'bg-white/10 border-indigo-500 text-indigo-400 shadow-lg shadow-indigo-500/10 animate-pulse' :
-                              'bg-white/5 border-white/10 text-white/20'
-                            }`}>
-                              <stage.icon size={20} />
-                            </div>
-                            <div className="text-left md:text-center space-y-0.5">
-                              <p className={`text-[10px] font-black uppercase tracking-widest ${isActive ? 'text-indigo-400' : isCompleted ? 'text-white' : 'text-white/20'}`}>
-                                {stage.label}
-                              </p>
-                            </div>
-                            {/* Desktop Line */}
-                            {index < 4 && (
-                              <div className="hidden md:block absolute left-[calc(100%-1.25rem)] top-6 w-[calc(100%-2.5rem)] h-[1px] bg-white/10 z-0">
-                                <div className={`h-full bg-indigo-500 transition-all duration-1000 ${isCompleted ? 'w-full' : 'w-0'}`} />
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {showFullLogs && (
-                    <div className="animate-in fade-in slide-in-from-top-4 duration-500 space-y-4 pt-4 border-t border-white/5">
-                      <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/30">Activity Records</h4>
-                      <div className="space-y-3 relative pl-4 border-l border-white/5">
-                        {shipment.updates.slice().reverse().map((update, idx) => (
-                          <div key={idx} className="flex flex-col gap-0.5">
-                            <p className="text-xs font-bold text-white/80">{update.status}</p>
-                            <div className="flex justify-between items-center text-[9px] text-white/40 uppercase font-black">
-                              <span>{update.location}</span>
-                              <span>{new Date(update.timestamp).toLocaleString()}</span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Activity Logs Footer */}
-                  <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
-                        <Clock size={14} className="text-white/30" />
-                      </div>
-                      <div>
-                        <p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/30">Activity Updated</p>
-                        <p className="text-xs font-bold text-white/70">{new Date(shipment.updates[shipment.updates.length - 1]?.timestamp).toLocaleDateString()}</p>
-                      </div>
-                    </div>
-                    <Button 
-                      onClick={() => setShowFullLogs(!showFullLogs)}
-                      variant="outline" 
-                      className={`rounded-xl border-white/10 hover:bg-white/10 text-[10px] font-black tracking-widest px-5 py-3 h-auto transition-all ${showFullLogs ? 'bg-indigo-500/20 border-indigo-500/30 text-indigo-400' : 'bg-white/5 text-white/40'}`}
-                    >
-                      {showFullLogs ? 'HIDE LOG HISTORY' : 'VIEW FULL LOG HISTORY'}
-                    </Button>
-                  </div>
-               </CardContent>
-
-                <div className="bg-primary/5 px-8 py-6 text-center border-t border-white/5 relative z-10">
-                  <p className="text-xs text-white/40 font-medium">
-                    Questions about your shipment? Call Support at <a href="tel:+917387661300" className="text-primary font-black hover:underline">+91 7387661300</a>
-                  </p>
-                </div>
-              </Card>
+      <section className="mx-auto max-w-4xl px-5 py-7 sm:py-16">
+        {/* Search Form */}
+        <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-section p-4 shadow-2xl sm:p-8">
+          <form onSubmit={handleTrack} className="flex flex-col gap-4 sm:flex-row sm:items-end">
+            <div className="flex-1 space-y-1.5">
+              <label htmlFor="tracking-input" className="block text-xs font-semibold text-slate-300">
+                Tracking ID or Mobile Number
+              </label>
+              <div className="relative">
+                <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-primary" />
+                <input
+                  id="tracking-input"
+                  type="text"
+                  required
+                  placeholder="Enter Tracking ID or 10-digit Mobile"
+                  value={trackingId}
+                  onChange={(e) => setTrackingId(e.target.value)}
+                  className="h-12 w-full rounded-xl border border-white/15 bg-background pl-11 pr-4 text-sm font-semibold uppercase tracking-wide text-white placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-slate-500 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30"
+                />
+              </div>
             </div>
-          )}
+            <Button
+              type="submit"
+              disabled={loading}
+              className="h-12 rounded-xl bg-blue-600 px-8 text-sm font-bold text-white shadow-lg shadow-blue-600/20 hover:bg-blue-700 disabled:opacity-70 sm:w-auto"
+            >
+              {loading ? (
+                <div className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+              ) : (
+                'Track Shipment'
+              )}
+            </Button>
+          </form>
 
-          {!shipment && (
-            <div className="mt-6 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-              <Map size={16} /> GPS integrated trucks update location every 15 minutes.
+          {error && (
+            <div
+              role="alert"
+              className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-center text-sm font-medium text-red-300"
+            >
+              {error}
             </div>
           )}
         </div>
+
+        {/* Tracking Result */}
+        {shipment ? (
+          <div className="mt-5 sm:mt-8 overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-section shadow-2xl">
+            <div className="border-b border-white/10 bg-background/40 p-4 sm:p-8">
+              <div className="flex flex-col justify-between gap-4 sm:gap-5 sm:flex-row sm:items-center">
+                <div>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                    <span className="h-2 w-2 rounded-full bg-blue-400 animate-pulse" />
+                    Shipment Live
+                  </span>
+                  <h2 className="mt-3 flex items-center gap-3 text-xl font-extrabold capitalize tracking-tight text-white sm:text-3xl">
+                    {shipment.currentStatus === 'delivered' ? (
+                      <PackageCheck className="h-8 w-8 shrink-0 text-emerald-400" />
+                    ) : (
+                      <Truck className="h-8 w-8 shrink-0 text-primary" />
+                    )}
+                    {shipment.currentStatus.replace(/_/g, ' ')}
+                  </h2>
+                </div>
+
+                <div className="rounded-2xl border border-primary/25 bg-primary/10 px-5 py-3.5 sm:text-right">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-blue-300">Tracking ID</p>
+                  <p className="mt-0.5 font-mono text-xl font-extrabold text-white">{shipment.trackingId}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-5 sm:space-y-8 p-4 sm:p-8">
+              {/* Route & Driver */}
+              <div className="grid gap-4 sm:gap-5 md:grid-cols-2 grid-cols-1">
+                <div className="rounded-2xl border border-white/10 bg-background p-4 sm:p-5">
+                  <p className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <MapPin size={14} className="text-primary" /> Delivery Route
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 text-base font-bold text-white">
+                    <span>{shipment.origin}</span>
+                    <ChevronRight size={16} className="text-primary" />
+                    <span>{shipment.destination}</span>
+                  </div>
+                </div>
+
+                {shipment.driverName && (
+                  <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider text-blue-300">Assigned In-Charge</p>
+                      <p className="mt-1 text-base font-bold text-white">{shipment.driverName}</p>
+                      <p className="text-xs font-medium text-slate-400">
+                        {shipment.vehicleNumber || 'Vehicle update pending'}
+                      </p>
+                    </div>
+                    {shipment.driverPhone && (
+                      <a
+                        href={`tel:${shipment.driverPhone}`}
+                        aria-label={`Call ${shipment.driverName}`}
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white transition-colors hover:bg-blue-700"
+                      >
+                        <Phone size={18} />
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Progress Bar */}
+              <div className="space-y-2.5">
+                <div className="flex items-end justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Journey Progress</span>
+                  <span className="text-lg font-extrabold text-white">{getStatusProgress(shipment.currentStatus)}%</span>
+                </div>
+                <div className="h-3 w-full overflow-hidden rounded-full border border-white/10 bg-background p-0.5">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-blue-500 to-primary transition-all duration-700"
+                    style={{ width: `${getStatusProgress(shipment.currentStatus)}%` }}
+                  />
+                </div>
+              </div>
+
+              {/* Stage Timeline */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-5 sm:gap-2">
+                {STAGES.map((stage, index) => {
+                  const currentIndex = statusOrder.indexOf(shipment.currentStatus);
+                  const stageIndex = statusOrder.indexOf(stage.status);
+                  const isCompleted =
+                    currentIndex > stageIndex ||
+                    (currentIndex === stageIndex && shipment.currentStatus === 'delivered');
+                  const isActive = shipment.currentStatus === stage.status && !isCompleted;
+                  const Icon = stage.icon;
+
+                  return (
+                    <div key={stage.status} className="relative flex items-center gap-3 sm:flex-col sm:text-center">
+                      {index < STAGES.length - 1 && (
+                        <div
+                          aria-hidden="true"
+                          className="hidden sm:block absolute left-1/2 top-5 h-0.5 w-full bg-white/10"
+                        >
+                          <div
+                            className={`h-full bg-primary transition-all duration-500 ${
+                              currentIndex > stageIndex ? 'w-full' : 'w-0'
+                            }`}
+                          />
+                        </div>
+                      )}
+                      <span
+                        className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors ${
+                          isCompleted
+                            ? 'border-primary bg-primary text-white'
+                            : isActive
+                              ? 'border-primary bg-primary/20 text-blue-300'
+                              : 'border-white/10 bg-background text-slate-500'
+                        }`}
+                      >
+                        <Icon size={18} />
+                      </span>
+                      <span
+                        className={`text-xs font-bold ${
+                          isCompleted || isActive ? 'text-white' : 'text-slate-500'
+                        }`}
+                      >
+                        {stage.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {showFullLogs && (
+                <div className="space-y-3 border-t border-white/10 pt-5">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Activity Records</h3>
+                  <div className="space-y-3 border-l border-white/15 pl-4">
+                    {shipment.updates
+                      .slice()
+                      .reverse()
+                      .map((update, idx) => (
+                        <div key={idx} className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between">
+                          <div>
+                            <p className="text-sm font-semibold text-white">{update.status}</p>
+                            <p className="text-xs text-slate-400">{update.location}</p>
+                          </div>
+                          <span className="text-xs text-slate-500">
+                            {new Date(update.timestamp).toLocaleString('en-IN')}
+                          </span>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
+                <div className="flex items-center gap-2.5 text-xs text-slate-400">
+                  <Clock size={15} className="text-primary" />
+                  <span>
+                    Last updated:{' '}
+                    <strong className="text-slate-200">
+                      {shipment.updates[shipment.updates.length - 1]?.timestamp
+                        ? new Date(shipment.updates[shipment.updates.length - 1].timestamp).toLocaleDateString('en-IN')
+                        : 'Pending'}
+                    </strong>
+                  </span>
+                </div>
+                <Button
+                  type="button"
+                  onClick={() => setShowFullLogs(!showFullLogs)}
+                  variant="outline"
+                  className="h-10 rounded-lg border-white/15 px-4 text-xs font-semibold text-white hover:bg-white/10"
+                >
+                  {showFullLogs ? 'Hide Log History' : 'View Full Log History'}
+                </Button>
+              </div>
+            </div>
+
+            <div className="border-t border-white/10 bg-primary/5 px-6 py-4 text-center text-xs text-slate-300">
+              Questions about your shipment? Call Support at{' '}
+              <a href="tel:+917387661300" className="font-bold text-primary hover:underline">
+                +91 7387661300
+              </a>
+            </div>
+          </div>
+        ) : (
+          <p className="mt-6 flex items-center justify-center gap-2 text-center text-sm text-slate-400">
+            <Map size={16} className="text-primary shrink-0" />
+            Need help finding your tracking ID? Call{' '}
+            <a href="tel:+917387661300" className="font-semibold text-primary hover:underline">
+              +91 7387661300
+            </a>
+          </p>
+        )}
       </section>
     </div>
   );

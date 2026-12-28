@@ -53,7 +53,7 @@ export default function PricingGrid({ city = 'Nagpur' }: { city?: string }) {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] gap-4">
+      <div className="flex flex-col items-center justify-center min-h-[140px] sm:min-h-[400px] gap-4">
         <Loader2 className="w-12 h-12 text-primary animate-spin" />
         <p className="text-sm font-bold text-white/40 uppercase tracking-widest">Fetching Live Pricing...</p>
       </div>
@@ -62,7 +62,7 @@ export default function PricingGrid({ city = 'Nagpur' }: { city?: string }) {
 
   if (error || tiers.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[300px] p-8 text-center bg-white/5 rounded-[2.5rem] border border-dashed border-white/10">
+      <div className="flex flex-col items-center justify-center min-h-[160px] sm:min-h-[300px] p-4 sm:p-8 text-center bg-white/5 rounded-[2.5rem] border border-dashed border-white/10">
         <AlertCircle className="w-12 h-12 text-primary/40 mb-4" />
         <h4 className="text-xl font-bold mb-2">Pricing Currently Unavailable</h4>
         <p className="text-sm text-white/40 max-w-xs">Our dynamic pricing engine is being updated. Please get a custom quote for the most accurate rates.</p>
@@ -71,11 +71,11 @@ export default function PricingGrid({ city = 'Nagpur' }: { city?: string }) {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div className="grid grid-cols-1 xl:grid-cols-3 sm:grid-cols-2 gap-5 sm:gap-8">
       {tiers.map((tier) => (
         <div 
           key={tier.size}
-          className={`relative p-8 rounded-[2.5rem] border transition-all duration-500 hover:scale-[1.02] ${
+          className={`relative p-4 sm:p-8 rounded-[2.5rem] border transition-all duration-500 hover:scale-[1.02] ${
             tier.popular 
               ? 'bg-primary/5 border-primary/30 shadow-2xl shadow-primary/10' 
               : 'bg-white/5 border-white/10 hover:border-white/20'
@@ -87,19 +87,19 @@ export default function PricingGrid({ city = 'Nagpur' }: { city?: string }) {
             </div>
           )}
           
-          <div className="text-center mb-8">
+          <div className="text-center mb-5 sm:mb-8">
             <h4 className="text-xl font-black mb-1">{tier.size} Move</h4>
             <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold">Starting from</p>
           </div>
 
-          <div className="space-y-6 mb-8">
+          <div className="space-y-4 sm:space-y-6 mb-5 sm:mb-8">
             <div className="p-4 rounded-2xl bg-black/20 border border-white/5">
               <p className="text-[10px] font-bold text-primary uppercase mb-1">Local in {city}</p>
-              <p className="text-2xl font-black text-white">{tier.local}</p>
+              <p className="text-xl sm:text-2xl font-black text-white">{tier.local}</p>
             </div>
             <div className="p-4 rounded-2xl bg-black/20 border border-white/5">
               <p className="text-[10px] font-bold text-accent uppercase mb-1">Outstation from {city}</p>
-              <p className="text-2xl font-black text-white">{tier.intercity}</p>
+              <p className="text-xl sm:text-2xl font-black text-white">{tier.intercity}</p>
             </div>
           </div>
 
