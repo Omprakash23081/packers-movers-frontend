@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MapPin, Phone, Mail, ChevronRight, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
+import { MapPin, Phone, Mail, ChevronRight, Facebook, Instagram } from 'lucide-react';
 import Image from 'next/image';
 
 export default function Footer() {
@@ -35,7 +35,7 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-3 text-white">
               <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-lg shadow-primary/20 shrink-0">
                 <Image
-                  src="/favicon.ico"
+                  src="/mark.svg"
                   alt="Sunita Cargo Packers Logo"
                   fill
                   className="object-cover"
@@ -43,7 +43,7 @@ export default function Footer() {
                 />
               </div>
               <span className="font-extrabold text-2xl sm:text-3xl tracking-tighter">
-                Sunita Cargo<span className="text-primary">Packers</span>
+                Sunita Cargo
               </span>
             </Link>
 
@@ -55,9 +55,7 @@ export default function Footer() {
 
             <div className="flex gap-3 mt-2">
               <a href="https://www.facebook.com/sunitacargopackersmovers" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="p-2.5 bg-white/5 border border-white/10 rounded-full hover:bg-primary hover:border-transparent transition-all shadow-sm"><Facebook size={18} /></a>
-              <a href="#" aria-label="Twitter" className="p-2.5 bg-white/5 border border-white/10 rounded-full hover:bg-primary hover:border-transparent transition-all shadow-sm"><Twitter size={18} /></a>
               <a href="https://www.instagram.com/sunitacargopackersmovers" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2.5 bg-white/5 border border-white/10 rounded-full hover:bg-primary hover:border-transparent transition-all shadow-sm"><Instagram size={18} /></a>
-              <a href="#" aria-label="LinkedIn" className="p-2.5 bg-white/5 border border-white/10 rounded-full hover:bg-primary hover:border-transparent transition-all shadow-sm"><Linkedin size={18} /></a>
             </div>
           </div>
 
@@ -116,6 +114,7 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/40 font-medium">
           <p>© {new Date().getFullYear()} Sunita Cargo Packers Movers. All rights reserved.</p>
           <div className="flex gap-6 mt-4 md:mt-0">
+            <a href="/admin" rel="nofollow" className="hover:text-white">Admin login</a>
             <Link href="/privacy" className="hover:text-white transition">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white transition">Terms of Service</Link>
           </div>

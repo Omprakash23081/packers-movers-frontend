@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 850 530" width="1700" height="1060">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e1f2ff"/><stop offset=".8" stop-color="#fff8ea"/></linearGradient>
+ <linearGradient id="box" x2=".1" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#e1e9ee"/></linearGradient>
+ <linearGradient id="cab" x2=".4" y2="1"><stop stop-color="#ff9b27"/><stop offset=".68" stop-color="#ff651a"/><stop offset="1" stop-color="#d74213"/></linearGradient>
+ <pattern id="windows" width="13" height="15" patternUnits="userSpaceOnUse"><rect width="8" height="9" fill="#97b4c5"/></pattern>
+ <pattern id="ribs" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M2 0v10" stroke="#afc1d6" stroke-width="1.4" opacity=".28"/></pattern>
+ <g id="tree"><path d="M0 0v-103M0-29l-23-32M0-39l22-23" stroke="#335769" stroke-width="6"/><path d="M0-45C-70-44-42-97-29-102C-27-161 22-166 27-102C58-70 32-45 0-45" fill="#5c9284"/><path d="M0-45Q42-95 11-140Q30-120 27-102C58-70 32-45 0-45" fill="#39776f"/></g>
+ <g id="wheel">
+ <ellipse rx="40" ry="44" fill="#101d30"/><ellipse cx="7" rx="36" ry="43" fill="#25354a"/>
+ <ellipse cx="8" rx="26" ry="32" fill="#0c1c2f"/><ellipse cx="9" rx="21" ry="26" fill="#ccdae1"/>
+ <ellipse cx="9" rx="16" ry="21" fill="#647b90"/><ellipse cx="9" rx="12" ry="16" stroke="#20354a" stroke-width="4" stroke-dasharray="4 5" fill="none"/>
+ <ellipse cx="10" rx="7" ry="9" fill="#ebf1f2"/></g>
+ <g id="cloud" fill="#fff"><path d="M0 0q8-18 34-17c3-43 65-46 73-8q23-8 32 11q21 0 26 14z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h850v530H0z"/>
+<circle cx="605" cy="208" r="158" fill="#ffda8f"/>
+<use xlink:href="#cloud" x="400" y="99"/><use xlink:href="#cloud" x="696" y="128"/><use xlink:href="#cloud" transform="translate(130 162) scale(.7)"/>
+<path d="M315 87q9-1 15 6q5-10 16-12m-82 27q8-1 13 5q4-7 13-8m365-27q7-1 11 4q4-6 12-7" fill="none" stroke="#567283" stroke-width="3"/>
+<g fill="#c6d9df"><path d="M0 399v-94h85v-58h59v50h34v-90h45v122h99v-80h93v28h95v-70h58v87h97v-73h48v-58h62v124h30v-73h58v200z"/>
+<path d="M724 174h40v119h-40zm-535 43h26v103h-26zm-95 43h42v97H94zm721-32h30v120h-30z" fill="url(#windows)"/>
+</g>
+<g fill="#a5bfc9"><path d="M551 331V202h137v129zM557 194a63 63 0 0 1 126 0zm-8 1h142v9H549zm60-66h22v6h-22zm3-6h16v4h-16zm5-20h5v18h-5z"/>
+<path fill="#ebf0e9" d="M577 224h84v5h-84zm0-12h84v4h-84z"/></g>
+<path fill="#94b8a2" d="M0 420v-62q60-45 110-6q72-94 130-9l360 15q40-80 110-31q48-64 140-29v130z"/>
+<use xlink:href="#tree" transform="translate(132 418) scale(1.14)"/><use xlink:href="#tree" transform="translate(81 419) scale(.72)"/><use xlink:href="#tree" transform="translate(795 414) scale(1.4)"/>
+<use xlink:href="#tree" transform="translate(841 414) scale(.9)"/>
+<path d="M0 414h850v116H0z" fill="#d5e2e7"/><path d="M0 410h850" stroke="#6c8897" stroke-width="7"/>
+<path d="M13 448h150m498 0h190M50 495h246m102 0h254m70 0h160" stroke="white" stroke-width="6"/>
+<ellipse cx="455" cy="459" rx="345" ry="17" fill="#8ea2af" opacity=".55"/>
+<path fill="#0b192b" d="M171 365h574v66H171z"/><use xlink:href="#wheel" x="692" y="418"/><use xlink:href="#wheel" x="337" y="418"/>
+<path fill="#93a8b7" d="M158 176l354-48 118 33v203l-115 18-357-16z"/>
+<path d="M158 176l355-48v253l-355-15z" fill="url(#box)" stroke="#617a8e" stroke-width="4"/>
+<path d="M164 180l343-45v231l-343-9z" fill="url(#ribs)"/>
+<path fill="#14375b" d="M160 328l353 9v43l-353-15z"/>
+<path d="M160 320l353 7v12l-353-10z" fill="#ff661f"/>
+<path d="M169 181v179m334-223v238" stroke="#95acb8" stroke-width="4"/>
+<g transform="translate(194 225) skewY(-4)">
+<g transform="scale(.98)"><path fill="#ff641e" d="M3 17 32 1l29 16-12 7-17-10-6 3 35 20v11L32 64 3 48l12-7 17 10 6-3L3 28z"/><path fill="#12345a" d="M3 33l9 5-9 5zm58-11v10l-9-5z"/></g>
+<g font-family="Arial,sans-serif" font-weight="900" fill="#12345a"><text x="75" y="34" font-size="35" letter-spacing="-1.5">Sunita<tspan fill="#e95416">Cargo</tspan></text><text x="77" y="56" font-size="13" letter-spacing="2.9">PACKERS &amp; MOVERS</text></g></g>
+<path d="M164 376l343 16v40l-343-19z" fill="#25364b"/><path d="M183 395l304 13" stroke="#ccd7de" stroke-width="8" stroke-dasharray="62 5"/>
+<path d="M160 370v28h12v-28z" fill="#e34821"/>
+<use xlink:href="#wheel" transform="translate(245 418) scale(.91)"/>
+<path d="M200 419q6-48 46-47t46 50" stroke="#152336" stroke-width="9" fill="none"/>
+<path fill="url(#cab)" d="M524 385V223q0-19 18-21l69-5 94 14q14 2 17 20l20 79v101l-110 15-28-2q-6-61-80-39"/>
+<path d="M614 207l96 10 22 94-101 3z" fill="#172e46"/>
+<path d="M625 219l78 9 19 71-85 2z" fill="#405d74"/>
+<path d="M635 221l42 4-26 75h-14z" fill="#608197"/>
+<path d="M535 221l67-8 15 96-82 5z" fill="#142d46"/><path d="M543 231l51-6 10 73-61 6z" fill="#4b6c81"/>
+<path d="M542 229l34-2-29 76h-5z" fill="#66889c"/>
+<path d="M615 204l104 12-4 12-100-11zM533 334h20v6h-20z" fill="#18334a"/>
+<path d="M640 329l94-4v61l-94 7z" fill="#182a3e"/>
+<path d="M647 341l81-5m-81 17 81-5m-81 17 81-5" stroke="#637b8d" stroke-width="4"/>
+<path d="M617 404l129-11v28l-129 12z" fill="#233b52"/>
+<path d="M620 373h24v18h-24zm105-8h16v16h-16z" fill="#fff4c9"/>
+<path d="M663 408l44-4v12l-44 4z" fill="#ffc340"/>
+<path d="M616 264h-20v31" stroke="#152d42" stroke-width="5" fill="none"/><rect x="585" y="264" width="17" height="36" rx="6" fill="#132c42"/>
+<path d="M511 423q4-60 54-60t50 67" fill="#112539" stroke="#2c4059" stroke-width="8"/>
+<use xlink:href="#wheel" transform="translate(565 422) scale(1.06)"/>
+</svg>

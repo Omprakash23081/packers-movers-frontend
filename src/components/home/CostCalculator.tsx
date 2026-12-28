@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Calculator, MapPin, Home, ArrowRightLeft, Info, Loader2, Sparkles, ChevronRight, CheckCircle2, Building2, Car } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { API_BASE_URL } from '@/lib/api-config';
+import { fetchPrices } from '@/lib/pricing';
 
 const CATEGORIES = [
   { id: 'house', label: 'House Shifting', icon: <Home size={18} /> },
@@ -202,7 +202,7 @@ export default function CostCalculator() {
   useEffect(() => {
     const fetchPricing = async () => {
       try {
-        const response = await fetch(`${API_BASE_URL}/pricing`);
+        const response = await fetchPrices();
         const data = await response.json();
         const formattedData: Record<string, IPricingTier[]> = {};
         data.forEach((item: { category: string; tiers: IPricingTier[] }) => {

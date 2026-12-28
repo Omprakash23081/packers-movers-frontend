@@ -20,14 +20,8 @@ export default function WarehousePage() {
   return (
     <div className="flex flex-col w-full pb-20">
       {/* Hero Section */}
-      <section className="relative w-full min-h-[70vh] flex items-center pt-32 pb-20 mb-16">
-        <Image 
-          src="/images/warehouse-storage.png" 
-          alt="Secure Warehouse Storage Services" 
-          fill 
-          className="object-cover z-0 object-center"
-          priority
-        />
+      <section className="relative w-full min-h-[50vh] flex items-center pt-16 pb-12 mb-16">
+        <Image src="/images/nagpur.webp" alt="" fill sizes="100vw" className="object-contain object-right opacity-70" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40 z-10" />
         
         <div className="container mx-auto px-4 sm:px-6 relative z-20 pb-12">

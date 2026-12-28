@@ -21,23 +21,17 @@ export default function HouseShiftingPage() {
   return (
     <div className="flex flex-col w-full pb-20">
       {/* Hero Section */}
-      <section className="relative w-full min-h-[70vh] flex items-center pt-32 pb-20 mb-16">
-        <Image 
-          src="/images/house-shifting.png" 
-          alt="Professional House Shifting Services" 
-          fill 
-          className="object-cover z-0 object-[center_40%]"
-          priority
-        />
+      <section className="relative w-full min-h-[50vh] flex items-center pt-16 pb-12 mb-16">
+        <Image src="/images/nagpur.webp" alt="" fill sizes="100vw" className="object-contain object-right opacity-70" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40 z-10" />
         
         <div className="container mx-auto px-4 sm:px-6 relative z-20 pb-12">
            <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-[10px] font-black uppercase tracking-widest backdrop-blur-md mb-6">
-                <Home size={14} /> Zero Damage Policy
+                <Home size={14} /> House shifting
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tight leading-tight text-white mb-6">
-                Turn-Key <span className="text-primary">House Shifting</span> Services.
+                <span className="text-primary">House Shifting</span> Services.
               </h1>
               <p className="text-xl text-white/70 font-medium mb-10 leading-relaxed">
                 From delicate glassware to heavy oak furniture, we handle your entire household with scientific packing methods and absolute care. Step into your new home, completely unpacked and arranged.

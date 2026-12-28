@@ -21,13 +21,7 @@ export default function LoadingUnloadingPage() {
     <div className="flex flex-col w-full pb-20">
       {/* Hero Section */}
       <section className="relative w-full h-[60vh] min-h-[500px] flex items-center pt-32 mb-16 overflow-hidden">
-        <Image 
-          src="/images/office-relocation.png" 
-          alt="Professional Loading and Unloading" 
-          fill 
-          className="object-cover z-0 object-center"
-          priority
-        />
+        <Image src="/images/nagpur.webp" alt="" fill sizes="100vw" className="object-contain object-right opacity-70" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40 z-10" />
         
         <div className="container mx-auto px-4 sm:px-6 relative z-20">

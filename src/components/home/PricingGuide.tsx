@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Truck, Home, IndianRupee, Building2, Car, Loader2 } from 'lucide-react';
-import { API_BASE_URL } from '@/lib/api-config';
+import { fetchPrices } from '@/lib/pricing';
 
 const services = [
   { id: 'house', label: 'House Shifting', icon: <Home size={18} /> },
@@ -37,7 +37,7 @@ export default function PricingGuide() {
   useEffect(() => {
     const fetchPricing = async () => {
       try {
-        const response = await fetch(`${API_BASE_URL}/pricing`);
+        const response = await fetchPrices();
         const data = await response.json();
         const formattedData: Record<string, IPricingTier[]> = {};
         data.forEach((item: { category: string; tiers: IPricingTier[] }) => {

@@ -21,13 +21,7 @@ export default function OfficeRelocationPage() {
     <div className="flex flex-col w-full pb-20">
       {/* Hero Section */}
       <section className="relative w-full min-h-[60vh] flex items-center pt-32 pb-16 mb-16 overflow-hidden">
-        <Image 
-          src="/images/office-relocation.png" 
-          alt="Professional Office Relocation Services" 
-          fill 
-          className="object-cover z-0 object-[center_60%]"
-          priority
-        />
+        <Image src="/images/nagpur.webp" alt="" fill sizes="100vw" className="object-contain object-right opacity-70" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40 z-10" />
         
         <div className="container mx-auto px-4 sm:px-6 relative z-20">

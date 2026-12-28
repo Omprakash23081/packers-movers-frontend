@@ -18,13 +18,7 @@ export default function ServicesPage() {
     <div className="flex flex-col w-full pb-20">
       {/* Hero Section */}
       <section className="relative w-full h-[40vh] min-h-[300px] flex items-end mb-12 overflow-hidden">
-        <Image 
-          src="/images/hero-bg.png" 
-          alt="Sunita Cargo Services" 
-          fill 
-          className="object-cover z-0"
-          priority
-        />
+        <Image src="/images/nagpur.webp" alt="" fill sizes="100vw" className="object-contain object-right opacity-70" priority />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent z-10" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/40 to-transparent h-40 z-10" />
         

@@ -1,117 +1,49 @@
 'use client';
-import { useState, useEffect } from 'react';
+
+import { useState } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
 import Image from 'next/image';
+import { Menu, X, Phone, Truck } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+
+const pages = [
+  ['Home', '/'], ['Services', '/services'], ['About us', '/about'],
+  ['Blog', '/blog'], ['Feedback', '/feedback'], ['Contact', '/contact'],
+];
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Services', href: '/services' },
-    { name: 'About Us', href: '/about' },
-    { name: 'Contact', href: '/contact' },
-    { name: 'Track', href: '/track' },
-    { name: 'Feedback', href: '/feedback' },
-    { name: 'Blog', href: '/blog' },
-  ];
-
+  const [open, setOpen] = useState(false);
+  const path = usePathname();
   return (
-    <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'glass-panel py-3 shadow-md' : 'bg-transparent py-4 md:py-6'}`}>
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex items-center justify-between">
-
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group" aria-label="Sunita Cargo Packers Movers Home">
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-lg shadow-primary/20 shrink-0 border border-primary/20 group-hover:bg-primary/20 transition-all duration-300">
-              <Image
-                src="/favicon.ico"
-                alt="Sunita Cargo Logo"
-                fill
-                className="object-cover"
-                sizes="40px"
-              />
-            </div>
-            <div className="flex flex-col -space-y-1" aria-hidden="true">
-              <span className="font-bold text-xl sm:text-2xl tracking-tighter">
-                Sunita<span className="text-primary font-black">Cargo</span>
-              </span>
-              <span className="text-[10px] sm:text-[11px] font-bold text-muted-foreground uppercase tracking-[0.2em]">Packers & Movers</span>
-            </div>
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white text-[#112e4e]"
+      onKeyDown={e => { if (e.key === 'Escape') setOpen(false); }}>
+      <div className="mx-auto flex h-[72px] max-w-[1344px] items-center justify-between gap-3 px-5 lg:h-[84px] lg:px-10">
+        <Link href="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
+          <Image src="/mark.svg" width={48} height={48} alt="" className="w-10 lg:w-12" />
+          <span className="text-[22px] font-extrabold leading-none tracking-[-.055em] lg:text-[26px]">
+            Sunita<span className="text-[#e74d0c]">Cargo</span>
+            <span className="mt-1 block text-[10px] font-bold uppercase tracking-[.165em] lg:text-[11px] lg:tracking-[.21em]">Packers &amp; Movers</span>
+          </span>
+        </Link>
+        <nav id="site-nav" aria-label="Main" className={(open ? 'flex' : 'hidden') + ' absolute inset-x-0 top-full flex-col border-t bg-white p-5 text-sm font-semibold shadow-lg lg:static lg:flex lg:flex-row lg:items-center lg:gap-5 lg:border-0 lg:p-0 lg:shadow-none xl:gap-8'}>
+          {pages.map(([label, href]) => (
+            <Link key={href} href={href} onClick={() => setOpen(false)}
+              aria-current={href === path ? 'page' : undefined}
+              className="py-3 hover:text-[#c94108] aria-[current=page]:text-[#c94108]">{label}</Link>
+          ))}
+          <Link className="py-3 sm:hidden" href="/track" onClick={() => setOpen(false)}>Track shipment</Link>
+        </nav>
+        <div className="flex items-center gap-4 xl:gap-6">
+          <a className="flex items-center gap-2 font-bold" href="tel:+917387661300" aria-label="Call +91 7387661300">
+            <Phone size={19} className="text-[#db4809]" /><span className="hidden xl:inline">+91 73876 61300</span>
+          </a>
+          <Link href="/track" onClick={() => setOpen(false)} className="hidden items-center gap-2 rounded-lg bg-[#112e4e] px-4 py-3 text-sm font-semibold text-white hover:bg-[#214872] sm:flex">
+            <Truck size={18} /> Track shipment
           </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8 font-medium text-sm">
-            {navLinks.map((link) => (
-              <Link key={link.name} href={link.href} className="hover:text-primary transition-colors">
-                {link.name}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Call to Action */}
-          <div className="hidden md:flex items-center gap-4">
-            <a href="tel:+917387661300" className="font-bold text-sm hidden lg:block hover:text-primary transition-colors" aria-label="Call +91 7387661300">
-              <span aria-hidden="true">📞</span> +91 7387661300
-            </a>
-            <Link href="/contact">
-              <Button size="sm" className="rounded-full shadow-apple px-6 cursor-pointer" aria-label="Request a moving quote">Get a Quote</Button>
-            </Link>
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            aria-label={mobileMenuOpen ? "Close mobile menu" : "Open mobile menu"}
-            className="md:hidden p-2 text-foreground"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
-          </button>
+          <button aria-label={open ? 'Close menu' : 'Open menu'} aria-controls="site-nav" aria-expanded={open}
+            onClick={() => setOpen(!open)} className="p-2 lg:hidden">{open ? <X /> : <Menu />}</button>
         </div>
       </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass-panel border-t border-border/50 absolute w-full top-full left-0 overflow-hidden shadow-2xl"
-          >
-            <div className="flex flex-col p-4 space-y-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className="text-lg font-medium p-2 hover:bg-muted rounded-lg"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <div className="pt-4 border-t border-border/50 flex flex-col gap-3">
-                <a href="tel:+917387661300" className="font-bold text-lg hover:text-primary transition-colors">📞 +91 7387661300</a>
-                <Link href="/contact" className="w-full" onClick={() => setMobileMenuOpen(false)}>
-                  <Button className="w-full cursor-pointer">Get a Quote</Button>
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }

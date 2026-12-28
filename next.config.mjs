@@ -16,10 +16,6 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'i.pravatar.cc',
-      },
-      {
-        protocol: 'https',
         hostname: 'ui-avatars.com',
       },
     ],

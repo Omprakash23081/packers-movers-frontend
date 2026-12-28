@@ -12,7 +12,7 @@ const POSTS = [
     category: "Cost Guides",
     readTime: "8 min read",
     date: "May 10, 2024",
-    image: "/images/hero-bg.png",
+    image: "/images/nagpur-small.webp",
     slug: "moving-charges-india-2024"
   },
   {
@@ -21,7 +21,7 @@ const POSTS = [
     category: "Relocation Tips",
     readTime: "5 min read",
     date: "May 12, 2024",
-    image: "/images/hero-bg.png",
+    image: "/images/nagpur-small.webp",
     slug: "pack-electronics-for-moving"
   },
   {
@@ -30,7 +30,7 @@ const POSTS = [
     category: "Industry Insights",
     readTime: "6 min read",
     date: "May 15, 2024",
-    image: "/images/hero-bg.png",
+    image: "/images/nagpur-small.webp",
     slug: "iba-approved-packers-movers"
   },
   {
@@ -39,7 +39,7 @@ const POSTS = [
     category: "Relocation Tips",
     readTime: "7 min read",
     date: "May 18, 2024",
-    image: "/images/hero-bg.png",
+    image: "/images/nagpur-small.webp",
     slug: "avoid-movers-mistakes"
   },
   {
@@ -48,7 +48,7 @@ const POSTS = [
     category: "City Guides",
     readTime: "10 min read",
     date: "May 20, 2024",
-    image: "/images/hero-bg.png",
+    image: "/images/nagpur-small.webp",
     slug: "nagpur-to-pune-relocation-guide"
   },
   {
@@ -57,7 +57,7 @@ const POSTS = [
     category: "Office Moves",
     readTime: "6 min read",
     date: "May 22, 2024",
-    image: "/images/hero-bg.png",
+    image: "/images/nagpur-small.webp",
     slug: "corporate-office-relocation-tips"
   }
 

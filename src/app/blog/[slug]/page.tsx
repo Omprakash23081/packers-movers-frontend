@@ -36,13 +36,7 @@ export default function BlogPost({ params }: Props) {
     <div className="min-h-screen pb-20">
       {/* Full-width Hero Image with Overlay Header */}
       <div className="relative w-full h-[60vh] min-h-[500px] flex items-end mb-16">
-         <Image 
-           src="/images/hero-bg.png" 
-           alt={title} 
-           fill 
-           className="object-cover z-0"
-           priority
-         />
+         <Image src="/images/nagpur.webp" alt="" fill sizes="100vw" className="object-contain object-right opacity-70" priority />
          {/* Top gradient for navbar visibility, bottom gradient for text readability */}
          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent z-10" />
          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-transparent to-transparent h-40 z-10" />
