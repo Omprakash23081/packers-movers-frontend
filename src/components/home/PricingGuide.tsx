@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { Home, Building2, Car, Loader2 } from 'lucide-react';
+import { Home, Building2, Car, Loader2, Route } from 'lucide-react';
 import { fetchPrices } from '@/lib/pricing';
 
 const services = [
@@ -29,6 +29,7 @@ interface IPricingTier {
 }
 
 export default function PricingGuide() {
+  const [distanceIndex, setDistanceIndex] = useState(0);
   const [tierIndex, setTierIndex] = useState(0);
   const [activeTab, setActiveTab] = useState('house');
   const [pricingData, setPricingData] = useState<Record<string, IPricingTier[]> | null>(null);
@@ -58,8 +59,8 @@ export default function PricingGuide() {
   const selected = services.find(service => service.id === activeTab)!;
 
   return (
-    <section aria-labelledby="pricing-heading" className="bg-muted/20 py-7 sm:pt-8 sm:pb-12">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-24">
+    <section aria-labelledby="pricing-heading" className="bg-muted/20 py-7 sm:py-10 lg:py-14">
+      <div className="mx-auto max-w-[1344px] px-4 sm:px-6 lg:px-10">
         <div className="text-center">
           <span className="inline-block rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[.12em] text-blue-300 sm:text-xs">
             Pricing transparency
@@ -71,7 +72,7 @@ export default function PricingGuide() {
           <p className="mx-auto mt-2 max-w-2xl text-balance text-sm leading-6 text-slate-300 sm:text-base">
             Compare estimated costs by distance. Final prices depend on the size of your move.
           </p>
-          <div role="group" aria-label="Moving service" className="mx-auto mt-5 grid max-w-[540px] grid-cols-3 gap-1 rounded-xl border border-white/10 bg-white/5 p-1">
+          <div role="group" aria-label="Moving service" className="mx-auto mt-5 lg:mt-7 grid max-w-[540px] grid-cols-3 gap-1 rounded-xl border border-white/10 bg-white/5 p-1">
             {services.map(service => (
               <button
                 key={service.id}
@@ -93,7 +94,7 @@ export default function PricingGuide() {
           </div>
         </div>
 
-        <div aria-busy={loading} className="mt-3 sm:mt-6">
+        <div aria-busy={loading} className="mt-3 sm:mt-6 lg:mt-8">
           {loading ? (
             <div role="status" className="flex items-center justify-center gap-2 py-8 text-sm text-slate-300">
               <Loader2 className="animate-spin text-blue-400" size={20} /> Loading estimates...
@@ -104,26 +105,54 @@ export default function PricingGuide() {
             </p>
           ) : (
             <>
-              <div className="hidden overflow-hidden rounded-2xl border border-white/10 bg-section min-[1200px]:block">
-                <table className="w-full table-fixed text-sm">
+              <div className="hidden overflow-hidden rounded-2xl border border-slate-600/60 bg-[#101827] shadow-xl shadow-black/15 min-[1200px]:block">
+                <table className="w-full table-fixed text-sm xl:text-[15px]">
                   <caption className="sr-only">{selected.label} estimates by distance</caption>
-                  <thead className="bg-white/5">
+                  <thead className="bg-[#172338]">
                     <tr>
-                      <th scope="col" className="w-[18%] px-4 py-4 text-left font-semibold">Shifting type</th>
-                      {distances.map(dist => (
-                        <th scope="col" key={dist.key} className="px-2 py-3 text-center font-semibold">
-                          {dist.label}
-                          <span className="mt-0.5 block text-xs font-normal text-slate-400">{dist.sub}</span>
-                        </th>
-                      ))}
+                      <th scope="col" className="w-[18%] border-r border-white/10 bg-black px-5 text-left">
+                        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-300">
+                          <Route size={18} className="text-blue-400" aria-hidden /> Shifting type
+                        </span>
+                      </th>
+                      {distances.map((dist, index) => {
+                        const active = distanceIndex === index;
+                        return (
+                          <th key={dist.key} scope="col" className="p-0">
+                            <button
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => setDistanceIndex(index)}
+                              className={`w-full py-5 font-semibold transition-colors focus-visible:outline focus-visible:-outline-offset-4 focus-visible:outline-blue-300 ${active
+                                ? 'bg-blue-600/25 text-white shadow-[inset_0_3px_0_#60a5fa]'
+                                : 'text-slate-200 hover:bg-white/5'}`}
+                            >
+                              <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-blue-300">{dist.sub}</span>
+                              <span className="mt-1 block text-base">{dist.label}</span>
+                            </button>
+                          </th>
+                        );
+                      })}
                     </tr>
                   </thead>
                   <tbody>
                     {currentData.map(row => (
-                      <tr key={row.type} className="border-t border-white/10 hover:bg-primary/5">
-                        <th scope="row" className="break-words px-4 py-4 text-left font-semibold">{row.type}</th>
-                        {distances.map(dist => (
-                          <td key={dist.key} className="px-1 py-4 text-center font-medium tabular-nums text-slate-100">
+                      <tr key={row.type} className="group border-t border-white/10 even:bg-white/[0.025] hover:bg-blue-400/10">
+                        <th scope="row" className="border-r border-white/10 bg-black px-5 py-5 text-left font-semibold text-white">
+                          <span className="flex items-center gap-3">
+                            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-blue-500/15 text-blue-400 group-hover:bg-blue-600 group-hover:text-white">
+                              {selected.icon}
+                            </span>
+                            <span className="min-w-0 break-words">{row.type}</span>
+                          </span>
+                        </th>
+                        {distances.map((dist, index) => (
+                          <td
+                            key={dist.key}
+                            className={`px-1 py-5 text-center tabular-nums transition-colors ${distanceIndex === index
+                              ? 'bg-blue-600/15 font-semibold text-blue-200'
+                              : 'font-medium text-slate-100'}`}
+                          >
                             {row.costs[dist.key]}
                           </td>
                         ))}

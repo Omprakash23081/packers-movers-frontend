@@ -30,7 +30,7 @@ export default function HeroContent() {
       </picture>
 
       {/* Main Responsive 2-Column Hero Grid */}
-      <div className="relative z-10 mx-auto max-w-[1344px] px-5 py-7 sm:py-12 lg:px-10 lg:py-14 xl:py-16">
+      <div className="relative z-10 mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:px-10 lg:py-[clamp(4.5rem,6vw,6rem)]">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Hero Copy */}
           <div className="lg:col-span-6 xl:col-span-7">

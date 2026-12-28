@@ -285,7 +285,7 @@ export default function CostCalculator({ from = 'Nagpur', to = '', service = '' 
   return (
     <section
       id="calculator"
-      className="relative overflow-hidden border-y border-white/10 bg-background py-7 sm:py-20 lg:py-24"
+      className="relative overflow-hidden border-y border-white/10 bg-background py-7 sm:py-10 lg:py-14"
     >
       {/* Subtle Ambient Glow */}
       <div
@@ -299,11 +299,11 @@ export default function CostCalculator({ from = 'Nagpur', to = '', service = '' 
 
       <div className="relative z-10 mx-auto w-full max-w-[1344px] px-4 sm:px-5 lg:px-10">
         {/* Section Heading */}
-        <div className="mx-auto mb-5 max-w-2xl text-center sm:mb-12">
-          <div className="mb-2 sm:mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-blue-300">
+        <div className="mx-auto mb-5 max-w-4xl text-center sm:mb-7 lg:mb-8">
+          <div className="mb-2 sm:mb-3 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-blue-300">
             <Sparkles size={13} /> Instant Estimator
           </div>
-          <h2 className="text-2xl text-balance font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="text-2xl text-balance font-extrabold leading-tight tracking-tight text-white sm:text-[clamp(1.625rem,3.1vw,2.625rem)]">
             <span className="block text-[clamp(1.25rem,6.6vw,1.875rem)] leading-tight sm:hidden">
               <span className="whitespace-nowrap text-blue-400">Moving Cost</span> Calculator
             </span>
@@ -322,7 +322,7 @@ export default function CostCalculator({ from = 'Nagpur', to = '', service = '' 
               <div className="h-1 w-full bg-gradient-to-r from-blue-500 via-primary to-sky-400" />
 
               {/* Category Switcher — All 3 tabs ALWAYS visible on every phone width */}
-              <div className="border-b border-white/10 bg-background/50 p-3 sm:p-4">
+              <div className="border-b border-white/10 bg-background/50 p-3 sm:p-4 lg:p-6">
                 <div
                   role="tablist"
                   aria-label="Service type"
@@ -342,7 +342,7 @@ export default function CostCalculator({ from = 'Nagpur', to = '', service = '' 
                           setMoveSize(CATEGORY_OPTIONS[id][0]);
                           setResult(null);
                         }}
-                        className={`flex min-h-11 sm:min-h-0 items-center justify-center gap-1 rounded-lg px-1 sm:px-2 py-2 text-xs font-bold transition-all sm:flex-row sm:gap-2 sm:py-2.5 sm:text-xs ${
+                        className={`flex min-h-11 sm:min-h-0 items-center justify-center gap-1 rounded-lg px-1 sm:px-2 py-2 text-xs font-bold transition-all sm:flex-row sm:gap-2 sm:py-2.5 sm:text-xs lg:py-3 lg:text-sm ${
                           active
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
                             : 'text-slate-400 hover:bg-white/5 hover:text-white'
@@ -358,13 +358,13 @@ export default function CostCalculator({ from = 'Nagpur', to = '', service = '' 
               </div>
 
               {/* Fields */}
-              <div className="flex flex-1 flex-col px-4 py-5 sm:p-7">
+              <div className="flex flex-1 flex-col px-4 py-5 sm:p-7 lg:p-9">
                 <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-1.5 sm:gap-3">
                   {/* <span className="sm:hidden">From</span><span className="hidden sm:inline">Starting City</span> */}
                   <div className="min-w-0 space-y-1.5">
                     <label
                       htmlFor={`${uid}-from`}
-                      className="block text-xs sm:text-[11px] font-bold uppercase tracking-wider text-blue-300"
+                      className="block text-xs sm:text-[11px] lg:text-xs font-bold uppercase tracking-wider text-blue-300"
                     >
                       <span className="sm:hidden">From</span><span className="hidden sm:inline">Starting City</span>
                     </label>
@@ -380,7 +380,7 @@ export default function CostCalculator({ from = 'Nagpur', to = '', service = '' 
                           setOrigin(e.target.value);
                           setResult(null);
                         }}
-                        className="h-11 sm:h-12 w-full min-w-0 truncate cursor-pointer appearance-none rounded-xl border border-white/15 bg-background pl-2 pr-6 sm:pl-10 sm:pr-10 text-base font-semibold text-white outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30 sm:text-sm"
+                        className="h-11 sm:h-12 lg:h-14 w-full min-w-0 truncate cursor-pointer appearance-none rounded-xl border border-white/15 bg-background pl-2 pr-6 sm:pl-10 sm:pr-10 text-base font-semibold text-white outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30 sm:text-sm"
                       >
                         {!origin && <option value="">Select city</option>}
                         {CITIES.map((city) => (
@@ -414,7 +414,7 @@ export default function CostCalculator({ from = 'Nagpur', to = '', service = '' 
                   <div className="min-w-0 space-y-1.5">
                     <label
                       htmlFor={`${uid}-to`}
-                      className="block text-xs sm:text-[11px] font-bold uppercase tracking-wider text-blue-300"
+                      className="block text-xs sm:text-[11px] lg:text-xs font-bold uppercase tracking-wider text-blue-300"
                     >
                       <span className="sm:hidden">To</span><span className="hidden sm:inline">Destination City</span>
                     </label>
@@ -430,7 +430,7 @@ export default function CostCalculator({ from = 'Nagpur', to = '', service = '' 
                           setDestination(e.target.value);
                           setResult(null);
                         }}
-                        className="h-11 sm:h-12 w-full min-w-0 truncate cursor-pointer appearance-none rounded-xl border border-white/15 bg-background pl-2 pr-6 sm:pl-10 sm:pr-10 text-base font-semibold text-white outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30 sm:text-sm"
+                        className="h-11 sm:h-12 lg:h-14 w-full min-w-0 truncate cursor-pointer appearance-none rounded-xl border border-white/15 bg-background pl-2 pr-6 sm:pl-10 sm:pr-10 text-base font-semibold text-white outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30 sm:text-sm"
                       >
                         <option value="" className="bg-[#0B1120] text-slate-400">
                           Select city
@@ -450,8 +450,8 @@ export default function CostCalculator({ from = 'Nagpur', to = '', service = '' 
                 </div>
 
                 {/* Move Size */}
-                <div className="mt-5 space-y-2.5 sm:mt-6 sm:space-y-2">
-                  <span className="block text-xs sm:text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                <div className="mt-5 space-y-2.5 sm:mt-6 sm:space-y-2 lg:mt-8 lg:space-y-3">
+                  <span className="block text-xs sm:text-[11px] lg:text-xs font-bold uppercase tracking-wider text-blue-300">
                     {activeCategory === 'vehicle' ? 'Vehicle Type' : 'Scale of Move'}
                   </span>
                   <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5">
@@ -465,7 +465,7 @@ export default function CostCalculator({ from = 'Nagpur', to = '', service = '' 
                             setMoveSize(option);
                             setResult(null);
                           }}
-                          aria-pressed={active} className={`min-h-11 min-w-0 rounded-lg sm:rounded-xl border px-0.5 sm:px-3 text-[11px] min-[375px]:text-xs leading-tight font-bold transition-all ${
+                          aria-pressed={active} className={`min-h-11 lg:min-h-[52px] min-w-0 rounded-lg sm:rounded-xl border px-0.5 sm:px-3 text-[11px] min-[375px]:text-xs leading-tight font-bold transition-all ${
                             active
                               ? 'border-blue-500 bg-blue-600 text-white shadow-md shadow-blue-600/30'
                               : 'border-white/15 bg-background text-slate-200 hover:border-primary/60 hover:text-white'
@@ -479,12 +479,12 @@ export default function CostCalculator({ from = 'Nagpur', to = '', service = '' 
                 </div>
 
                 {/* Action Button */}
-                <div className="mt-5 sm:mt-7">
+                <div className="mt-5 sm:mt-7 lg:mt-9">
                   <button
                     type="button"
                     onClick={handleCalculate}
                     disabled={!origin || !destination || calculating}
-                    className={`flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold transition-all sm:h-13 sm:text-base ${
+                    className={`flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold transition-all lg:h-14 sm:text-base ${
                       !origin || !destination
                         ? 'cursor-not-allowed border border-white/10 bg-white/10 text-slate-400'
                         : 'bg-blue-600 text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 active:scale-[0.99]'
@@ -560,7 +560,7 @@ export default function CostCalculator({ from = 'Nagpur', to = '', service = '' 
                     </div>
 
                     <div className="mt-4 rounded-xl border border-primary/25 bg-primary/10 p-4 sm:mt-5 sm:rounded-2xl sm:p-5">
-                      <p className="text-xs sm:text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                      <p className="text-xs sm:text-[11px] lg:text-xs font-bold uppercase tracking-wider text-blue-300">
                         {result === 'Contact for Quote' ? 'Custom estimate' : 'Indicative Cost Range'}
                       </p>
                       <p className="mt-1 break-words text-[clamp(1.125rem,6vw,1.625rem)] leading-tight font-extrabold tracking-tight text-white sm:text-4xl">
@@ -603,7 +603,7 @@ export default function CostCalculator({ from = 'Nagpur', to = '', service = '' 
             </div>
 
             {/* Info Note */}
-            <div className="flex items-start gap-2 rounded-2xl border border-white/10 bg-section/60 p-3.5 sm:gap-3 sm:p-4">
+            <div className="flex items-start gap-2 rounded-2xl border border-white/10 bg-section/60 p-3.5 sm:gap-3 sm:p-4 lg:py-5 lg:pr-16">
               <Info size={18} className="mt-0.5 shrink-0 text-primary" />
               <p className="text-xs leading-relaxed text-slate-400">
                 Estimates are based on distance and typical volume. Final price depends on floor access, lift availability, packing needs, and exact inventory.

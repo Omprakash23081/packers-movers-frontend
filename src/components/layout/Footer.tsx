@@ -4,11 +4,11 @@ import Image from 'next/image';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-background pb-[calc(5.75rem+env(safe-area-inset-bottom))] pt-6 text-white sm:pt-16 md:pb-8">
+    <footer className="border-t border-white/10 bg-background pb-[calc(5.75rem+env(safe-area-inset-bottom))] pt-6 text-white sm:pt-10 lg:pt-14 md:pb-8">
       <div className="mx-auto max-w-[1344px] px-5 lg:px-10">
 
         {/* Pre-footer CTA */}
-        <div className="mb-6 border-b border-white/10 pb-6 sm:mb-12 sm:pb-12">
+        <div className="mb-6 border-b border-white/10 pb-6 sm:mb-8 sm:pb-8 lg:mb-10 lg:pb-10">
           <div className="relative flex flex-col items-center justify-between gap-4 overflow-hidden rounded-2xl sm:gap-8 sm:rounded-3xl border border-white/10 bg-section/80 px-3 py-5 sm:p-8 md:flex-row md:p-12">
             <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-60 w-60 rounded-full bg-primary/25 blur-[90px]" />
             <div className="relative z-10 text-center md:text-left">
@@ -26,7 +26,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mb-6 grid grid-cols-[1.15fr_1fr] gap-x-3 gap-y-6 sm:mb-12 sm:grid-cols-1 sm:gap-10 md:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+        <div className="mb-6 grid grid-cols-[1.15fr_1fr] gap-x-3 gap-y-6 sm:mb-8 sm:grid-cols-1 sm:gap-10 md:grid-cols-2 lg:grid-cols-5 lg:gap-8">
 
           {/* Brand & Social Proof */}
           <div className="col-span-full flex flex-col gap-3 text-white/80 sm:col-span-1 sm:gap-5 md:col-span-2">

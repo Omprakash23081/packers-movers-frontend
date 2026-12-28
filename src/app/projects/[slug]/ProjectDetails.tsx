@@ -6,7 +6,7 @@ import PageHero from '@/components/layout/PageHero';
 
 export default function ProjectDetails({ project }: { project: Project }) {
   return (
-    <div className="w-full sm:pb-20">
+    <div className="w-full">
       <PageHero
         breadcrumbs={[
           { label: 'Home', href: '/' },
@@ -22,7 +22,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
         description={project.description}
       />
 
-      <div className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+      <div className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
         <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12 grid-cols-1">
           <article className="space-y-6 sm:space-y-10 lg:col-span-8">
             <section className="rounded-2xl border border-white/10 bg-section p-4 sm:p-8">

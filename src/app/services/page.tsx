@@ -94,7 +94,7 @@ const steps = [
 
 export default function ServicesPage() {
   return (
-    <div className="w-full sm:pb-20">
+    <div className="w-full">
       <ServiceSchema
         name="Packing and Moving Services in Nagpur"
         description="Complete relocation solutions in Nagpur including house shifting, office relocation, car transport, bike transport, packing, loading, and warehouse storage."
@@ -133,7 +133,7 @@ export default function ServicesPage() {
       />
 
       {/* Services Grid — aligned directly to Navbar max-w-[1344px] */}
-      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
         <div className="mb-5 sm:mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-3xl">
@@ -175,8 +175,8 @@ export default function ServicesPage() {
 
       {/* Process Strip */}
       <section className="border-y border-white/10 bg-section/40">
-        <div className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
-          <div className="mb-5 sm:mb-10 max-w-2xl">
+        <div className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
+          <div className="mb-5 sm:mb-6 max-w-2xl">
             <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-3xl">
               How our moving process works
             </h2>
@@ -202,8 +202,8 @@ export default function ServicesPage() {
       </section>
 
       {/* Local Hubs + CTA */}
-      <section className="mx-auto max-w-[1344px] px-5 pt-7 sm:pt-16 lg:px-10">
-        <div className="mb-5 sm:mb-10 grid gap-4 md:grid-cols-3 grid-cols-1">
+      <section className="mx-auto max-w-[1344px] px-5 pt-7 sm:py-10 lg:py-14 lg:px-10">
+        <div className="mb-5 sm:mb-6 grid gap-4 md:grid-cols-3 grid-cols-1">
           {[
             {
               title: 'Packers & Movers Nagpur',

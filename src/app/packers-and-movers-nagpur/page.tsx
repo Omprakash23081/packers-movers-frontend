@@ -64,7 +64,7 @@ const nagpurFaqs = [
 
 export default function NagpurPage() {
   return (
-    <div className="w-full sm:pb-12">
+    <div className="w-full">
       <FAQSchema faqs={nagpurFaqs} />
       <ServiceSchema
         name="Packers and Movers in Nagpur"
@@ -119,7 +119,7 @@ export default function NagpurPage() {
       </div>
 
       {/* Why Us + Quote Form */}
-      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
         <div className="grid items-start gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12 grid-cols-1">
           <div className="space-y-5 sm:space-y-8 lg:col-span-7">
             <div>
@@ -162,8 +162,8 @@ export default function NagpurPage() {
 
       {/* Services Grid */}
       <section className="border-y border-white/10 bg-section/40">
-        <div className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
-          <div className="mb-5 sm:mb-10 max-w-2xl">
+        <div className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
+          <div className="mb-5 sm:mb-6 max-w-2xl">
             <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-3xl">
               Shifting Services in Nagpur
             </h2>
@@ -198,8 +198,8 @@ export default function NagpurPage() {
       </section>
 
       {/* Pricing Breakdown */}
-      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
-        <div className="mb-5 sm:mb-10 text-center">
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
+        <div className="mb-5 sm:mb-6 text-center">
           <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-3xl">
             Estimated Moving Charges in Nagpur (2026)
           </h2>
@@ -236,7 +236,7 @@ export default function NagpurPage() {
       </section>
 
       {/* FAQs */}
-      <section className="mx-auto max-w-[1344px] px-5 pb-7 sm:pb-14 lg:px-10">
+      <section className="mx-auto max-w-[1344px] px-5 pb-7 sm:pb-10 lg:pb-14 lg:px-10">
         <div className="mx-auto max-w-4xl">
           <h2 className="mb-5 sm:mb-8 text-center text-xl font-extrabold tracking-tight text-white sm:text-3xl">
             Nagpur Shifting FAQs
@@ -262,7 +262,7 @@ export default function NagpurPage() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-[1344px] px-5 pb-6 sm:pb-10 lg:px-10">
+      <section className="mx-auto max-w-[1344px] px-5 pb-6 sm:pb-10 lg:pb-14 lg:px-10">
         <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-gradient-to-br from-section to-background p-4 text-center sm:p-14">
           <h2 className="text-xl font-extrabold text-white sm:text-4xl">
             Ready for a stress-free move in Nagpur?

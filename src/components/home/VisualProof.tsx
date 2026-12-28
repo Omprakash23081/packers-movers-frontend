@@ -13,7 +13,7 @@ const localMoves = [
 
 export default function LocalServices() {
   return (
-    <section className="bg-section py-7 sm:py-14 text-white">
+    <section className="bg-section py-7 sm:py-10 lg:py-14 text-white">
       <div className="mx-auto grid max-w-[1344px] gap-4 sm:gap-8 px-5 md:grid-cols-2 lg:px-10">
         <div>
           <h2 className="mb-3 text-xl sm:text-3xl font-bold">Plan a move from Wadi</h2>

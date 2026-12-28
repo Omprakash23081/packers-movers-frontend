@@ -89,7 +89,7 @@ export default function BlogIndex() {
   }, [searchQuery, activeCategory]);
 
   return (
-    <div className="w-full sm:pb-20">
+    <div className="w-full">
       <PageHero
         centered
         showTruckArt={false}
@@ -128,9 +128,9 @@ export default function BlogIndex() {
         }
       />
 
-      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
         {/* Category Filters */}
-        <div className="mb-5 sm:mb-10 flex flex-wrap items-center justify-center gap-2.5">
+        <div className="mb-5 sm:mb-6 flex flex-wrap items-center justify-center gap-2.5">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}

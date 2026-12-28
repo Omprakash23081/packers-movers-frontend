@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="w-full sm:pb-20">
+    <div className="w-full">
       <PageHero
         showTruckArt={false}
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]}
@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
         description="Last updated: December 2026"
       />
 
-      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
         <article className="max-w-3xl rounded-2xl border border-white/10 bg-section p-4 sm:p-10">
           <div className="prose prose-sm sm:prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-p:text-slate-300 [overflow-wrap:anywhere] max-sm:[&_table]:block max-sm:[&_table]:overflow-x-auto">
             <h2>1. Introduction</h2>

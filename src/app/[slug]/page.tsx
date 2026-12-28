@@ -217,10 +217,10 @@ export default function DynamicSEOPage({ params }: Props) {
       <CostCalculator key={slug} from={originCity} to={isRoute ? targetCity : undefined} service={data.service} />
 
       {/* Main Content + Sidebar */}
-      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
         <div className="grid grid-cols-1 items-start gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Main SEO Content */}
-          <div className="order-2 space-y-6 sm:space-y-12 lg:order-1 lg:col-span-8">
+          <div className="order-2 space-y-6 sm:space-y-8 lg:order-1 lg:col-span-8">
             {nagpurCar && (
               <section className="rounded-2xl border border-white/10 bg-section p-4 sm:p-8 space-y-4">
                 <h2 className="text-xl sm:text-2xl font-extrabold text-white">Arranging car pickup in Nagpur</h2>

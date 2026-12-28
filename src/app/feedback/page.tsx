@@ -111,7 +111,7 @@ export default function FeedbackPage() {
   };
 
   return (
-    <div className="w-full sm:pb-20">
+    <div className="w-full">
       <PageHero
         centered
         showTruckArt={false}
@@ -129,7 +129,7 @@ export default function FeedbackPage() {
         description="Your feedback helps us keep improving our packing, pickup, transit, and delivery standards across Nagpur and India."
       />
 
-      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
         <div className="grid grid-cols-1 items-start gap-5 sm:gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Feedback Form */}
           <div className="lg:col-span-8">
@@ -305,7 +305,7 @@ export default function FeedbackPage() {
 
         {/* Display Submitted Feedback */}
         <div className="mt-8 sm:mt-16 border-t border-white/10 pt-7 sm:pt-14">
-          <div className="mb-5 sm:mb-10 text-center">
+          <div className="mb-5 sm:mb-6 text-center">
             <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-3xl">
               What Our Customers Say
             </h2>

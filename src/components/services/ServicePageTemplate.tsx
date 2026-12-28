@@ -100,7 +100,7 @@ export default function ServicePageTemplate({
   const relatedServices = ALL_SERVICES.filter((s) => s.slug !== slug);
 
   return (
-    <div className="w-full sm:pb-20">
+    <div className="w-full">
       <ServiceSchema
         name={plainTitle}
         description={description}
@@ -140,10 +140,10 @@ export default function ServicePageTemplate({
         }
       />
 
-      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
         <div className="grid grid-cols-1 items-start gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Main Column */}
-          <div className="space-y-6 sm:space-y-12 lg:col-span-8">
+          <div className="space-y-6 sm:space-y-8 lg:col-span-8">
             {/* Overview & Features */}
             <div className="space-y-4 sm:space-y-6">
               <div>

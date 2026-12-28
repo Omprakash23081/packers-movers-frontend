@@ -55,7 +55,7 @@ const faqs = [
 
 export default function FAQPage() {
   return (
-    <div className="w-full sm:pb-20">
+    <div className="w-full">
       <FAQSchema faqs={faqs} />
 
       <PageHero
@@ -73,7 +73,7 @@ export default function FAQPage() {
         description="Straightforward answers on moving costs, packing materials, vehicle transport, insurance, and scheduling from our Wadi, Nagpur team."
       />
 
-      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
         <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12 grid-cols-1">
           <div className="space-y-4 lg:col-span-8">
             <h2 className="mb-4 sm:mb-6 text-xl sm:text-2xl font-extrabold tracking-tight text-white">

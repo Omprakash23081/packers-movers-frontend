@@ -105,7 +105,7 @@ function TrackContent() {
   const statusOrder = STAGES.map((s) => s.status);
 
   return (
-    <div className="w-full [overflow-wrap:anywhere] sm:pb-20">
+    <div className="w-full [overflow-wrap:anywhere]">
       <PageHero
         centered
         showTruckArt={false}
@@ -123,7 +123,7 @@ function TrackContent() {
         description="Enter your 10-digit mobile number or Tracking ID to check the current status and delivery log of your cargo."
       />
 
-      <section className="mx-auto max-w-4xl px-5 py-7 sm:py-16">
+      <section className="mx-auto max-w-4xl px-5 py-7 sm:py-10 lg:py-14">
         {/* Search Form */}
         <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-section p-4 shadow-2xl sm:p-8">
           <form onSubmit={handleTrack} className="flex flex-col gap-4 sm:flex-row sm:items-end">

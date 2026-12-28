@@ -35,8 +35,8 @@ export default function ReviewsWidget() {
 
   if (!reviews.length) return null;
   return (
-    <section className="mx-auto max-w-[1344px] px-5 pt-7 pb-2 sm:py-16 lg:px-10">
-      <h2 className="mb-4 text-xl sm:mb-8 font-bold sm:text-3xl">Customer feedback</h2>
+    <section className="mx-auto max-w-[1344px] px-5 pt-7 pb-2 sm:pt-10 sm:pb-5 lg:pt-14 lg:pb-7 lg:px-10">
+      <h2 className="mb-4 text-xl sm:mb-6 font-bold sm:text-3xl">Customer feedback</h2>
       <div className="grid grid-cols-1 items-start gap-3 sm:gap-5 sm:grid-cols-2 md:grid-cols-3">
         {reviews.map(review => (
           <figure key={review._id} className="rounded-2xl border border-white/10 min-w-0 bg-section p-4 sm:p-6">

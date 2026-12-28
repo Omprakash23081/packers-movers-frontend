@@ -40,7 +40,7 @@ const faqs = [
 
 export default function WadiHouseShifting() {
   return (
-    <div className="w-full sm:pb-20">
+    <div className="w-full">
       <ServiceSchema
         name="House Shifting in Wadi, Nagpur"
         description="Local household packing, loading, and moving from Wadi, Dawalameti, Ganesh Nagar, and Amravati Road in Nagpur."
@@ -75,7 +75,7 @@ export default function WadiHouseShifting() {
         }
       />
 
-      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
         <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12 grid-cols-1">
           <article className="space-y-5 sm:space-y-8 lg:col-span-8">
             <div className="rounded-2xl border border-white/10 bg-section p-4 sm:p-8 space-y-4 sm:space-y-5">

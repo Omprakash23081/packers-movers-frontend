@@ -50,7 +50,7 @@ const credentials = [
 
 export default function AboutPage() {
   return (
-    <div className="w-full sm:pb-20">
+    <div className="w-full">
       <PageHero
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
         badge={
@@ -83,7 +83,7 @@ export default function AboutPage() {
       />
 
       {/* Story + Office Info */}
-      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+      <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
         <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12 grid-cols-1">
           <div className="space-y-4 sm:space-y-6 lg:col-span-7">
             <h2 className="border-l-4 border-primary pl-5 text-xl font-extrabold tracking-tight text-white sm:text-3xl">
@@ -151,8 +151,8 @@ export default function AboutPage() {
 
       {/* Why We Stand Out */}
       <section className="border-y border-white/10 bg-section/40">
-        <div className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
-          <div className="mb-5 sm:mb-10 max-w-2xl">
+        <div className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
+          <div className="mb-5 sm:mb-6 max-w-2xl">
             <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-3xl">
               Why We Stand Out
             </h2>
@@ -179,7 +179,7 @@ export default function AboutPage() {
       </section>
 
       {/* Credentials + CTA */}
-      <section className="mx-auto max-w-[1344px] px-5 pt-7 sm:pt-16 lg:px-10">
+      <section className="mx-auto max-w-[1344px] px-5 pt-7 sm:py-10 lg:py-14 lg:px-10">
         <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-section p-4 sm:p-10">
           <h2 className="text-center text-xl font-extrabold text-white sm:text-3xl">
             Our Credentials

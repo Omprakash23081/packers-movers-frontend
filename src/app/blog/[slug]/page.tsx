@@ -72,7 +72,7 @@ export default function BlogPost({ params }: Props) {
   };
 
   return (
-    <div className="w-full sm:pb-20">
+    <div className="w-full">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -101,7 +101,7 @@ export default function BlogPost({ params }: Props) {
         }
       />
 
-      <div className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10">
+      <div className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10">
         <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12 grid-cols-1">
           {/* Article Content */}
           <article className="lg:col-span-8">

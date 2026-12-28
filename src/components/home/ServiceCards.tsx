@@ -15,8 +15,8 @@ const services = [
 
 export default function ServiceCards() {
   return (
-    <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-16 lg:px-10 lg:py-20" id="services">
-      <h2 className="mb-6 sm:mb-8 text-2xl sm:text-3xl font-bold md:text-4xl">Moving services in Nagpur</h2>
+    <section className="mx-auto max-w-[1344px] px-5 py-7 sm:py-10 lg:py-14 lg:px-10" id="services">
+      <h2 className="mb-6 lg:mb-8 text-2xl sm:text-3xl font-bold md:text-4xl">Moving services in Nagpur</h2>
       <MobileList label="services" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {services.map(({ icon: Icon, title, slug, detail }) => (
           <Link key={slug} href={'/services/' + slug}

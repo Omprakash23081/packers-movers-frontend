@@ -52,18 +52,18 @@ export default function PageHero({
         </div>
       )}
 
-      <div className="relative z-10 mx-auto max-w-[1344px] px-5 py-6 sm:py-16 lg:px-10 lg:py-20">
+      <div className="relative z-10 mx-auto max-w-[1344px] px-5 py-6 sm:py-10 lg:px-10 lg:py-16">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <Breadcrumbs
             items={breadcrumbs}
-            className={`mb-4 sm:mb-6 ${centered ? 'justify-center' : ''}`}
+            className={`mb-4 sm:mb-4 ${centered ? 'justify-center' : ''}`}
           />
         )}
 
         <div className={centered ? 'mx-auto max-w-3xl text-center' : 'max-w-2xl lg:max-w-[58%]'}>
           {badge && (
             <div
-              className={`mb-3 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-blue-300 backdrop-blur-sm ${
+              className={`mb-3 sm:mb-3 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-blue-300 backdrop-blur-sm ${
                 centered ? 'mx-auto' : ''
               }`}
             >
@@ -86,7 +86,7 @@ export default function PageHero({
           )}
 
           {actions && (
-            <div className={`mt-5 flex flex-wrap gap-2 sm:mt-8 sm:gap-3.5 max-sm:[&>a]:grow max-sm:[&>a]:text-center max-sm:[&>a]:px-3 max-sm:[&>a]:text-[13px] ${centered ? 'justify-center' : ''}`}>
+            <div className={`mt-5 flex flex-wrap gap-2 sm:mt-6 sm:gap-3.5 max-sm:[&>a]:grow max-sm:[&>a]:text-center max-sm:[&>a]:px-3 max-sm:[&>a]:text-[13px] ${centered ? 'justify-center' : ''}`}>
               {actions}
             </div>
           )}
