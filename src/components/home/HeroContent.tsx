@@ -7,10 +7,10 @@ export default function HeroContent() {
       <div className="moving-wrap moving-intro">
         <div className="moving-copy">
           <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em]">
-            <MapPin size={17} strokeWidth={2.5} color="#dc4808" /> Wadi, Nagpur &nbsp;/&nbsp; Maharashtra
+            <MapPin size={17} strokeWidth={2.5} color="#60a5fa" /> Wadi, Nagpur &nbsp;/&nbsp; Maharashtra
           </p>
           <h1>Packers and Movers <br />in <span>Nagpur</span></h1>
-          <p className="max-w-[490px] text-base leading-relaxed text-slate-700 md:text-lg">
+          <p className="max-w-[490px] text-base leading-relaxed text-slate-300 md:text-lg">
             Moving across town or to another city? Our Wadi team helps you pack, transport and unpack your home, office or vehicle.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">

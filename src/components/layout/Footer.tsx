@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 export default function Footer() {
   return (
-    <footer className="bg-black text-white pt-16 pb-8 border-t border-white/10">
+    <footer className="bg-background text-white pt-16 pb-8 border-t border-white/10">
       <div className="container mx-auto px-4 md:px-6">
 
         {/* Pre-footer CTA */}
@@ -17,7 +17,7 @@ export default function Footer() {
             </div>
             <div className="flex flex-col md:flex-row gap-6 md:gap-4 items-center relative z-10 w-full md:w-auto mt-8 md:mt-0">
               <Link href="/contact" className="w-full md:w-auto">
-                <button className="bg-accent text-white text-base md:text-lg px-6 md:px-8 py-4 rounded-xl font-bold hover:bg-accent/90 transition-all shadow-xl hover:shadow-accent/20 hover:-translate-y-1 w-full md:w-auto">
+                <button className="bg-blue-600 text-white text-base md:text-lg px-6 md:px-8 py-4 rounded-xl font-bold hover:bg-blue-600/90 transition-all shadow-xl hover:shadow-primary/20 hover:-translate-y-1 w-full md:w-auto">
                   Get Quick Quote Today
                 </button>
               </Link>

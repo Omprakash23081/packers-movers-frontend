@@ -27,7 +27,7 @@ const CostCalculator = dynamic(() => import('@/components/home/CostCalculator'))
 export default function Home() {
   return (
     <>
-      <div className="bg-slate-50 text-[#112e4e]">
+      <div className="bg-background text-foreground">
         <HeroContent />
         <HeroForm />
         <ServiceCards />
@@ -36,7 +36,7 @@ export default function Home() {
       <CostCalculator />
       <PricingGuide />
       <ReviewsWidget />
-      <div className="bg-slate-50 text-[#112e4e]">
+      <div className="bg-background text-foreground">
         <Gallery />
       </div>
       <LocationGrid />

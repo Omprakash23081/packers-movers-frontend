@@ -19,12 +19,12 @@ export default function ServiceCards() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {services.map(({ icon: Icon, title, slug, detail }) => (
           <Link key={slug} href={'/services/' + slug}
-            className="rounded-xl border border-slate-300 bg-white p-6 text-[#112e4e] transition-colors hover:border-orange-500">
+            className="rounded-xl border border-white/10 bg-section p-6 text-white transition-colors hover:border-primary">
             <div className="mb-5 flex justify-between">
-              <Icon size={30} className="text-[#dc4808]" /><ArrowUpRight size={20} />
+              <Icon size={30} className="text-blue-400" /><ArrowUpRight size={20} />
             </div>
             <h3 className="mb-2 text-lg font-bold">{title}</h3>
-            <p className="text-sm leading-6 text-slate-600">{detail}</p>
+            <p className="text-sm leading-6 text-slate-300">{detail}</p>
           </Link>
         ))}
       </div>

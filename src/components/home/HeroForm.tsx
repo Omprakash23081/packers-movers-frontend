@@ -34,7 +34,7 @@ export default function HeroForm() {
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
           <h2 id="quote-title" className="text-2xl font-bold">Get a free moving quote</h2>
           <a href="tel:+917387661300" className="flex items-center gap-2 text-sm font-semibold">
-            <Phone size={16} color="#cf440c" /> 24/7 helpline &nbsp; +91 73876 61300
+            <Phone size={16} color="#60a5fa" /> 24/7 helpline &nbsp; +91 73876 61300
           </a>
         </div>
         {status === 'sent' ? (
@@ -49,7 +49,7 @@ export default function HeroForm() {
             <button disabled={status === 'sending'} className="moving-btn">
               {status === 'sending' ? 'Sending...' : 'Request quote'} <ArrowRight size={17} />
             </button>
-            {status === 'error' && <p role="alert" className="col-span-full text-red-800">We couldn&apos;t confirm your request. Please try again or call <a href="tel:+917387661300" className="underline">7387661300</a>.</p>}
+            {status === 'error' && <p role="alert" className="col-span-full text-red-300">We couldn&apos;t confirm your request. Please try again or call <a href="tel:+917387661300" className="underline">7387661300</a>.</p>}
           </form>
         )}
       </div>

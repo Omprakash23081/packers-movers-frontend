@@ -4,7 +4,7 @@ import type { Project } from '@/lib/projects';
 export default function ProjectDetails({ project }: { project: Project }) {
   return (
     <article className="mx-auto max-w-4xl px-6 py-16">
-      <p className="mb-4 font-bold text-orange-400">Moving example &middot; {project.location}</p>
+      <p className="mb-4 font-bold text-blue-400">Moving example &middot; {project.location}</p>
       <h1 className="mb-5 text-4xl font-bold sm:text-5xl">{project.title}</h1>
       <p className="text-lg leading-8 text-slate-200">{project.description}</p>
       <h2 className="mb-4 mt-10 text-2xl">What the move involves</h2>
