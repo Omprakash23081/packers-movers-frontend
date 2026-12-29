@@ -32,7 +32,7 @@ export default function Footer() {
           <div className="col-span-full flex flex-col gap-3 text-white/80 sm:col-span-1 sm:gap-5 md:col-span-2">
             <Link href="/" className="inline-flex items-center gap-3 self-start text-white">
               <Image
-                src="/logo.webp"
+                src="/brand-location.png"
                 alt="Sunita Cargo Packers & Movers logo"
                 width={52}
                 height={52}

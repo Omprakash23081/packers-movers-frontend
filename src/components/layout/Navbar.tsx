@@ -20,7 +20,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-[68px] max-w-[1344px] items-center justify-between gap-2 px-4 sm:h-[72px] sm:gap-3 sm:px-5 lg:h-[84px] lg:px-10">
         <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" onClick={() => setOpen(false)}>
           <Image
-            src="/logo.webp"
+            src="/brand-location.png"
             width={52}
             height={52}
             alt="Sunita Cargo Packers & Movers logo"

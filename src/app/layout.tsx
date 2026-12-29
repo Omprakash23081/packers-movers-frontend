@@ -76,16 +76,8 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: [
-      { url: "/favicon.svg?v=3", type: "image/svg+xml" },
-      { url: "/favicon.ico?v=3" },
-      { url: "/favicon-16x16.png?v=3", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png?v=3", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-48x48.png?v=3", sizes: "48x48", type: "image/png" },
-    ],
-    apple: [
-      { url: "/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" },
-    ],
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/favicon-brand.png?v=2", type: "image/png", sizes: "512x512" }],
   },
 
   robots: {
@@ -110,7 +102,7 @@ const structuredData = [
     alternateName: "Sunita Cargo",
     description:
       "Local and intercity packers and movers based in Wadi, Nagpur offering house shifting, office relocation, car and bike transport, packing, loading, and warehouse storage.",
-    logo: `${SITE_URL}/brand.png`,
+    logo: `${SITE_URL}/brand-location.png`,
     image: `${SITE_URL}/images/nagpur.webp`,
     url: SITE_URL,
     telephone: "+917387661300",

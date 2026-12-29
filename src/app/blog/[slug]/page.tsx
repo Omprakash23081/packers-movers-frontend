@@ -62,7 +62,7 @@ export default function BlogPost({ params }: Props) {
       name: 'Sunita Cargo Packers Movers',
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/brand.png`,
+        url: `${SITE_URL}/brand-location.png`,
       },
     },
     mainEntityOfPage: {
