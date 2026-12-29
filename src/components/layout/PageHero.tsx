@@ -35,19 +35,20 @@ export default function PageHero({
       {showTruckArt && !centered && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[54%] max-w-[780px] lg:block"
-          style={{
-            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 32%, #000 92%, transparent 100%)',
-            maskImage: 'linear-gradient(to right, transparent 0%, #000 32%, #000 92%, transparent 100%)',
-          }}
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[56%] max-w-[850px] items-center justify-end lg:flex"
         >
           <Image
             src="/images/nagpur.webp"
             alt=""
-            fill
+            width={1500}
+            height={935}
             priority
-            sizes="55vw"
-            className="object-contain object-right opacity-45"
+            sizes="(min-width: 1520px) 850px, 56vw"
+            className="h-auto max-h-full w-auto max-w-full opacity-75"
+            style={{
+              maskImage: 'linear-gradient(to right, transparent, #000 32%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent)',
+              maskComposite: 'intersect',
+            }}
           />
         </div>
       )}

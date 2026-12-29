@@ -155,7 +155,6 @@ export default function ContactUs() {
                 );
               })}
             </div>
-            <OfficeMap compact />
           </div>
 
           {/* Contact Form */}
@@ -281,6 +280,7 @@ export default function ContactUs() {
             </div>
           </div>
         </div>
+        <OfficeMap compact />
       </section>
     </div>
   );

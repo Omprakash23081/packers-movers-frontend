@@ -19,9 +19,12 @@ export default function OfficeMap({ compact = false }: { compact?: boolean }) {
 
   if (compact) {
     return (
-      <section id="connect" aria-label="Wadi office map" className="scroll-mt-24 space-y-3">
-        {directionsLink}
-        <OfficeMapFrame compact />
+      <section id="connect" aria-label="Wadi office map" className="mt-7 w-full scroll-mt-24 space-y-4 sm:mt-10">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xl font-bold tracking-tight sm:text-3xl">Find our <span className="text-blue-400">office</span></h2>
+          {directionsLink}
+        </div>
+        <OfficeMapFrame address={officeAddress} directions={directions} compact />
       </section>
     );
   }
@@ -47,7 +50,7 @@ export default function OfficeMap({ compact = false }: { compact?: boolean }) {
           </div>
           <p className="mt-2 text-center text-xs sm:mt-3 leading-5 text-slate-300 sm:text-left sm:text-sm">Please call before visiting the office.</p>
         </div>
-        <OfficeMapFrame compact={false} />
+        <OfficeMapFrame address={officeAddress} directions={directions} compact={false} />
       </div>
     </section>
   );
